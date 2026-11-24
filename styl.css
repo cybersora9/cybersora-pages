@@ -334,6 +334,7 @@ html.mapa-biegnie .nav{-webkit-backdrop-filter:none;backdrop-filter:none;backgro
 .ceny dt{font-size:.92rem;line-height:1.35;color:rgba(246,242,243,.8);}
 .ceny dd{font-family:var(--mono);font-size:var(--t-ui);font-weight:600;white-space:nowrap;color:#fff;}
 .szesc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.szesc--dwa{grid-template-columns:repeat(2,minmax(0,1fr));}
 .szesc .kafel{display:flex;flex-direction:column;gap:.7rem;}
 .szesc .lacze{margin-top:auto;}
 
