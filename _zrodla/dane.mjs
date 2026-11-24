@@ -30,6 +30,10 @@ export const USLUGI = [
   { id: 'app', grupa: 'kod', nazwa: 'Aplikacja', krotko: 'Program pod jedną firmę', cena: 'od 5 000 zł', czas: 'termin po wycenie',
     lead: 'Program pisany pod jedną firmę, a nie pod uniwersalny formularz.',
     przyklady: ['program na komputer: kalendarz, klienci, magazyn', 'panel w przeglądarce dla zespołu', 'działa bez internetu, dane zostają u Ciebie'], temat: 'Aplikacja na zamówienie', cta: 'Zapytaj o wycenę' },
+
+  { id: 'strona', grupa: 'strona', nazwa: 'Strona firmowa', krotko: 'Do 5 podstron, bez szablonu', cena: 'od 1 900 zł', czas: '2–3 tygodnie',
+    lead: 'Strona wizytówka Twojej firmy: projekt w Twoim stylu, czytelna na telefonie, z formularzem kontaktowym i podstawami widoczności w Google. Pojedyncza strona (one-page) od 1 500 zł.',
+    przyklady: ['do 5 podstron, formularz kontaktowy, polityka prywatności', 'podstawowe SEO techniczne: tytuły, opisy, szybkość', '14 dni poprawek i przeniesienie praw autorskich po zapłacie'], temat: 'Strona internetowa', cta: 'Zapytaj o wycenę' },
 ];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -115,9 +119,10 @@ export const fragmenty = {
   'galeria-czytnik': galeria(GALERIE.czytnik),
   'cennik-google': siatka('google'),
   'cennik-kod': siatka('kod'),
+  'cennik-strona': siatka('strona'),
   pytania: PYTANIA.map(([q, a, href, t]) => `<details class="pyt__p"><summary>${esc(q)}</summary><p>${a}</p><a href="${href}">${esc(t)} &rarr;</a></details>`).join('\n      '),
   'cena-skan': nb(u('skan').cena), 'cena-start': nb(u('start').cena), 'cena-pelny': nb(u('pelny').cena), 'cena-meta': nb(u('meta').cena),
-  'cena-mikro': nb(u('mikro').cena), 'cena-skrypt': nb(u('skrypt').cena), 'cena-bot': nb(u('bot').cena), 'cena-app': nb(u('app').cena),
+  'cena-mikro': nb(u('mikro').cena), 'cena-skrypt': nb(u('skrypt').cena), 'cena-bot': nb(u('bot').cena), 'cena-app': nb(u('app').cena), 'cena-strona': nb(u('strona').cena),
   'schema-oferty': USLUGI.map((x) => `      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": ${JSON.stringify(x.schema ? x.schema[0] : x.nazwa + ': ' + x.krotko.toLowerCase())} }${x.schema ? `, "price": "${x.schema[1]}", "priceCurrency": "PLN"` : ''} }`).join(',\n'),
   tematy: [...new Set(USLUGI.map((x) => x.temat))].map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join(''),
   email: EMAIL,

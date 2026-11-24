@@ -14,7 +14,7 @@
         <section class="polityka__skrot" aria-labelledby="pSkrot">
           <h2 id="pSkrot">W skrócie</h2>
           <ul>
-            <li>Strona nie ma reklam, pikseli śledzących ani statystyk odwiedzin. Nie buduje profili i niczego nie sprzedaje.</li>
+            <li>Strona nie ma reklam, pikseli śledzących ani licznika odwiedzin. Nie buduje profili i niczego nie sprzedaje.</li>
             <li>Dane osobowe trafiają do mnie tylko wtedy, gdy sam je wpiszesz: w formularzu kontaktowym albo zakładając konto w grze DancyCloud.</li>
             <li>Jak każda strona w internecie, ta też jest serwowana przez firmy hostingowe, które widzą Twój adres IP. Opisuję je niżej z nazwy.</li>
             <li>W każdej sprawie dotyczącej danych napisz na <a href="mailto:{{>email}}">{{>email}}</a>. Odpowiadam osobiście.</li>
@@ -31,37 +31,40 @@
           <h2 id="pForm">2. Formularz kontaktowy i e-mail</h2>
           <p><b>Jakie dane:</b> imię, adres e-mail albo numer telefonu, treść wiadomości, a jeśli z nich skorzystasz, także wybrany temat i podsumowanie z konfiguratora ceny. Jeśli piszesz zwykłym e-mailem, to również wszystko, co w nim podasz.</p>
           <p><b>Po co:</b> żeby odpowiedzieć na wiadomość, przygotować wycenę i, jeśli się umówimy, wykonać zlecenie.</p>
-          <p><b>Podstawa prawna:</b> art. 6 ust. 1 lit. b RODO, czyli działania na Twoją prośbę przed zawarciem umowy i wykonanie umowy. Gdy wiadomość nie dotyczy zlecenia, podstawą jest art. 6 ust. 1 lit. f RODO: mój uzasadniony interes, którym jest odpowiedź na korespondencję. Po zakończeniu współpracy dane z umowy i rozliczeń przechowuję na podstawie art. 6 ust. 1 lit. c RODO (obowiązki podatkowe i rachunkowe) oraz lit. f (obrona przed roszczeniami i ich dochodzenie).</p>
+          <p><b>Podstawa prawna:</b> jeśli piszesz w swojej sprawie, bo chcesz zamówić usługę albo poznać cenę, podstawą jest art. 6 ust. 1 lit. b RODO: działania na Twoją prośbę przed zawarciem umowy i wykonanie umowy. Jeśli piszesz w imieniu firmy albo wiadomość nie dotyczy zlecenia, podstawą jest art. 6 ust. 1 lit. f RODO: mój uzasadniony interes, którym jest możliwość odpowiedzi na wiadomość. Jeśli chcesz wiedzieć, jak oceniłem, że ten interes nie narusza Twoich praw, napisz, a wyjaśnię. Po zakończeniu współpracy dane z umowy i rozliczeń przechowuję na podstawie art. 6 ust. 1 lit. c RODO (obowiązki podatkowe i rachunkowe) oraz lit. f (obrona przed roszczeniami i ich dochodzenie).</p>
           <p><b>Jak długo:</b></p>
           <ul>
             <li>wiadomość, po której nie doszło do współpracy: do 12 miesięcy od ostatniej wiadomości w tej sprawie, potem ją usuwam,</li>
-            <li>korespondencja dotycząca wykonanego zlecenia: przez czas współpracy i 6 lat po jej zakończeniu (termin przedawnienia roszczeń),</li>
-            <li>dokumenty rozliczeniowe: 5 lat od końca roku, w którym minął termin zapłaty podatku.</li>
+            <li>dokumenty potrzebne do obrony przed roszczeniami po wykonanym zleceniu (umowa, wycena, ustalenia, protokół odbioru): do końca roku kalendarzowego, w którym minie 6 lat od zakończenia współpracy (to ogólny termin przedawnienia z Kodeksu cywilnego, liczony do końca roku); resztę korespondencji z tego zlecenia trzymam nie dłużej niż 3 lata,</li>
+            <li>dokumenty rozliczeniowe (faktury, ewidencje): 5 lat od końca roku, w którym minął termin zapłaty podatku, którego dotyczą.</li>
           </ul>
           <p>Wcześniej usunę wiadomość na Twoją prośbę, o ile nie muszę jej zachować z powodów wymienionych wyżej.</p>
-          <p><b>Czy musisz podać dane:</b> nie, ale bez imienia i sposobu kontaktu nie mam jak odpisać.</p>
-          <p><b>Jak to działa technicznie:</b> formularz wysyła wiadomość przez usługę Web3Forms, która doręcza ją na moją skrzynkę w Zoho Mail. Web3Forms zachowuje kopię zgłoszenia u siebie: według jej polityki najdłużej 3 lata, o ile nie usunę jej wcześniej. Swoje kopie w Web3Forms usuwam w tych samych terminach co wiadomości w skrzynce. Przed wysłaniem zaznaczasz pole hCaptcha, które chroni formularz przed spamem. Szczegóły tych usług są w punkcie 6. Jeśli wolisz je ominąć, napisz zwykłym e-mailem.</p>
+          <p><b>Czy musisz podać dane:</b> nie, to dobrowolne. Bez imienia i sposobu kontaktu nie mam jednak jak odpisać, więc wiadomość zostanie bez odpowiedzi.</p>
+          <p><b>Jak to działa technicznie:</b> formularz wysyła wiadomość przez usługę Web3Forms, która doręcza ją na moją skrzynkę w Zoho Mail. Web3Forms zachowuje kopię zgłoszenia u siebie: według jej polityki najdłużej 3 lata, o ile nie usunę jej wcześniej. Swoje kopie w Web3Forms usuwam w tych samych terminach co wiadomości w skrzynce. Gdy pierwszy raz dotkniesz formularza, strona ładuje skrypt Web3Forms z narzędziem hCaptcha, które sprawdza, czy to człowiek, a nie robot. Od tego momentu hCaptcha widzi Twój adres IP, dane o przeglądarce oraz ruchy myszy, przewijanie i naciśnięcia klawiszy w czasie sprawdzania; treści wiadomości nie widzi. Szczegóły tych usług są w punkcie 6. Jeśli wolisz je ominąć, napisz zwykłym e-mailem.</p>
         </section>
 
         <section id="serwer" aria-labelledby="pSerw">
           <h2 id="pSerw">3. Samo wejście na stronę</h2>
-          <p>Strona nie zapisuje nic o Twojej wizycie i nie mam dostępu do żadnych statystyk o odwiedzających. Żeby jednak przeglądarka mogła pobrać stronę, Twój adres IP i podstawowe dane techniczne (rodzaj przeglądarki, czas żądania) widzą firmy, które ją dostarczają: GitHub (hosting plików) i Cloudflare (sieć, przez którą idzie ruch, oraz ochrona przed atakami). Przetwarzają je we własnych dziennikach, na zasadach opisanych w ich politykach.</p>
+          <p>Ta strona nie śledzi odwiedzających i nie zakłada profili. Żeby jednak przeglądarka mogła ją pobrać, Twój adres IP i podstawowe dane techniczne (rodzaj przeglądarki, czas żądania) widzą firmy, które ją dostarczają: GitHub (hosting plików strony, razem z jego siecią dostarczania treści) i Cloudflare (sieć, przez którą idzie ruch, oraz ochrona przed atakami). Zapisują je we własnych dziennikach, na zasadach opisanych w ich politykach. Cloudflare może też dostać od Twojej przeglądarki informację o błędzie połączenia z tą stroną. W panelu Cloudflare widzę tylko zbiorcze wykresy ruchu (liczbę żądań, kraje), bez możliwości obserwowania, co robisz na stronie.</p>
           <p><b>Podstawa prawna:</b> art. 6 ust. 1 lit. f RODO: mój uzasadniony interes, którym jest dostarczenie strony i jej bezpieczeństwo.</p>
-          <p><b>Licznik odwiedzin:</b> nie jest włączony. Jeśli go włączę, będzie to licznik bez ciasteczek i bez identyfikowania osób, a ten punkt zmieni się przed jego uruchomieniem.</p>
-          <!-- WERSJA „WŁĄCZONY” (wkleić zamiast akapitu wyżej, gdy licznik ruszy):
-          <p><b>Licznik odwiedzin:</b> strona liczy odwiedziny narzędziem Cloudflare Web Analytics. Nie używa ono ciasteczek ani pamięci przeglądarki i nie identyfikuje osób: zbiera adres odwiedzonej podstrony, stronę odsyłającą, rodzaj przeglądarki i systemu, kraj oraz czasy ładowania. Podstawa prawna: art. 6 ust. 1 lit. f RODO (mój uzasadniony interes: wiedzieć, czy strona działa i które podstrony są czytane).</p>
+          <p><b>Licznik odwiedzin:</b> nie ma go. Strona nie liczy odwiedzin żadnym skryptem. Jeśli kiedyś go włączę, najpierw zmienię ten punkt i datę na górze.</p>
+          <p><b>Wyszukiwarka Google:</b> jeśli znajdziesz mnie przez wyszukiwarkę, widzę w Google Search Console dane zbiorcze: jakie hasła i jakie podstrony się wyświetlały i ile razy je kliknięto. Nie widzę przy tym, kim jesteś, i nie łączę tych danych z formularzem kontaktowym.</p>
+          <!-- WERSJA „WŁĄCZONY” (wkleić zamiast akapitu wyżej, gdy licznik ruszy; zdanie „nie używa ciasteczek ani pamięci przeglądarki” dopisać dopiero po sprawdzeniu w DevTools, a przed włączeniem skryptu zapytać prawnika o art. 399 PKE):
+          <p><b>Licznik odwiedzin:</b> strona liczy odwiedziny narzędziem Cloudflare Web Analytics. Według opisu Cloudflare nie zbiera ono danych osobowych odwiedzających: zbiera adres odwiedzonej podstrony, stronę odsyłającą, rodzaj przeglądarki i systemu, kraj oraz czasy ładowania. Podstawa prawna: art. 6 ust. 1 lit. f RODO (mój uzasadniony interes: wiedzieć, czy strona działa i które podstrony są czytane).</p>
           -->
         </section>
 
         <section id="gra" aria-labelledby="pGra">
           <h2 id="pGra">4. Konto w grze DancyCloud</h2>
           <p>Gra działa w przeglądarce pod adresem <a href="/soraos/">cybersora.pl/soraos/</a>. Możesz grać bez konta. Konto jest dobrowolne i służy do jednego: rezerwuje Twój nick w rankingu.</p>
+          <p><b>Dla młodszych graczy:</b> do gry nie musisz mieć konta ani podawać swojego imienia. Jeśli chcesz konto, wymyśl nick, który nie zdradza, kim jesteś (bez imienia, nazwiska i szkoły). Twój nick i wyniki są widoczne dla każdego w topce. Konto zakładaj, jeśli masz co najmniej 16 lat albo zgodę rodzica lub opiekuna. Możesz je w każdej chwili usunąć sam.</p>
           <ul>
             <li><b>Jakie dane:</b> nick, skrót hasła (PBKDF2 z losową solą, nigdy samo hasło), skrót jednorazowego kodu odzyskiwania, data założenia konta oraz wyniki: punkty, fala, tryb i data. Nie podajesz imienia, e-maila ani telefonu.</li>
-            <li><b>Adres IP:</b> nie jest zapisywany. Do ograniczenia liczby prób logowania serwer liczy tylko jego skrót ważny jeden dzień i kasuje go po 2 godzinach.</li>
+            <li><b>Adres IP:</b> nie zapisuję go w całości. Żeby ograniczyć liczbę prób logowania, serwer przez krótki czas (do 2 godzin) trzyma tylko jego skrót, z którego nie da się odczytać adresu bez dodatkowych danych, i potem go kasuje.</li>
             <li><b>Podstawa prawna:</b> art. 6 ust. 1 lit. b RODO: prowadzenie konta, o które prosisz.</li>
             <li><b>Gdzie:</b> w bazie Cloudflare D1, z której korzysta serwer rankingu (Cloudflare Workers).</li>
-            <li><b>Jak długo:</b> dopóki konto istnieje. Wyniki bez konta trafiają do rankingu tylko z wpisanym nickiem.</li>
+            <li><b>Jak długo:</b> dopóki konto istnieje; po jego usunięciu wyniki znikają. Wynik wpisany bez konta, z samym nickiem, zostaje w topce, dopóki go nie usunę. Usunę go na Twoją prośbę: napisz, jaki to nick.</li>
+            <li><b>Czy musisz podać dane:</b> nie. Nick jest potrzebny tylko wtedy, gdy chcesz trafić do topki lub założyć konto; bez konta możesz grać normalnie.</li>
             <li><b>Jak usunąć:</b> samodzielnie w grze: ekran „Topka”, potem „Usuń konto” (potrzebne hasło albo nowe hasło ustawione kodem odzyskiwania). Znika konto i wszystkie jego wyniki. W razie kłopotu napisz do mnie.</li>
           </ul>
         </section>
@@ -70,10 +73,12 @@
           <h2 id="pBeta">5. Konto cybersory (zamknięte testy)</h2>
           <p>Na stronie testuję osobne konto użytkownika. Zwykły gość go nie widzi i jego pliki się nie pobierają: działa tylko po wejściu ze specjalnego linku testowego. Jeśli bierzesz udział w testach:</p>
           <ul>
-            <li><b>Logowanie:</b> kluczem dostępu (passkey) zapisanym na Twoim urządzeniu albo przez konto GitHub lub Discord. Strona nie zna i nie przechowuje haseł. Przy logowaniu przez GitHub albo Discord dostaję z tych serwisów identyfikator konta i nazwę użytkownika.</li>
+            <li><b>Wiek:</b> konto mogą założyć osoby, które mają co najmniej 16 lat; przy zakładaniu zaznaczasz, że je masz.</li>
+            <li><b>Logowanie:</b> kluczem dostępu (passkey) zapisanym na Twoim urządzeniu albo przez konto GitHub lub Discord. W tym koncie nie ma haseł, które mógłbym poznać albo przechowywać. Przy logowaniu przez GitHub albo Discord dostaję z tych serwisów identyfikator konta i nazwę użytkownika; źródłem tych danych jest wtedy dany serwis, na Twoje polecenie.</li>
             <li><b>Jakie dane:</b> nick, klucz publiczny klucza dostępu, lista aktywnych sesji i urządzeń, a jeśli sam je dodasz: adres e-mail, zdjęcie profilowe, opis i linki w profilu. Do tego wyniki z gry oraz odznaki i lista urządzeń z programów, które sam połączysz z kontem.</li>
             <li><b>Ochrona przed botami:</b> przy zakładaniu konta działa Cloudflare Turnstile, który sprawdza, czy po drugiej stronie jest człowiek.</li>
             <li><b>Podstawa prawna:</b> art. 6 ust. 1 lit. b RODO: prowadzenie konta, o które prosisz.</li>
+            <li><b>Czy musisz podać dane:</b> nie, konto jest dobrowolne; bez nicku nie założę konta, ale gra działa bez niego.</li>
             <li><b>Gdzie:</b> na serwerze Cloudflare Workers z bazą D1 i magazynem plików R2.</li>
             <li><b>Jak długo:</b> dopóki konto istnieje. Usuniesz je w ustawieniach konta albo pisząc do mnie; razem z nim znikają wszystkie powiązane dane.</li>
           </ul>
@@ -87,10 +92,10 @@
               <thead><tr><th scope="col">Kto</th><th scope="col">Po co</th><th scope="col">Co widzi</th><th scope="col">Gdzie</th></tr></thead>
               <tbody>
                 <tr><td><b>Web3Forms</b><br>Web3Creative, Indie</td><td>Doręcza wiadomość z formularza na moją skrzynkę i odsiewa spam</td><td>Treść wiadomości, imię, e-mail albo telefon, adres IP, czas i adres strony, z której wysłano formularz. Do sprawdzenia spamu może przekazać adres IP i e-mail usługom CleanTalk i Akismet.</td><td>Serwery Amazon Web Services; firma działa z Indii</td></tr>
-                <tr><td><b>hCaptcha</b><br>Intuition Machines, Inc., USA</td><td>Sprawdza, czy formularz wypełnia człowiek. Działa w ramach usługi Web3Forms.</td><td>Adres IP, dane o urządzeniu i przeglądarce, ruchy myszy, przewijanie i naciśnięcia klawiszy w czasie weryfikacji. Nie widzi treści wiadomości.</td><td>Centra danych w Europie i w USA</td></tr>
+                <tr><td><b>hCaptcha</b><br>Intuition Machines, Inc., USA</td><td>Sprawdza, czy formularz wypełnia człowiek. Działa w ramach usługi Web3Forms.</td><td>Adres IP, dane o urządzeniu i przeglądarce, ruchy myszy, przewijanie i naciśnięcia klawiszy w czasie weryfikacji. Nie widzi treści wiadomości.</td><td>Dane z UE są przekazywane do USA (według polityki hCaptcha)</td></tr>
                 <tr><td><b>Zoho Mail</b><br>Zoho Corporation B.V., Holandia</td><td>Moja skrzynka pocztowa</td><td>Wiadomości, które do mnie wysyłasz, i moje odpowiedzi</td><td>Centra danych w UE (Amsterdam, Dublin)</td></tr>
-                <tr><td><b>Cloudflare</b><br>Cloudflare, Inc., USA</td><td>Sieć, przez którą idzie ruch do strony, ochrona przed atakami, serwery i bazy rankingu gry oraz konta testowego</td><td>Adres IP i dane techniczne każdego żądania; dane kont opisane w punktach 4 i 5</td><td>Centra danych w Europie i w USA</td></tr>
-                <tr><td><b>GitHub</b><br>GitHub, Inc., USA</td><td>Hosting plików strony (GitHub Pages)</td><td>Adres IP odwiedzającego, zapisywany ze względów bezpieczeństwa. Ruch idzie przez Cloudflare, więc GitHub widzi głównie adresy Cloudflare.</td><td>USA</td></tr>
+                <tr><td><b>Cloudflare</b><br>Cloudflare, Inc., USA</td><td>Sieć, przez którą idzie ruch do strony, ochrona przed atakami, serwery i bazy rankingu gry oraz konta testowego. Przy sprawdzaniu, czy jesteś człowiekiem na koncie testowym (Turnstile), działa na moje zlecenie, a w części dotyczącej ulepszania tej usługi jako odrębny administrator.</td><td>Adres IP i dane techniczne każdego żądania; dane kont opisane w punktach 4 i 5</td><td>Centra danych w Europie i w USA</td></tr>
+                <tr><td><b>GitHub</b><br>GitHub, Inc., USA</td><td>Hosting plików strony (GitHub Pages)</td><td>Adres IP i podstawowe dane techniczne odwiedzającego w swoich dziennikach. GitHub jest tu odrębnym administratorem tych dzienników. Ruch idzie przez Cloudflare, więc GitHub widzi głównie adresy Cloudflare.</td><td>USA</td></tr>
                 <tr><td><b>GitHub albo Discord</b><br>tylko konto testowe</td><td>Logowanie do konta testowego, jeśli wybierzesz ten sposób</td><td>To, że logujesz się do cybersora.pl</td><td>USA</td></tr>
               </tbody>
             </table>
@@ -102,12 +107,12 @@
             <li><b>Web3Forms (Indie):</b> standardowe klauzule umowne Komisji Europejskiej (art. 46 ust. 2 lit. c RODO), włączone do umowy powierzenia Web3Forms.</li>
             <li><b>Zoho Mail:</b> skrzynka jest w europejskim centrum danych; wewnątrz grupy Zoho obowiązują standardowe klauzule umowne.</li>
           </ul>
-          <p>Kopię zabezpieczeń, o których tu mowa, znajdziesz w dokumentach tych firm: <a href="https://web3forms.com/dpa" target="_blank" rel="noopener noreferrer">Web3Forms</a>, <a href="https://www.hcaptcha.com/privacy" target="_blank" rel="noopener noreferrer">hCaptcha</a>, <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" target="_blank" rel="noopener noreferrer">Cloudflare</a>, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub</a>, <a href="https://www.zoho.com/privacy.html" target="_blank" rel="noopener noreferrer">Zoho</a>. Mogę też wskazać Ci właściwy fragment, jeśli napiszesz.</p>
+          <p>Informacje o zabezpieczeniach, o których tu mowa (m.in. standardowe klauzule umowne), znajdziesz w dokumentach tych firm: <a href="https://web3forms.com/dpa" target="_blank" rel="noopener noreferrer">Web3Forms</a>, <a href="https://www.hcaptcha.com/privacy" target="_blank" rel="noopener noreferrer">hCaptcha</a>, <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" target="_blank" rel="noopener noreferrer">Cloudflare</a>, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub</a>, <a href="https://www.zoho.com/privacy.html" target="_blank" rel="noopener noreferrer">Zoho</a>. Mogę też wskazać Ci właściwy fragment, jeśli napiszesz.</p>
         </section>
 
         <section id="przegladarka" aria-labelledby="pPrz">
           <h2 id="pPrz">7. Ciasteczka i pamięć przeglądarki</h2>
-          <p>Sama strona nie ustawia żadnych ciasteczek. Korzysta z pamięci przeglądarki (localStorage) tylko wtedy, gdy użyjesz funkcji, która tego wymaga. Te dane zostają na Twoim urządzeniu.</p>
+          <p>Strona w zwykłym przeglądaniu nie ustawia ciasteczek. Ciasteczko pojawia się dopiero wtedy, gdy zalogujesz się na konto: to techniczne ciasteczko sesji (<code>__Host-sesja</code>), które utrzymuje logowanie; skrypty strony go nie widzą. Poza tym strona korzysta z pamięci przeglądarki (localStorage) tylko wtedy, gdy użyjesz funkcji, która tego wymaga. Te dane zostają na Twoim urządzeniu.</p>
           <div class="tabela" role="region" aria-label="Pamięć przeglądarki" tabindex="0">
             <table>
               <thead><tr><th scope="col">Kiedy</th><th scope="col">Co jest zapisywane</th><th scope="col">Jak długo</th></tr></thead>
@@ -115,11 +120,12 @@
                 <tr><td>Otwierasz konfigurator ceny w Kontakcie</td><td>Twoje wybory w konfiguratorze (<code>konf_v1</code>), żeby nie przepadły po odświeżeniu. Nic nie jest wysyłane, dopóki sam nie dołączysz wyniku do wiadomości.</td><td>Do wyczyszczenia danych strony w przeglądarce</td></tr>
                 <tr><td>Grasz w DancyCloud</td><td>Ustawienia i postęp gry oraz wpisany nick (<code>dancycloud.nick</code>). Po zalogowaniu także znacznik sesji (<code>dancycloud.sesja</code>).</td><td>Sesja: 30 dni albo do wylogowania. Reszta: do wyczyszczenia danych strony</td></tr>
                 <tr><td>Bierzesz udział w testach konta</td><td>Znacznik udziału w testach (<code>cybersora.beta</code>) i dane sesji konta (<code>cybersora.konto.sesja</code>).</td><td>Do wylogowania albo wyczyszczenia danych strony</td></tr>
+                <tr><td>Logujesz się na konto</td><td>Techniczne ciasteczko sesji (<code>__Host-sesja</code>), które utrzymuje logowanie.</td><td>Do wylogowania albo wygaśnięcia sesji</td></tr>
                 <tr><td>Wysyłasz formularz</td><td>Ciasteczka techniczne hCaptcha, potrzebne do sprawdzenia, że formularz wypełnia człowiek. Ustawia je hCaptcha, nie ja.</td><td>Według polityki hCaptcha: od jednego dnia do 30 dni</td></tr>
               </tbody>
             </table>
           </div>
-          <p>Wszystkie te zapisy są konieczne do dostarczenia funkcji, o którą sam prosisz (art. 399 ust. 3 Prawa komunikacji elektronicznej), dlatego strona nie pokazuje okna zgody na ciasteczka. Skrypt hCaptcha ładuje się dopiero wtedy, gdy klikniesz w formularz, a pliki gry dopiero po jej uruchomieniu.</p>
+          <p>Zapisy w localStorage i ciasteczko sesji są konieczne do dostarczenia funkcji, o którą sam prosisz (art. 399 ust. 3 Prawa komunikacji elektronicznej), dlatego strona nie pokazuje okna zgody na ciasteczka. Skrypt hCaptcha ładuje się dopiero wtedy, gdy dotkniesz formularza, a jego ciasteczka służą wyłącznie do sprawdzenia, że formularz wypełnia człowiek; uważam to za część zabezpieczenia formularza, o który prosisz. Pliki gry ładują się dopiero po jej uruchomieniu.</p>
         </section>
 
         <section id="prawa" aria-labelledby="pPrawa">
@@ -134,7 +140,8 @@
             <li>wnieść sprzeciw wobec przetwarzania opartego na moim uzasadnionym interesie (art. 6 ust. 1 lit. f RODO).</li>
           </ul>
           <p>Wystarczy wiadomość na <a href="mailto:{{>email}}">{{>email}}</a>. Odpowiadam bez zbędnej zwłoki, najpóźniej w ciągu miesiąca.</p>
-          <p>Jeśli uznasz, że przetwarzam dane niezgodnie z prawem, możesz złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stanisława Moniuszki 1A, 00-014 Warszawa, <a href="https://uodo.gov.pl/" target="_blank" rel="noopener noreferrer">uodo.gov.pl</a>). Skargę składa się na piśmie albo elektronicznie z podpisem, nie zwykłym e-mailem..</p>
+          <p><b>Sprzeciw:</b> jeśli przetwarzam Twoje dane dla mojego uzasadnionego interesu (art. 6 ust. 1 lit. f RODO), możesz w każdej chwili wnieść sprzeciw z powodów związanych z Twoją sytuacją. Napisz na <a href="mailto:{{>email}}">{{>email}}</a>.</p>
+          <p>Jeśli uznasz, że przetwarzam dane niezgodnie z prawem, możesz złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stanisława Moniuszki 1A, 00-014 Warszawa, <a href="https://uodo.gov.pl/" target="_blank" rel="noopener noreferrer">uodo.gov.pl</a>) albo do organu ochrony danych w swoim kraju. Skargę do UODO składasz po polsku: na piśmie, ustnie do protokołu w urzędzie albo elektronicznie przez adres do doręczeń elektronicznych lub skrzynkę podawczą urzędu, z podpisem (np. kwalifikowanym, zaufanym lub osobistym). Zwykły e-mail do urzędu nie wystarczy, bo zostanie pozostawiony bez rozpoznania. Zanim to zrobisz, możesz najpierw napisać do mnie, a postaram się sprawę rozwiązać.</p>
         </section>
 
         <section id="inne" aria-labelledby="pInne">
