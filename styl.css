@@ -370,6 +370,7 @@ html.mapa-biegnie .nav{-webkit-backdrop-filter:none;backdrop-filter:none;backgro
 
 /* cennik w Ofercie */
 .uslugi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;}
+.uslugi.uslugi--jedna{grid-template-columns:minmax(0,var(--measure));margin-bottom:24px;}
 .usl{
   display:flex;flex-direction:column;gap:.75rem;padding:22px 20px;border-radius:16px;background:#17171d;scroll-margin-top:84px;
   box-shadow:inset 0 1px 0 rgba(246,242,243,.07), 0 16px 34px -22px rgba(0,0,0,.8);
