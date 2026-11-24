@@ -4,8 +4,21 @@
       <p class="nadtytul">kim jestem</p>
       <h1 class="naglowek__h">O mnie</h1>
       <p class="naglowek__lead">Nazywam się Patryk Gwóźdź i stoję za cybersorą. Projektuję i piszę kod sam, od pierwszego szkicu po działający produkt. Każdy projekt na tej stronie zrobiłem ja, więc rozmawiasz z tym, kto wykonuje pracę.</p>
+      <!-- MIEJSCE NA ZDJĘCIE: prawdziwe zdjęcie z telefonu w naturalnym świetle, bez stocku.
+           Przed wgraniem usuń EXIF (lokalizacja, model aparatu), zapisz jako WebP (np. /assety/patryk.webp, ok. 640x800),
+           a tu wstaw: <img class="portret" src="/assety/patryk.webp" alt="Patryk Gwóźdź" width="640" height="800" loading="eager" decoding="async"> -->
     </div>
   </header>
+
+  <section class="sekcja sekcja--ciasna" aria-labelledby="coH">
+    <div class="sekcja__w">
+      <div class="sekcja__glowa">
+        <p class="nadtytul">co robię</p>
+        <h2 class="tytul" id="coH">Co robię i dla kogo</h2>
+        <p class="akapit">Pracuję z małymi firmami i jednoosobowymi działalnościami, które chcą być lepiej widoczne w Google albo mają powtarzalną robotę przy komputerze, którą da się oddać programowi. Robię trzy rzeczy: porządkuję widoczność firmy w Google, piszę skrypty, boty i aplikacje na zamówienie oraz stawiam proste strony firmowe.</p>
+      </div>
+    </div>
+  </section>
 
   <section class="sekcja sekcja--ciasna" aria-labelledby="umH">
     <div class="sekcja__w">
@@ -14,7 +27,7 @@
         <h2 class="tytul" id="umH">Co umiem i gdzie to widać</h2>
       </div>
       <div class="szesc">
-        <article class="kafel"><h3>Aplikacje na komputer</h3><p>Python, interfejs w HTML i CSS, baza danych, instalator na Windows. SalonDesk działa na co dzień w salonie beauty.</p><a class="lacze" href="/projekty/#salondesk">Zobacz SalonDeska &rarr;</a></article>
+        <article class="kafel"><h3>Aplikacje na komputer</h3><p>Python, interfejs w HTML i CSS, baza danych, instalator na Windows. SalonDesk to program na komputer do kasy, grafiku i kart klientek, który działa bez internetu.</p><a class="lacze" href="/projekty/#salondesk">Zobacz SalonDeska &rarr;</a></article>
         <article class="kafel"><h3>Strony bez szablonów</h3><p>HTML, CSS i JavaScript pisane od zera, z myślą o szybkości i widoczności w Google. Ta strona to mój kod.</p><a class="lacze" href="https://github.com/cybersora9/cybersora-pages" target="_blank" rel="noopener noreferrer">Kod tej strony &#8599;</a></article>
         <article class="kafel"><h3>Automatyzacje i boty</h3><p>Skrypty, boty na Discordzie i narzędzia z AI. Zbudowałem asystenta Meshugę, który pracuje u mnie codziennie.</p><a class="lacze" href="/projekty/#meshuga">Poznaj Meshugę &rarr;</a></article>
         <article class="kafel"><h3>Serwery i chmura</h3><p>Docker, Cloudflare Workers z bazą danych, sieć prywatna między stanowiskami. Stawiam też to, na czym program ma działać.</p></article>
@@ -24,12 +37,55 @@
     </div>
   </section>
 
+  <section class="sekcja sekcja--ciasna" aria-labelledby="jakH">
+    <div class="sekcja__w">
+      <div class="sekcja__glowa">
+        <p class="nadtytul">zasady pracy</p>
+        <h2 class="tytul" id="jakH">Jak pracuję i czego nie robię</h2>
+      </div>
+      <div class="szesc szesc--dwa">
+        <article class="kafel">
+          <h3>Jak pracuję</h3>
+          <ul class="lista">
+            <li>Piszesz dwa zdania o tym, czego potrzebujesz. Odpisuję zwykle w 24 godziny, najdalej w 2 dni robocze.</li>
+            <li>Cenę „od” widzisz z góry, a wiążącą dostajesz po krótkim opisie. Ruszam dopiero po Twoim „tak”.</li>
+            <li>Po odbiorze masz 14 dni bezpłatnych poprawek.</li>
+            <li>Kod źródłowy i prawa autorskie przenoszę na Ciebie krótką umową po zapłacie.</li>
+          </ul>
+        </article>
+        <article class="kafel">
+          <h3>Czego nie robię</h3>
+          <ul class="lista">
+            <li>Nie obiecuję miejsca w Google. Poprawiam to, na co mam wpływ, i mówię wprost, czego nie da się zagwarantować.</li>
+            <li>Nie wciskam szablonu ani dodatków, których nie potrzebujesz. Jeśli coś nie ma sensu, mówię to i odmawiam z krótkim powodem.</li>
+            <li>Nie piszę do firm z ofertą bez zapytania.</li>
+            <li>Nie podpisuję się pod cudzą pracą: wszystko, co pokazuję na tej stronie, zrobiłem sam.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sekcja sekcja--ciasna" aria-labelledby="kanH">
+    <div class="sekcja__w">
+      <div class="sekcja__glowa">
+        <p class="nadtytul">kontakt</p>
+        <h2 class="tytul" id="kanH">Jak się ze mną skontaktować</h2>
+        <p class="akapit">Wybierz, co Ci wygodniej. Na każdy kanał odpisuję w tym samym czasie.</p>
+      </div>
+      <div class="rzad">
+        <a class="btn" href="/kontakt/">Formularz kontaktowy &rarr;</a>
+        <a class="lacze" href="mailto:{{>email}}">{{>email}}</a>
+        <a class="lacze" href="https://github.com/cybersora9" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+      </div>
+    </div>
+  </section>
+
   <section class="sekcja reveal" aria-label="Kontakt">
     <div class="sekcja__w pas">
       <p class="pas__txt">Masz proces, który zjada Ci godziny? Opisz go, a powiem wprost, co da się z tego zrobić w kodzie, a czego nie warto.</p>
       <div class="rzad">
         <a class="btn" href="/kontakt/">Napisz do mnie &rarr;</a>
-        <a class="lacze" href="mailto:{{>email}}">{{>email}}</a>
       </div>
     </div>
   </section>
