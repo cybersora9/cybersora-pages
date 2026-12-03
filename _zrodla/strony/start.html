@@ -1,4 +1,4 @@
-<!--{"wyjscie":"index.html","tytul":"cybersora: programy, strony i automatyzacje na zamówienie","opis":"Programy, strony, automatyzacje i wizytówki Google dla firm z całej Polski. Praca zdalna, cena z góry. Zacznij od darmowego skanu widoczności w Google.","kanon":"/","cialo":"start"}-->
+<!--{"wyjscie":"index.html","tytul":"cybersora: Patryk Gwóźdź, grafika, strony i programy","opis":"Patryk Gwóźdź: coverarty jako deadsora, strony, programy, boty i widoczność w Google. Praca zdalna, cena z góry. Zacznij od darmowego skanu strony.","kanon":"/","cialo":"start"}-->
 <!--GLOWA-->
 <script type="application/ld+json">
 {
@@ -32,142 +32,119 @@
   }
 }
 </script>
+<link rel="stylesheet" href="/start.css?v={{v:start.css}}">
+<link rel="preload" as="image" imagesrcset="/assety/prace/live-and-die-480.webp 480w, /assety/prace/live-and-die-960.webp 960w" imagesizes="(max-width:860px) 78vw, 46vw" fetchpriority="high">
 <!--/GLOWA-->
 <!--SKRYPTY-->
-<script src="/mapa-pl.js?v={{v:mapa-pl.js}}" defer></script>
+<script src="/start.js?v={{v:start.js}}" defer></script>
 <!--/SKRYPTY-->
-  <!-- HERO: mapa Polski (app.js, blok MAPA) jako tło; na telefonie mapa jest osobnym blokiem nad tekstem (miejsce rezerwuje CSS) -->
-  <section class="hero" aria-labelledby="heroH">
-    <div class="hero__tlo" id="stage"><canvas id="map"></canvas></div>
-    <span class="hero__stamp" aria-hidden="true">made in poland</span>
-    <div class="hero__type">
-      <h1 class="hero__h" id="heroH">Programy, strony i&nbsp;automatyzacje<span class="thin">dla firm z całej Polski</span></h1>
-      <p class="hero__lead">Piszę programy na zamówienie, robię strony i wizytówki Google. Pracuję zdalnie, a cenę znasz, zanim zacznę. Najprościej zacząć od darmowego skanu: w 2 dni robocze wiesz, co Google widzi u Ciebie i co poprawić najpierw.</p>
-      <div class="hero__ctas">
-        <a class="btn" href="#skan">Zamów darmowy skan</a>
-        <a class="btn btn--obrys" href="/oferta/#cennik">Zobacz ceny</a>
+
+  <section class="h" aria-labelledby="heroH" data-hero>
+    <div class="h__tekst">
+      <p class="mono">cybersora · grafika, strony, programy</p>
+      <h1 id="heroH">Patryk <br>Gwóźdź</h1>
+      <p class="h__manifest">Rysuję okładki, piszę programy i stawiam strony. <span class="rob">robocze</span></p>
+      <div class="rzad">
+        <a class="btn" href="#napisz" data-temat="Darmowy skan widoczności">Darmowy skan strony</a>
+        <a class="btn btn--obrys" href="#prace">Zobacz prace</a>
       </div>
+      <p class="h__nota mono">skan {{>cena-skan}} · raport do 2 dni roboczych</p>
     </div>
-    <dl class="hero__rail">
-      <div class="hero__fact"><dt>Ceny z góry</dt><dd>wizytówka Google {{>cena-start}}</dd></div>
-      <div class="hero__fact"><dt>Odpowiedź</dt><dd>zwykle w 24 godziny</dd></div>
-      <div class="hero__fact"><dt>Po odbiorze</dt><dd>14 dni poprawek w cenie</dd></div>
-    </dl>
+    <div class="h__sztuka">
+      <span class="w w--kosc" aria-hidden="true"></span>
+      <span class="w w--fiolet" aria-hidden="true"></span>
+      <div class="w w--praca"><img src="/assety/prace/live-and-die-480.webp" srcset="/assety/prace/live-and-die-480.webp 480w, /assety/prace/live-and-die-960.webp 960w" sizes="(max-width:860px) 78vw, 46vw" width="960" height="960" alt="Coverart „;live &amp; die”: postać w czarnym tuszu na kolażu w karmazynie i fiolecie" fetchpriority="high" decoding="async"></div>
+      <svg class="w w--plamy" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M5.70 18.22L4.95 19.36L4.43 19.63L3.40 19.18L3.34 18.65L2.68 17.91L3.23 17.26L4.31 17.35L5.67 17.12ZM5.15 2.15L5.07 2.28L4.95 2.26L4.81 2.25L4.71 2.19L4.80 2.08L4.84 2.05L4.95 1.99L5.08 2.08ZM3.58 18.91L3.37 19.31L3.01 19.41L2.61 19.25L2.28 19.15L2.49 18.75L2.69 18.50L3.07 18.44L3.18 18.69ZM-1.34 -12.56L-1.27 -12.37L-1.45 -12.32L-1.70 -12.39L-1.81 -12.45L-1.85 -12.64L-1.68 -12.89L-1.46 -12.76L-1.21 -12.69ZM-0.93 10.79L-0.95 10.89L-1.09 11.02L-1.22 10.99L-1.29 10.84L-1.25 10.71L-1.19 10.70L-1.09 10.58L-1.00 10.65ZM4.10 10.74L4.12 10.98L3.98 10.94L3.82 11.04L3.76 10.81L3.62 10.61L3.79 10.40L3.99 10.49L4.08 10.58ZM1.90 1.02L1.83 1.25L1.69 1.35L1.46 1.17L1.37 1.13L1.31 0.92L1.54 0.80L1.72 0.65L1.81 0.90ZM2.11 9.88L1.90 10.03L1.79 10.27L1.62 10.21L1.46 9.95L1.40 9.81L1.58 9.58L1.81 9.60L2.02 9.77ZM4.73 6.02L4.75 6.10L4.62 6.20L4.47 6.13L4.46 6.09L4.35 5.94L4.47 5.87L4.61 5.84L4.66 5.90ZM-0.83 16.55L-0.93 16.66L-1.10 16.94L-1.29 16.76L-1.54 16.61L-1.33 16.49L-1.34 16.25L-1.11 16.24L-1.03 16.34ZM-3.14 11.98L-3.39 12.19L-3.49 12.21L-3.67 12.21L-3.77 12.10L-3.76 11.90L-3.63 11.65L-3.46 11.81L-3.36 11.82ZM-0.89 6.02L-0.96 6.26L-1.15 6.34L-1.32 6.35L-1.45 6.12L-1.55 5.88L-1.41 5.87L-1.17 5.78L-1.01 5.89ZM-0.22 8.06L-0.28 8.32L-0.47 8.27L-0.67 8.35L-0.78 8.17L-0.74 8.00L-0.62 7.81L-0.47 7.67L-0.25 7.88ZM1.91 19.66L1.83 19.98L1.54 20.08L1.26 20.07L1.05 19.79L0.76 19.55L1.12 19.04L1.55 19.35L1.85 19.45ZM-3.54 2.19L-3.73 2.37L-3.81 2.37L-3.90 2.32L-4.05 2.28L-4.02 2.09L-3.93 2.02L-3.79 2.02L-3.67 2.01ZM-2.68 5.01L-2.75 5.16L-2.83 5.21L-2.93 5.16L-3.04 5.07L-3.03 4.95L-2.97 4.91L-2.85 4.88L-2.73 4.95ZM3.29 -0.74L3.20 -0.63L3.10 -0.61L2.98 -0.53L2.86 -0.69L2.95 -0.84L2.97 -0.91L3.12 -0.98L3.25 -0.83ZM2.50 4.71L2.44 4.83L2.31 4.86L2.21 4.90L2.14 4.74L2.16 4.67L2.20 4.54L2.33 4.52L2.38 4.61ZM2.76 16.57L2.46 16.94L2.21 17.20L1.81 16.90L1.44 16.76L1.46 16.44L1.74 16.10L2.22 15.96L2.64 16.28ZM4.72 12.55L4.75 12.69L4.59 12.83L4.40 12.77L4.26 12.64L4.30 12.50L4.43 12.39L4.59 12.38L4.65 12.40ZM-2.03 3.88L-2.21 4.05L-2.33 4.16L-2.49 4.13L-2.64 3.94L-2.72 3.77L-2.56 3.58L-2.32 3.48L-2.18 3.71ZM7.24 9.24L7.20 9.50L7.00 9.65L6.66 9.64L6.68 9.43L6.65 9.13L6.73 8.88L6.98 8.78L7.10 9.04ZM103.33 19.25L102.37 20.47L101.89 20.45L100.70 20.73L100.57 19.58L100.00 18.58L101.15 17.89L101.90 17.83L102.38 18.12ZM96.36 13.05L96.11 13.29L96.02 13.28L95.80 13.21L95.65 13.16L95.71 12.92L95.87 12.76L96.03 12.76L96.20 12.88ZM106.92 15.29L106.92 15.42L106.78 15.45L106.61 15.40L106.52 15.36L106.59 15.22L106.63 15.18L106.78 15.15L106.94 15.18ZM95.85 17.30L95.76 17.37L95.70 17.47L95.62 17.46L95.51 17.34L95.57 17.23L95.62 17.21L95.72 17.17L95.82 17.21ZM91.05 18.12L90.86 18.48L90.67 18.58L90.32 18.45L90.19 18.21L90.24 17.95L90.39 17.91L90.66 17.64L90.83 17.87ZM96.69 26.03L96.69 26.20L96.51 26.21L96.33 26.19L96.22 26.15L96.12 25.96L96.33 25.87L96.50 25.77L96.62 25.87ZM100.14 7.48L100.09 7.93L99.90 7.80L99.50 7.97L99.32 7.70L99.50 7.30L99.60 7.14L99.85 6.77L100.02 7.07ZM103.33 -1.59L103.22 -1.48L103.11 -1.33L102.95 -1.41L102.91 -1.50L102.82 -1.64L102.95 -1.81L103.12 -1.88L103.29 -1.70ZM100.93 12.87L100.82 12.98L100.62 13.25L100.46 13.22L100.24 12.95L100.38 12.81L100.46 12.65L100.60 12.56L100.81 12.73ZM101.63 26.08L101.46 26.24L101.34 26.24L101.21 26.32L100.98 26.14L101.01 26.01L101.16 25.87L101.35 25.75L101.51 25.91ZM96.90 9.56L97.01 9.80L96.78 9.93L96.54 9.76L96.50 9.66L96.43 9.45L96.63 9.38L96.77 9.21L96.89 9.30ZM104.20 16.31L104.30 16.56L103.90 16.85L103.46 16.90L103.26 16.44L103.20 16.19L103.44 15.93L103.87 15.92L104.16 15.89ZM101.38 3.84L101.36 4.26L101.17 4.22L100.69 4.33L100.40 4.01L100.48 3.59L100.86 3.30L101.14 3.52L101.42 3.51ZM101.41 7.83L101.32 7.91L101.19 8.12L101.04 8.04L101.03 7.92L100.89 7.73L101.00 7.71L101.18 7.54L101.36 7.66ZM94.20 13.40L94.10 13.56L93.96 13.68L93.68 13.69L93.57 13.52L93.48 13.30L93.66 13.18L93.91 13.10L94.11 13.17ZM95.59 25.88L95.34 26.24L95.12 26.44L94.79 26.31L94.67 26.12L94.40 25.75L94.86 25.42L95.17 25.51L95.60 25.64ZM99.68 6.04L99.51 6.37L99.35 6.47L99.14 6.32L98.75 6.14L98.88 5.88L99.07 5.68L99.37 5.55L99.51 5.80ZM92.16 18.13L91.98 18.38L91.79 18.85L91.44 18.74L91.13 18.28L91.10 17.93L91.45 17.76L91.80 17.74L92.14 17.87ZM102.01 10.90L102.19 11.10L101.81 11.24L101.51 11.17L101.30 11.00L101.36 10.74L101.54 10.68L101.86 10.39L102.06 10.57ZM95.30 10.48L95.31 10.74L95.08 10.86L94.91 10.75L94.85 10.60L94.80 10.41L94.88 10.20L95.11 10.29L95.35 10.37ZM104.32 10.35L104.24 10.47L104.08 10.61L103.85 10.70L103.75 10.43L103.79 10.25L103.90 10.19L104.07 10.03L104.30 10.13ZM102.59 4.62L102.63 4.84L102.42 4.84L102.25 4.88L102.08 4.70L102.00 4.50L102.23 4.29L102.43 4.25L102.64 4.47ZM99.10 8.19L99.01 8.44L98.80 8.38L98.63 8.47L98.54 8.31L98.52 8.10L98.63 8.03L98.84 7.98L99.04 8.07ZM94.73 18.14L94.48 18.48L94.26 18.42L93.93 18.46L93.66 18.33L93.81 18.01L94.03 17.86L94.23 17.86L94.54 17.98ZM93.00 7.51L92.97 7.94L92.72 8.20L92.26 8.06L92.31 7.72L91.97 7.26L92.28 7.08L92.66 6.78L93.09 7.23ZM105.66 14.82L105.56 14.91L105.46 15.02L105.31 14.98L105.29 14.88L105.32 14.75L105.35 14.64L105.44 14.64L105.52 14.75ZM96.64 26.55L96.46 26.67L96.38 26.86L96.24 26.80L96.09 26.64L95.97 26.48L96.13 26.25L96.37 26.26L96.52 26.44ZM99.44 2.51L99.14 2.86L98.94 2.92L98.50 2.83L98.46 2.62L98.31 2.31L98.66 1.90L98.96 2.13L99.40 2.08ZM96.86 84.90L96.89 86.16L96.08 86.16L95.34 86.46L94.89 85.53L94.72 84.39L94.94 83.90L96.13 83.33L97.04 84.05ZM97.10 67.17L96.98 67.25L96.92 67.38L96.79 67.40L96.75 67.27L96.70 67.09L96.80 66.98L96.94 66.96L97.02 67.08ZM94.81 69.02L94.76 69.13L94.62 69.29L94.42 69.18L94.35 69.14L94.35 68.95L94.41 68.79L94.64 68.74L94.86 68.83ZM106.81 70.00L106.49 70.24L106.32 70.36L105.99 70.47L105.83 70.23L105.59 69.83L106.02 69.66L106.31 69.43L106.54 69.78ZM97.99 77.28L97.67 77.57L97.53 77.61L97.35 77.70L97.22 77.44L97.25 77.18L97.26 76.81L97.53 76.85L97.77 77.00ZM99.86 72.60L99.77 72.67L99.68 72.76L99.56 72.70L99.47 72.63L99.55 72.53L99.55 72.50L99.67 72.39L99.83 72.47ZM102.35 65.64L102.34 65.85L102.18 65.93L102.01 65.84L101.84 65.73L101.77 65.57L101.95 65.36L102.19 65.46L102.39 65.41ZM95.83 80.95L95.48 81.15L95.35 81.32L95.16 81.41L95.07 81.14L94.97 80.76L95.18 80.49L95.37 80.67L95.55 80.77ZM97.39 74.44L97.35 74.59L97.29 74.60L97.20 74.58L97.09 74.48L97.03 74.39L97.18 74.32L97.29 74.31L97.43 74.37ZM95.83 79.09L95.62 79.33L95.47 79.47L95.34 79.36L95.28 79.22L95.10 79.02L95.31 78.87L95.48 78.89L95.68 78.86ZM100.25 69.57L100.12 69.76L100.04 69.95L99.82 69.77L99.77 69.68L99.80 69.49L99.81 69.30L100.04 69.19L100.24 69.38ZM97.22 79.33L96.91 79.65L96.76 79.70L96.51 79.71L96.17 79.52L96.17 79.14L96.54 79.12L96.77 79.02L96.99 79.08ZM103.44 70.76L103.38 70.86L103.29 70.93L103.14 70.89L103.09 70.83L103.00 70.67L103.19 70.61L103.30 70.62L103.37 70.66ZM90.76 76.36L90.59 76.55L90.27 76.78L90.03 76.56L89.72 76.45L89.79 76.17L90.05 76.08L90.27 75.95L90.64 76.18ZM99.51 86.89L99.49 87.06L99.32 87.22L99.08 87.12L99.03 87.00L99.05 86.76L99.15 86.56L99.32 86.56L99.47 86.78ZM99.15 73.00L99.17 73.12L99.07 73.24L98.94 73.14L98.89 73.08L98.93 72.92L98.95 72.84L99.08 72.82L99.13 72.91ZM4.21 95.94L4.30 97.04L3.51 97.86L2.73 97.19L2.03 96.55L2.36 95.43L2.60 94.58L3.48 94.49L4.82 95.33ZM15.46 88.77L15.41 88.94L15.31 88.97L15.07 88.96L14.95 88.90L14.95 88.64L15.15 88.47L15.32 88.55L15.41 88.57ZM1.29 95.15L1.02 95.59L0.84 95.87L0.44 95.77L0.06 95.36L0.29 94.96L0.49 94.58L0.81 94.48L1.25 94.75ZM6.27 98.05L6.17 98.16L6.08 98.16L5.96 98.19L5.84 98.12L5.89 98.00L5.94 97.89L6.07 97.93L6.17 97.92ZM4.22 93.86L4.22 94.29L3.80 94.36L3.39 94.22L3.30 94.09L3.06 93.63L3.48 93.47L3.77 93.20L3.96 93.61ZM9.55 93.17L9.55 93.38L9.42 93.37L9.21 93.50L9.18 93.23L9.13 93.03L9.28 93.00L9.43 92.82L9.58 93.05ZM3.47 90.99L3.36 91.12L3.30 91.11L3.15 91.16L3.08 91.06L3.12 90.92L3.18 90.80L3.28 90.77L3.34 90.85ZM9.36 94.41L9.27 94.64L9.10 94.68L8.89 94.65L8.86 94.54L8.83 94.28L8.94 94.10L9.10 94.09L9.36 94.21ZM-4.43 102.11L-4.56 102.23L-4.62 102.22L-4.73 102.31L-4.77 102.18L-4.87 102.03L-4.70 102.01L-4.60 101.88L-4.55 102.03ZM4.81 88.93L4.74 89.00L4.61 89.03L4.48 89.03L4.40 88.98L4.40 88.85L4.50 88.73L4.61 88.79L4.67 88.81ZM5.22 80.27L4.84 80.56L4.68 80.65L4.20 80.67L4.17 80.43L4.16 80.11L4.28 79.77L4.62 79.71L4.82 79.97ZM12.02 86.66L11.86 86.93L11.74 86.95L11.48 86.88L11.29 86.79L11.12 86.50L11.38 86.40L11.71 86.20L11.84 86.39ZM4.61 90.84L4.45 90.94L4.39 91.00L4.25 90.95L4.07 90.89L4.12 90.75L4.22 90.67L4.37 90.61L4.47 90.66ZM5.29 88.02L5.33 88.27L5.15 88.26L4.96 88.28L4.78 88.13L4.75 87.92L4.99 87.70L5.16 87.82L5.31 87.79Z"/></svg>
+      <p class="w w--pasek">;live &amp; die <span>deadsora · 死空</span></p>
+    </div>
   </section>
 
-  <section class="sekcja reveal" id="skan" aria-labelledby="skanH">
-    <div class="sekcja__w skan">
-      <div class="skan__txt">
-        <p class="nadtytul">darmowy skan</p>
-        <h2 class="tytul" id="skanH">Czy Google widzi Twoją firmę?</h2>
-        <p class="akapit">Podajesz adres strony, a ja sprawdzam, czy Google ją widzi i umie pokazać w wynikach, czy działa na telefonie i czy szybko się ładuje.</p>
-        <div class="rzad">
-          <a class="btn" href="#napisz" data-temat="Darmowy skan widoczności">Poproś o skan &rarr;</a>
-          <a class="lacze" href="/oferta/#google">Co jest po skanie</a>
+  <section class="man" aria-label="Manifest">
+    <div class="man__w">
+      <p class="mono">manifest <span class="rob">teksty robocze, Twoje zdania je zastąpią</span></p>
+      <p class="man__z" data-odsl><span>Tusz, plama, wydarty papier.</span></p>
+      <p class="man__z" data-odsl><span>A pod spodem równy, czysty kod.</span></p>
+      <p class="man__z" data-odsl><span>Okładka ma zatrzymać oko. Strona ma doprowadzić do wiadomości.</span></p>
+      <p class="man__z man__z--k" data-odsl><span>Cenę znasz, zanim zacznę.</span></p>
+    </div>
+  </section>
+
+  <section class="ds" id="prace" aria-labelledby="dsH">
+    <div class="s">
+      <header class="ds__g">
+        <span class="ds__ik">{{>ik-coverart}}</span>
+        <div>
+          <p class="mono">prace · coverart</p>
+          <h2 id="dsH">deadsora <span lang="ja">死空</span></h2>
+          <p>Pod tym pseudonimem robię coverarty. <i>Dead</i> to martwy, <i>sora</i> (空) to niebo: <b>martwe niebo</b>.</p>
         </div>
+      </header>
+      <div class="ds__siatka">
+        <figure class="praca" data-odsl><div class="praca__o"><img src="/assety/prace/live-and-die-480.webp" srcset="/assety/prace/live-and-die-480.webp 480w, /assety/prace/live-and-die-960.webp 960w" sizes="(max-width:860px) 46vw, 380px" width="960" height="960" alt="Coverart „;live &amp; die”, postać w tuszu" loading="lazy" decoding="async"></div><figcaption>;live &amp; die</figcaption></figure>
+        <figure class="praca" data-odsl><div class="praca__o"><img src="/assety/prace/live-and-die-tekst-480.webp" srcset="/assety/prace/live-and-die-tekst-480.webp 480w, /assety/prace/live-and-die-tekst-960.webp 960w" sizes="(max-width:860px) 46vw, 380px" width="960" height="960" alt="Typografia „;live &amp; die” na zachlapanym papierze" loading="lazy" decoding="async"></div><figcaption>;live &amp; die, strona z tekstem</figcaption></figure>
+        <figure class="praca" data-odsl><div class="praca__o"><img src="/assety/prace/dead-sora-480.webp" srcset="/assety/prace/dead-sora-480.webp 480w, /assety/prace/dead-sora-960.webp 960w" sizes="(max-width:860px) 46vw, 380px" width="960" height="960" alt="Różowa okładka z krzyżem, kotem i nietoperzem" loading="lazy" decoding="async"></div><figcaption>DEAD SORA</figcaption></figure>
+        <figure class="praca" data-odsl><div class="praca__o"><img src="/assety/prace/koty-mgla-480.webp" srcset="/assety/prace/koty-mgla-480.webp 480w, /assety/prace/koty-mgla-960.webp 960w" sizes="(max-width:860px) 46vw, 380px" width="960" height="960" alt="Czarno-biały pejzaż z kotami i kwiatami" loading="lazy" decoding="async"></div><figcaption>koty we mgle</figcaption></figure>
+        <figure class="praca" data-odsl><div class="praca__o"><img src="/assety/prace/sowa-480.webp" srcset="/assety/prace/sowa-480.webp 480w, /assety/prace/sowa-960.webp 960w" sizes="(max-width:860px) 46vw, 380px" width="960" height="960" alt="Jasny kolaż z sową w odcieniach różu" loading="lazy" decoding="async"></div><figcaption>sowa</figcaption></figure>
+        <figure class="praca" data-odsl><div class="praca__o"><img src="/assety/prace/koty-ksiezyc-480.webp" srcset="/assety/prace/koty-ksiezyc-480.webp 480w, /assety/prace/koty-ksiezyc-960.webp 960w" sizes="(max-width:860px) 46vw, 380px" width="960" height="960" alt="Czarny i biały kot przytulone pod księżycem" loading="lazy" decoding="async"></div><figcaption>pod księżycem</figcaption></figure>
       </div>
-      <div class="kafel skan__karta">
-        <p class="skan__cena"><b>{{>cena-skan}}</b><span>do 2 dni roboczych</span></p>
-        <ul class="lista lista--ptaszki">
-          <li>raport z listą usterek, zwykłym językiem</li>
-          <li>kolejność: co poprawić najpierw</li>
-          <li>nic nie musisz potem kupować</li>
-        </ul>
-      </div>
+      <p class="ds__cta"><a class="btn" href="/kontakt/?temat=Coverart%20na%20zam%C3%B3wienie">Zamów okładkę</a></p>
     </div>
   </section>
 
-  <section class="sekcja reveal" aria-labelledby="uslH">
-    <div class="sekcja__w">
-      <div class="sekcja__glowa">
-        <p class="nadtytul">co robię</p>
-        <h2 class="tytul" id="uslH">Trzy rzeczy, cena z góry</h2>
-      </div>
-      <div class="trojka">
-        <article class="kafel trojka__k">
-          <h3>Widoczność w Google</h3>
-          <p>Wizytówka Google i poprawki strony, żeby klienci trafiali do Ciebie, a nie do konkurencji.</p>
-          <dl class="ceny">
-            <div><dt>Skan widoczności</dt><dd>{{>cena-skan}}</dd></div>
-            <div><dt>Wizytówka i poprawki strony</dt><dd>{{>cena-start}}</dd></div>
-            <div><dt>Pełna widoczność</dt><dd>{{>cena-pelny}}</dd></div>
-          </dl>
-          <a class="lacze" href="/oferta/#google">Szczegóły &rarr;</a>
-        </article>
-        <article class="kafel trojka__k">
-          <h3>Automatyzacje</h3>
-          <p>Skrypty i boty, które robią za Ciebie powtarzalną robotę: raporty, zbieranie danych, powiadomienia.</p>
-          <dl class="ceny">
-            <div><dt>Mikro-skrypt</dt><dd>{{>cena-mikro}}</dd></div>
-            <div><dt>Skrypt</dt><dd>{{>cena-skrypt}}</dd></div>
-            <div><dt>Bot</dt><dd>{{>cena-bot}}</dd></div>
-          </dl>
-          <a class="lacze" href="/oferta/#kod">Szczegóły &rarr;</a>
-        </article>
-        <article class="kafel trojka__k">
-          <h3>Programy i strony</h3>
-          <p>Program pisany pod jedną firmę albo strona bez szablonu. Dostajesz kod i prawa do niego.</p>
-          <dl class="ceny">
-            <div><dt>Aplikacja</dt><dd>{{>cena-app}}</dd></div>
-            <div><dt>Strona firmowa</dt><dd>{{>cena-strona}}</dd></div>
-          </dl>
-          <a class="lacze" href="/oferta/#kod">Szczegóły &rarr;</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sekcja reveal" aria-labelledby="sdH">
-    <div class="sekcja__w">
-      <div class="sekcja__glowa">
-        <p class="nadtytul">wdrożenie</p>
-        <h2 class="tytul" id="sdH">Program, który działa w salonie codziennie</h2>
-      </div>
-      <article class="wdroz">
-        <div class="wdroz__txt">
-          <span class="pigulka">działa u klienta na co dzień</span>
-          <h3 class="wdroz__h">Salon<b>Desk</b></h3>
-          <p class="akapit">Salon beauty prowadził grafik, karty klientek i kasę w kilku miejscach naraz. Napisałem jeden program na komputer, który zbiera to w jednym miejscu i działa bez internetu.</p>
-          <ul class="lista">
-            <li>grafik zespołu, kasa, magazyn i karty klientek</li>
-            <li>dane zostają na komputerze salonu</li>
-            <li>używany w salonie codziennie</li>
-          </ul>
-          <div class="rzad">
-            <a class="btn" href="/kontakt/?temat=Aplikacja%20na%20zam%C3%B3wienie">Chcę coś podobnego &rarr;</a>
-            <a class="lacze" href="/projekty/#salondesk">Zobacz więcej ekranów</a>
-          </div>
-        </div>
-        <figure class="wdroz__zrzut">
-          <img src="/zrzuty_projektow/salondesk-01-pulpit.webp?v=2" alt="SalonDesk: cały dzień salonu na jednym ekranie, wizyty, zespół i sprawy do załatwienia." width="1600" height="1132" loading="lazy" decoding="async">
-          <figcaption>Pulpit SalonDeska. Zrzut na danych pokazowych.</figcaption>
-        </figure>
+  <section class="s pr" aria-labelledby="prH">
+    <p class="mono">prace · kod</p>
+    <h2 id="prH">Programy, które działają</h2>
+    <div class="pr__siatka">
+      <article class="pr__k pr__k--duzy" data-odsl>
+        <div class="praca__o"><img src="/zrzuty_projektow/salondesk-01-pulpit.webp?v=2" width="1600" height="1132" alt="SalonDesk: pulpit z wizytami i zespołem, dane pokazowe" loading="lazy" decoding="async"></div>
+        <h3>SalonDesk</h3>
+        <p>Grafik, kasa, magazyn i karty klientek salonu w jednym programie. Działa bez internetu i jest w salonie używany codziennie.</p>
+        <a href="/projekty/#salondesk">Zobacz ekrany &rarr;</a>
+      </article>
+      <article class="pr__k" data-odsl>
+        <div class="praca__o"><img src="/zrzuty_projektow/pycodemath.webp" width="1600" height="900" alt="Pycodemath w działaniu" loading="lazy" decoding="async"></div>
+        <h3>Pycodemath</h3>
+        <p>Sprawdza, czy funkcja liczy to, co mówi wzór. Publiczny, do zainstalowania z PyPI.</p>
+        <a href="/projekty/">Wszystkie projekty &rarr;</a>
       </article>
     </div>
   </section>
 
-  <section class="sekcja reveal" aria-labelledby="jakH">
-    <div class="sekcja__w">
-      <div class="sekcja__glowa">
-        <p class="nadtytul">jak pracuję</p>
-        <h2 class="tytul" id="jakH">Co się dzieje po Twojej wiadomości</h2>
+  <section class="s co" id="co-robie" aria-labelledby="coH">
+    <p class="mono">co robię</p>
+    <h2 id="coH">Jedna osoba, od tuszu po serwer</h2>
+    <ul class="co__siatka">
+      <li class="usluga usluga--glowna" id="skan" data-odsl-ik><span class="usluga__ik">{{>ik-google}}</span><h3>Widoczność w Google</h3><p>Zacznij od darmowego skanu: sprawdzam, czy Google widzi Twoją stronę, czy działa na telefonie i czy szybko się ładuje.</p><p class="usluga__cena">skan {{>cena-skan}} · potem pakiety od {{>cena-start}}</p><a class="btn btn--ciemny" href="#napisz" data-temat="Darmowy skan widoczności">Poproś o skan</a></li>
+      <li class="usluga " data-odsl-ik><span class="usluga__ik">{{>ik-coverart}}</span><h3>Coverart</h3><p>Okładka do utworu albo płyty, w stylu deadsory.</p><p class="usluga__cena">od 150&nbsp;zł <span class="rob">cena do potwierdzenia</span></p><a class="usluga__a" href="/kontakt/?temat=Coverart%20na%20zam%C3%B3wienie">Zapytaj o to &rarr;</a></li>
+      <li class="usluga " data-odsl-ik><span class="usluga__ik">{{>ik-grafika}}</span><h3>Grafika</h3><p>Plakaty, posty, banery i identyfikacja.</p><p class="usluga__cena">wycena po opisie <span class="rob">nowa usługa</span></p><a class="usluga__a" href="/kontakt/?temat=Grafika">Zapytaj o to &rarr;</a></li>
+      <li class="usluga " data-odsl-ik><span class="usluga__ik">{{>ik-strona}}</span><h3>Strona</h3><p>Strona firmowa bez szablonu, czytelna na telefonie.</p><p class="usluga__cena">{{>cena-strona}}</p><a class="usluga__a" href="/kontakt/?temat=Strona%20internetowa">Zapytaj o to &rarr;</a></li>
+      <li class="usluga " data-odsl-ik><span class="usluga__ik">{{>ik-meta}}</span><h3>Audyt Meta</h3><p>Facebook i Instagram: co działa i co poprawić.</p><p class="usluga__cena">{{>cena-meta}}</p><a class="usluga__a" href="/kontakt/?temat=Audyt%20Meta%20(Facebook%20i%20Instagram)">Zapytaj o to &rarr;</a></li>
+      <li class="usluga " data-odsl-ik><span class="usluga__ik">{{>ik-skrypt}}</span><h3>Skrypt</h3><p>Powtarzalna robota zrobiona za Ciebie.</p><p class="usluga__cena">{{>cena-mikro}}</p><a class="usluga__a" href="/kontakt/?temat=Skrypt%20lub%20automatyzacja">Zapytaj o to &rarr;</a></li>
+      <li class="usluga " data-odsl-ik><span class="usluga__ik">{{>ik-bot}}</span><h3>Bot</h3><p>Pilnuje czegoś całą dobę i odzywa się, kiedy trzeba.</p><p class="usluga__cena">{{>cena-bot}}</p><a class="usluga__a" href="/kontakt/?temat=Skrypt%20lub%20automatyzacja">Zapytaj o to &rarr;</a></li>
+      <li class="usluga " data-odsl-ik><span class="usluga__ik">{{>ik-aplikacja}}</span><h3>Aplikacja</h3><p>Program pisany pod jedną firmę.</p><p class="usluga__cena">{{>cena-app}}</p><a class="usluga__a" href="/kontakt/?temat=Aplikacja%20na%20zam%C3%B3wienie">Zapytaj o to &rarr;</a></li>
+    </ul>
+    <p class="co__wiecej"><a href="/oferta/">Pełna oferta i zasady &rarr;</a></p>
+  </section>
+
+  <section class="om" aria-labelledby="omH">
+    <div class="s om__w">
+      <img class="om__kot" src="/assety/kot-320.webp" width="320" height="320" alt="Znak cybersory: kot" loading="lazy" decoding="async">
+      <div>
+        <p class="mono">o mnie <span class="rob">robocze</span></p>
+        <h2 id="omH">cybersora to ja</h2>
+        <p>Nazywam się Patryk Gwóźdź. Projektuję i piszę sam, od pierwszego szkicu po działający produkt, więc rozmawiasz z tym, kto wykonuje pracę.</p>
+        <ol class="om__kroki"><li><b>Piszesz</b> dwa zdania.</li><li><b>Odpisuję</b> zwykle w 24 godziny, z ceną.</li><li><b>Decydujesz.</b> Ruszam po Twoim „tak”.</li><li><b>Odbierasz</b> i masz 14 dni poprawek.</li></ol>
+        <a href="/o-mnie/">Więcej o mnie &rarr;</a>
       </div>
-      <ol class="kroki">
-        <li class="kafel krok"><span class="krok__czas">dziś</span><h3><small>1</small>Piszesz</h3><p>Dwa zdania o tym, co chcesz zrobić albo co Cię spowalnia.</p></li>
-        <li class="kafel krok"><span class="krok__czas">zwykle 24 h · max 2 dni rob.</span><h3><small>2</small>Odpisuję</h3><p>Biorę zlecenie, dopytuję albo odmawiam z krótkim powodem. Jeśli biorę, dostajesz wiążącą cenę.</p></li>
-        <li class="kafel krok"><span class="krok__czas">bez zobowiązań</span><h3><small>3</small>Decydujesz</h3><p>Ruszam dopiero po Twoim „tak”. Wtedy ustalamy termin i płatność. Odmowa nic nie kosztuje.</p></li>
-        <li class="kafel krok"><span class="krok__czas">po odbiorze · 14 dni</span><h3><small>4</small>Odbierasz</h3><p>Dostajesz gotową pracę z instrukcją, a przez 14 dni poprawiam bezpłatnie.</p></li>
-      </ol>
     </div>
   </section>
 
-  <section class="sekcja reveal" id="napisz" aria-labelledby="napiszH">
-    <div class="sekcja__w napisz">
+  <section class="s ko" id="napisz" aria-labelledby="napiszH">
+    <div class="napisz">
       <div class="napisz__txt">
-        <p class="nadtytul">kontakt</p>
-        <h2 class="tytul" id="napiszH">Napisz, w czym pomóc</h2>
-        <p class="akapit">Dwa zdania wystarczą. Możesz też napisać prosto na <a href="mailto:{{>email}}">{{>email}}</a>.</p>
-        <p class="akapit akapit--maly">Wolisz od razu znać cenę programu? <a href="/kontakt/#konfigurator">Policz orientacyjnie w konfiguratorze &rarr;</a></p>
+        <p class="mono">kontakt</p>
+        <h2 id="napiszH">Napisz, w czym pomóc</h2>
+        <p>Dwa zdania wystarczą. Możesz też napisać prosto na <a href="mailto:{{>email}}">{{>email}}</a>.</p>
       </div>
       {{>formularz}}
     </div>

@@ -1,0 +1,44 @@
+# cybersora: „kolaż + precyzja”
+
+Strona o Patryku Gwóździu i jego portfolio. Prace są bohaterem, interfejs jest spokojny.
+Cel strony (wybrany 03.12): najpierw pisze **firma**. Główny przycisk: darmowy skan.
+
+## Kolory
+| Rola | Nazwa | Wartość |
+|---|---|---|
+| tło | tusz | #0b0a0d |
+| dział deadsora | czerń | #050406 |
+| papier, tekst na ciemnym | kość | #ece4da |
+| akcja, akcent ikon | karmazyn | #d4132b |
+| tekst akcentu na kości | krew | #8f0f22 |
+| tylko kolaż, nigdy przyciski | fiolet | #6d3a8c |
+| tekst drugorzędny | popiół | #b3a9ab |
+| powierzchnia karty | węgiel | #16131a |
+
+## Typografia
+Sora (nagłówki 700–800, tekst 400) i Geist Mono (nadtytuły, podpisy, ceny). 死空 krojem systemowym.
+H1 `clamp(3rem,7.6vw,6.4rem)`, H2 `clamp(1.9rem,4.6vw,3.4rem)`, manifest `clamp(1.9rem,5.2vw,4rem)`.
+
+## Siatka i odstępy
+Szerokość 1240 px, margines `clamp(16px,4vw,56px)`, sekcja `clamp(64px,10vw,128px)` w pionie.
+Prace 4 kolumny (2 na telefonie), usługi 4 / 2 / 1. Karty bez zaokrągleń; zaokrąglone tylko przyciski.
+Wydarty brzeg: wyłącznie hero, przejścia do sekcji z kości i odsłanianie.
+
+## deadsora
+Coverart. „deadsora · 死空 · martwe niebo”. Ten sam system, więcej czerni i tuszu. Podpis: dead = martwy, sora (空) = niebo.
+
+## Ikony
+`node _zrodla/ikony.mjs` → `assety/ikony/*.svg` i fragmenty `{{>ik-nazwa}}`. Siatka 48 px, brzeg cięty,
+kość (`currentColor`) + jeden akcent (`--akcent`). Bez cieni, gradientów i efektów.
+
+## Ruch (trzy animacje podpisowe)
+1. Odsłanianie wydartą krawędzią (`data-odsl`), raz.
+2. Warstwy hero: mysz i przewijanie, tylko `transform`.
+3. Ikona wycina się z góry, akcent wskakuje (`data-odsl-ik`).
+Tylko transform, opacity, clip-path. reduced motion: wszystko stoi i jest widoczne. Bez JS: wszystko widoczne.
+
+## Czego nie robimy
+Neonu, siatki cyber, narożników HUD, ciężkiego glitcha. Nie przerabiamy prac ani tekstów na nich.
+
+## Do potwierdzenia przed publikacją
+Teksty z żółtą etykietą „robocze”, cena coverartu od 150 zł, „Grafika” jako nowa usługa.
