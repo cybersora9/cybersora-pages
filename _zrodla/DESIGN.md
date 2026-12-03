@@ -41,4 +41,4 @@ Tylko transform, opacity, clip-path. reduced motion: wszystko stoi i jest widocz
 Neonu, siatki cyber, narożników HUD, ciężkiego glitcha. Nie przerabiamy prac ani tekstów na nich.
 
 ## Do potwierdzenia przed publikacją
-Teksty z żółtą etykietą „robocze”, cena coverartu od 150 zł, „Grafika” jako nowa usługa.
+Teksty z żółtą etykietą „robocze”, „Grafika” jako nowa usługa. Coverart od 150 zł potwierdzony 03.12.
