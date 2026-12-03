@@ -59,6 +59,7 @@ for (const n of readdirSync(join(zr, 'strony')).filter((x) => x.endsWith('.html'
   }
   // krój Deadsora wczytywany z wyprzedzeniem tylko tam, gdzie działa kolaz.css
   ust.krojWydarty = ust.cialo.startsWith('kolaz') ? '<link rel="preload" href="/fonts/deadsora-wydarty.woff2" as="font" type="font/woff2" crossorigin>\n' : '';
+  ust.skryptPaska = ust.cialo.startsWith('kolaz') ? wypelnij('<script src="/pasek.js?v={{v:pasek.js}}" defer></script>\n', ust) : '';
   ust.tresc = wypelnij(cialo.trim(), ust);
   ust.glowa = wypelnij(ust.glowa, ust);
   ust.skrypty = wypelnij(ust.skrypty, ust);

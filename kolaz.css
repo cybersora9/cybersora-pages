@@ -31,6 +31,44 @@ body.kolaz{--wyd:'Deadsora Wydarty','Deadsora Fallback',var(--f-sans);}
 .nav{view-transition-name:pasek;}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;}
 
+/* ---------- pasek „żywy tusz” (pasek.js): kolaż w lukach, pędzel pod menu, karmazynowa smuga u dołu ---------- */
+.kolaz .nav{background:#0e0d11;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0;}
+.kolaz :is(.nav__brand,.nav__links,.nav__side){z-index:2;}
+.kolaz :is(.nav__brand,.nav__side){position:relative;}
+@media (min-width:821px){.kolaz .nav__links{position:relative;}}
+.kolaz .nav__link{text-shadow:0 1px 2px #0b0a0d;}
+.kolaz .nav__cta{font:400 1.25rem/1.2 var(--wyd);font-synthesis:none;letter-spacing:.04em;padding:.55rem 1.25rem .5rem;}
+.kolaz .nav__burger{background:#0e0d11;}
+.kolaz .nav.ma-pedzel .nav__link:hover{background:none;color:#fff;}
+.kolaz .nav.ma-pedzel .nav__link[aria-current="page"]::after{display:none;}
+.tusz-fx{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;}
+.tusz-luka{position:absolute;top:0;height:64px;overflow:hidden;}
+/* brzegi luki wygaszone gradientem w kolorze paska (maska CSS kosztowała ok. 20% procesora w spoczynku) */
+.tusz-luka::before,.tusz-luka::after{content:"";position:absolute;top:0;bottom:0;left:0;width:20px;z-index:1;background:linear-gradient(90deg,#0e0d11,#0e0d1100);}
+.tusz-luka::after{left:auto;right:0;transform:scaleX(-1);}
+.tusz-el{position:absolute;left:0;top:0;width:0;height:0;}
+.tusz-dx,.tusz-dy,.tusz-ob{position:absolute;left:0;top:0;width:1px;height:1px;}
+.tusz-ob>svg{position:absolute;display:block;overflow:visible;}
+.tusz-dx{animation:tusz-dx calc(var(--tx)*1s) cubic-bezier(.45,.05,.55,.95) calc(var(--op)*-1s - var(--czas)) infinite alternate;will-change:transform;}
+.tusz-dy{animation:tusz-dy calc(var(--ty)*1s) cubic-bezier(.45,.05,.55,.95) calc(var(--op)*-.7s - var(--czas)) infinite alternate;will-change:transform;}
+.tusz-ob{animation:tusz-ob calc(var(--to)*1s) ease-in-out calc(var(--op)*-1.3s - var(--czas)) infinite alternate;will-change:transform;}
+@keyframes tusz-dx{from{transform:translateX(var(--x0));}to{transform:translateX(var(--x1));}}
+@keyframes tusz-dy{from{transform:translateY(var(--y0));}to{transform:translateY(var(--y1));}}
+@keyframes tusz-ob{from{transform:rotate(var(--r0));}to{transform:rotate(var(--r1)) scale(1.05);}}
+.tusz-pedzel{position:absolute;left:0;bottom:-8px;z-index:-1;width:100px;height:14px;transform-origin:0 50%;pointer-events:none;opacity:0;transition:transform .5s cubic-bezier(.3,1.45,.5,1),opacity .2s;}
+.tusz-pedzel.jest{opacity:.92;}
+.tusz-pedzel svg{display:block;width:100%;height:100%;overflow:visible;}
+.tusz-brzeg{position:absolute;left:0;top:100%;width:100%;display:block;margin-top:-1px;pointer-events:none;}
+.nav[data-stop] .tusz-fx *{animation-play-state:paused;}
+@media (max-width:820px){
+  .nav.is-open .tusz-brzeg{display:none;}
+  .tusz-pedzel{top:0;bottom:auto;}
+}
+@media (prefers-reduced-motion:reduce){
+  .tusz-dx,.tusz-dy,.tusz-ob{animation-play-state:paused;}
+  .tusz-pedzel{transition:none;}
+}
+
 /* ---------- podstrony: tusz, kosc, karmazyn; karty bez zaokraglen, zaokraglone tylko przyciski ---------- */
 body.kolaz{--ink:var(--tusz);--muted-dark:var(--szary);--th-label:var(--szary);}
 .podstrona .naglowek{background:var(--czern);border-bottom:0;padding-bottom:clamp(2.2rem,5vw,3.6rem);}
