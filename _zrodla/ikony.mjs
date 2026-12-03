@@ -59,7 +59,13 @@ for (const [id, ik] of Object.entries(IKONY)) {
   ziarno = [...id].reduce((s, c) => s * 31 + c.charCodeAt(0), 7) % 2147483646 + 1;
   const m = ik.m.map((s, i) => wydarty(s, dziura.has(`${id}:${i}`) ? .4 : .55)).join('');
   const a = ik.a.map((s) => wydarty(s, .4)).join('');
-  const svg = `<svg class="ik" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><path class="ik__m" fill="currentColor" fill-rule="evenodd" d="${m}"/><path class="ik__a" fill="var(--akcent,#e11d33)" d="${a}"/></svg>`;
+  let svg = `<svg class="ik" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><path class="ik__m" fill="currentColor" fill-rule="evenodd" d="${m}"/><path class="ik__a" fill="var(--akcent,#e11d33)" d="${a}"/></svg>`;
+  // Instagram: jedyny wyjątek od „kość + akcent”, nosi własne kolory serwisu (od żółtego w lewym dole po niebieski w prawym górze)
+  if (id === 'instagram') {
+    const stopnie = ['#feda75', '#fa7e1e', '#d62976', '#962fbf', '#4f5bd5'].map((k, i) => `<stop offset="${i / 4}" stop-color="${k}"/>`).join('');
+    svg = svg.replace(/fill="(currentColor|var\(--akcent,#e11d33\))"/g, 'fill="url(#ig-kolory)"')
+      .replace('<path', `<defs><linearGradient id="ig-kolory" gradientUnits="userSpaceOnUse" x1="5" y1="45" x2="43" y2="5">${stopnie}</linearGradient></defs><path`);
+  }
   writeFileSync(tu(`./czesci/ik-${id}.html`), svg + '\n');
   writeFileSync(tu(`./ikony-svg/${id}.svg`), svg.replace('<svg class="ik"', '<svg xmlns="http://www.w3.org/2000/svg" color="#ece4da"').replace(' aria-hidden="true" focusable="false"', '') + '\n');
   plansza.push([id, ik.nazwa, svg]);
