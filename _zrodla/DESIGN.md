@@ -19,6 +19,9 @@ Cel strony (wybrany 03.12): najpierw pisze **firma**. Główny przycisk: darmowy
 Sora (nagłówki 700–800, tekst 400) i Geist Mono (nadtytuły, podpisy, ceny). 死空 krojem systemowym.
 H1 `clamp(3rem,7.6vw,6.4rem)`, H2 `clamp(1.9rem,4.6vw,3.4rem)`, manifest `clamp(1.9rem,5.2vw,4rem)`.
 
+Deadsora Wydarty (`_zrodla/font.py`): logo napisowe, menu, nagłówki, manifest i nazwy kategorii, tylko od 20 px.
+Krój ma same wersaliki i jedną grubość; długie teksty, ceny i formularz zostają w Sorze.
+
 ## Siatka i odstępy
 Szerokość 1240 px, margines `clamp(16px,4vw,56px)`, sekcja `clamp(64px,10vw,128px)` w pionie.
 Prace 4 kolumny (2 na telefonie), usługi 4 / 2 / 1. Karty bez zaokrągleń; zaokrąglone tylko przyciski.

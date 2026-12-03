@@ -57,6 +57,8 @@ for (const n of readdirSync(join(zr, 'strony')).filter((x) => x.endsWith('.html'
   for (const [znak, klucz] of [['GLOWA', 'glowa'], ['SKRYPTY', 'skrypty']]) {
     cialo = cialo.replace(new RegExp(`<!--${znak}-->\\n?([\\s\\S]*?)<!--/${znak}-->\\n?`), (x, w) => { ust[klucz] = w.trim(); return ''; });
   }
+  // krój Deadsora wczytywany z wyprzedzeniem tylko tam, gdzie działa kolaz.css
+  ust.krojWydarty = ust.cialo.startsWith('kolaz') ? '<link rel="preload" href="/fonts/deadsora-wydarty.woff2" as="font" type="font/woff2" crossorigin>\n' : '';
   ust.tresc = wypelnij(cialo.trim(), ust);
   ust.glowa = wypelnij(ust.glowa, ust);
   ust.skrypty = wypelnij(ust.skrypty, ust);
