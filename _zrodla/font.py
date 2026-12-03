@@ -227,6 +227,13 @@ for z, (szer, w, s_) in CIENKIE.items():
     siew(z)
     dodaj(f'u{ord(z):04X}', [wydarty(kreska(k, w), .35) for k in L(s_)], szer, z)
 
+# 死 i 空: cieńsza kreska (dużo pociągnięć), ten sam cięty brzeg
+CJK = {'死': '2,2.5 45,2.5|14,3 11,13 3,23|11,14 22,14 19,27 12,38 3,47|8,22 14,29|28,10 28,40 32,45 44,45 45,35|43,13 29,26',
+       '空': '24,-3 24,6|4,19 4,9.5 44,9.5 43,18|18,15 15,21 8,26|30,15 30,21 34,23 41,23|12,31.5 36,31.5|24,32 24,45|3,45.5 45,45.5'}
+for z, s_ in CJK.items():
+    siew(z)
+    dodaj(f'u{ord(z):04X}', [wydarty(kreska(k, 5.4), .45) for k in L(s_)], 48, z)
+
 # pary liter (jednostki fontu, UPM 1000); akcentowane idą razem z bazą
 KLASY = {'A': 'AĄ', 'C': 'CĆGOÓQ', 'L': 'LŁ', 'T': 'T', 'V': 'V', 'W': 'W', 'Y': 'Y', 'F': 'F', 'P': 'P',
          'R': 'R', 'K': 'K', 'J': 'J', 'kropka': '.,…„', 'cudz': '”“’‘"\'', 'laczn': '-–—'}
@@ -238,7 +245,7 @@ PARY = [('A', 'T', -95), ('T', 'A', -95), ('A', 'V', -115), ('V', 'A', -115), ('
         ('F', 'kropka', -150), ('F', 'A', -80), ('P', 'kropka', -160), ('P', 'A', -80), ('F', 'J', -110), ('P', 'J', -100),
         ('R', 'T', -35), ('R', 'Y', -45), ('K', 'C', -55), ('K', 'laczn', -60), ('cudz', 'J', -80)]
 
-# 死 i 空 oraz reszta spoza zestawu spada na font zapasowy
+# reszta spoza zestawu spada na font zapasowy
 fb = FontBuilder(UPM, isTTF=True)
 fb.setupGlyphOrder(list(glyphs))
 fb.setupCharacterMap(cmap)
