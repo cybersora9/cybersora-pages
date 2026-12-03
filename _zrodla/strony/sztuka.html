@@ -1,0 +1,31 @@
+<!--{"wyjscie":"sztuka/index.html","tytul":"Sztuka: digital art deadsora · 死空 | cybersora","opis":"Digital art, który robię jako deadsora, czyli martwe niebo: okładki, ilustracje i kolaże. Praca na zamówienie od 150 zł.","kanon":"/sztuka/","menu":"sztuka","cialo":"kolaz sztuka"}-->
+<!--GLOWA-->
+<link rel="stylesheet" href="/kolaz.css?v={{v:kolaz.css}}">
+<!--/GLOWA-->
+<!--SKRYPTY-->
+<script src="/start.js?v={{v:start.js}}" defer></script>
+<script src="/powieksz.js?v={{v:powieksz.js}}" defer></script>
+<!--/SKRYPTY-->
+
+  <section class="ds ds--strona" aria-labelledby="dsH">
+    <div class="s">
+      <header class="ds__g">
+        <span class="ds__ik">{{>ik-coverart}}</span>
+        <div>
+          <p class="mono">sztuka · digital art</p>
+          <h1 id="dsH">deadsora <span lang="ja">死空</span> <small>martwe niebo</small></h1>
+          <p>Pod tym pseudonimem robię digital art. <i>Dead</i> to martwy, <i>sora</i> (空) to niebo: <b>martwe niebo</b>. W pracach spotkasz też znaki 死空 i podpis MartwySora.</p>
+        </div>
+      </header>
+      <div class="ds__siatka">
+        {{>galeria-sztuka}}
+      </div>
+    </div>
+  </section>
+
+  <section class="s zam" aria-labelledby="zamH">
+    <p class="mono">na zamówienie</p>
+    <h2 id="zamH">Chcesz coś takiego dla siebie?</h2>
+    <p>Okładka do utworu albo płyty, ilustracja, kolaż. Od 150&nbsp;zł, dokładną cenę podaję po krótkim opisie.</p>
+    <p class="ds__cta"><a class="btn" href="/kontakt/?temat=Digital%20art%20na%20zam%C3%B3wienie">Zamów digital art</a><a class="btn btn--obrys" href="/grafiki/">Grafiki użytkowe</a></p>
+  </section>
