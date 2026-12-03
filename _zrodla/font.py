@@ -107,7 +107,33 @@ G = {
     '9': (28, '23.5,23 10,24.5 4.5,19 4.5,11 10,4.5 18,4.5 23.5,12 23.5,32 15,43.5 7,43.5'),
     '-': (18, '2,26 16,26'),
     '?': (26, '3,10 9,4.5 17,4.5 22,10 22,17 13,25 13,32'),
+    '–': (28, '1,26 27,26'),
+    '—': (40, '1,26 39,26'),
+    '/': (22, '3,50 19,-2'),
+    '(': (16, '12,-2 5,10 5,38 12,50'),
+    ')': (16, '4,-2 11,10 11,38 4,50'),
+    '&': (32, '28,48 9,20 8,11 13,4.5 17,4.5 21.5,10 21,16 4.5,30 4.5,37 11,43.5 18,43.5 29,28'),
+    '+': (26, '13,12 13,39|0,25.5 26,25.5'),
+    '=': (24, '0,18 24,18|0,33 24,33'),
+    '_': (26, '0,53 26,53'),
 }
+# cudzysłowy i apostrofy: kliny cięte wprost (szeroki koniec jak główka przecinka)
+def klin(x, y, odwrotny=False):
+    p = [(x + 2, y), (x + 11, y + .5), (x + 5, y + 15), (x, y + 13.5)]
+    if odwrotny:  # obrót o 180° = cudzysłów otwierający
+        p = [(2 * x + 11 - a, 2 * y + 15 - b) for a, b in p]
+    return p
+
+
+def pion(x):
+    return [(x, 0), (x + 9, .5), (x + 6.5, 16), (x + 2, 15.5)]
+
+
+KLINY = {'”': (22, [klin(0, 0), klin(11, 0)]), '“': (22, [klin(0, 0, True), klin(11, 0, True)]),
+         '„': (22, [klin(0, 37), klin(11, 37)]), '’': (11, [klin(0, 0)]), '‘': (11, [klin(0, 0, True)]),
+         '"': (21, [pion(0), pion(12)]), "'": (9, [pion(0)])}
+# @: cieńsza kreska, bo pełna zalepia środek
+CIENKIE = {'@': (44, 6, '37,42 29,45 14,45 4,35 4,13 14,3 30,3 40,13 40,29 36,33 31,33 28,29 28,15|28,18 18,16 13,21 13,28 18,33 28,29')}
 # znaki z akcentem: (litera bazowa, kreski akcentu, kropki akcentu)
 def kreska_nad(sz):
     return [[(sz / 2 - 3, -3.5), (sz / 2 + 7, -12)]]
@@ -125,8 +151,10 @@ AKC = {
     'Ż': ('Z', [], [(14, -8, 4.6)]),
 }
 KROPKI = {'.': (11, [(5.5, 43, 5)]), ':': (11, [(5.5, 43, 5), (5.5, 19, 5)]), '·': (13, [(6.5, 24, 5)]),
-          '!': (11, [(5.5, 43, 5)]), '?': (26, [(13, 43, 5)]), ',': (11, [(5.5, 43, 5)])}
-EXTRA = {'!': '5.5,0 5.5,31', ',': '6,43 2,53'}
+          '!': (11, [(5.5, 43, 5)]), '?': (26, [(13, 43, 5)]), ',': (11, [(5.5, 43, 5)]),
+          ';': (11, [(5.5, 43, 5), (5.5, 19, 5)]), '…': (37, [(5.5, 43, 5), (18.5, 43, 5), (31.5, 43, 5)]),
+          '%': (36, [(8, 10, 7.5), (28, 38, 7.5)])}
+EXTRA = {'!': '5.5,0 5.5,31', ',': '6,43 2,53', ';': '6,43 2,53', '%': '30,1 6,47'}
 
 
 def kontur(pen, pts):
@@ -192,6 +220,24 @@ for z, (b, kreski, kropki) in AKC.items():
     dodaj(nazwa + '.a', a, szer)
     warstwy[nazwa] = [(nazwa + '.m', 0xFFFF), (nazwa + '.a', 0)]
 
+for z, (szer, ksztalty) in KLINY.items():
+    siew(z)
+    dodaj(f'u{ord(z):04X}', [wydarty(k, .45) for k in ksztalty], szer, z)
+for z, (szer, w, s_) in CIENKIE.items():
+    siew(z)
+    dodaj(f'u{ord(z):04X}', [wydarty(kreska(k, w), .35) for k in L(s_)], szer, z)
+
+# pary liter (jednostki fontu, UPM 1000); akcentowane idą razem z bazą
+KLASY = {'A': 'AĄ', 'C': 'CĆGOÓQ', 'L': 'LŁ', 'T': 'T', 'V': 'V', 'W': 'W', 'Y': 'Y', 'F': 'F', 'P': 'P',
+         'R': 'R', 'K': 'K', 'J': 'J', 'kropka': '.,…„', 'cudz': '”“’‘"\'', 'laczn': '-–—'}
+PARY = [('A', 'T', -95), ('T', 'A', -95), ('A', 'V', -115), ('V', 'A', -115), ('A', 'Y', -100), ('Y', 'A', -100),
+        ('A', 'W', -75), ('W', 'A', -75), ('A', 'cudz', -90), ('cudz', 'A', -60), ('A', 'C', -25),
+        ('L', 'T', -170), ('L', 'V', -140), ('L', 'Y', -140), ('L', 'W', -100), ('L', 'cudz', -150), ('L', 'C', -30),
+        ('T', 'C', -50), ('T', 'J', -110), ('T', 'kropka', -150), ('T', 'laczn', -110), ('laczn', 'T', -110),
+        ('V', 'kropka', -130), ('Y', 'kropka', -140), ('W', 'kropka', -85), ('V', 'C', -40), ('Y', 'C', -60),
+        ('F', 'kropka', -150), ('F', 'A', -80), ('P', 'kropka', -160), ('P', 'A', -80), ('F', 'J', -110), ('P', 'J', -100),
+        ('R', 'T', -35), ('R', 'Y', -45), ('K', 'C', -55), ('K', 'laczn', -60), ('cudz', 'J', -80)]
+
 # 死 i 空 oraz reszta spoza zestawu spada na font zapasowy
 fb = FontBuilder(UPM, isTTF=True)
 fb.setupGlyphOrder(list(glyphs))
@@ -205,6 +251,13 @@ fb.setupHorizontalHeader(ascent=960, descent=-240)
 fb.setupNameTable({'familyName': 'Deadsora Wydarty', 'styleName': 'Regular'})
 fb.setupOS2(sTypoAscender=960, sTypoDescender=-240, usWinAscent=980, usWinDescent=240, sCapHeight=700)
 fb.setupPost()
+def klasa(k):
+    return '[' + ' '.join(cmap[ord(z)] for z in KLASY[k]) + ']'
+
+
+fb.addOpenTypeFeatures('feature kern {\n' + ''.join(f'  pos {klasa(a)} {klasa(b)} {v};\n' for a, b, v in PARY) + '} kern;')
+fb.font['head'].created = fb.font['head'].modified = 3881000000  # stała data: ten sam plik przy każdym budowaniu
+fb.font.recalcTimestamp = False
 fb.font['COLR'] = buildCOLR(warstwy, version=0)
 fb.font['CPAL'] = buildCPAL([[(0xD4 / 255, 0x13 / 255, 0x2B / 255, 1)]])
 fb.font.flavor = 'woff2'
