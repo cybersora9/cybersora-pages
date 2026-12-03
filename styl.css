@@ -425,6 +425,7 @@ html.mapa-biegnie .nav{-webkit-backdrop-filter:none;backdrop-filter:none;backgro
 .gal__powieksz{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;color:inherit;}
 .gal__lupa{position:absolute;right:12px;bottom:12px;padding:6px 10px;border-radius:8px;background:rgba(14,14,18,.86);color:#f6f2f3;font:600 var(--t-label) var(--mono);letter-spacing:.04em;opacity:0;transform:translateY(4px);transition:opacity .2s ease,transform .2s ease;}
 .gal__powieksz:hover .gal__lupa,.gal__powieksz:focus-visible .gal__lupa{opacity:1;transform:none;}
+.gal__lupa::after{content:" ⤢" / "";}
 @media (hover:none){.gal__lupa{opacity:1;transform:none;}}
 .gal__opis{min-height:2.9em;font-size:var(--t-ui);line-height:1.45;color:var(--muted-dark);}
 .gal__mini{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;}
