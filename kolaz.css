@@ -15,6 +15,10 @@ body.kolaz{--tusz:#0b0a0d;--czern:#050406;--kosc:#ece4da;--karmazyn:#d4132b;--kr
 .man::after,.papier::after{top:100%;clip-path:polygon(0.0% 46%,2.1% 37%,4.2% 14%,6.2% 87%,8.3% 1%,10.4% 50%,12.5% 90%,14.6% 8%,16.7% 55%,18.8% 62%,20.8% 4%,22.9% 38%,25.0% 70%,27.1% 45%,29.2% 73%,31.2% 16%,33.3% 24%,35.4% 11%,37.5% 51%,39.6% 92%,41.7% 59%,43.8% 77%,45.8% 38%,47.9% 75%,50.0% 10%,52.1% 29%,54.2% 67%,56.2% 73%,58.3% 42%,60.4% 9%,62.5% 27%,64.6% 21%,66.7% 28%,68.8% 81%,70.8% 20%,72.9% 89%,75.0% 88%,77.1% 5%,79.2% 38%,81.2% 49%,83.3% 2%,85.4% 42%,87.5% 91%,89.6% 11%,91.7% 60%,93.8% 12%,95.8% 58%,97.9% 90%,100.0% 20%,100% 100%,0 100%);transform:scaleY(-1);z-index:1;}
 .papier{margin-bottom:28px;}
 
+/* przejscia miedzy podstronami (@view-transition w styl.css): pasek stoi, tresc sie przenika; reduced motion wylacza */
+.nav{view-transition-name:pasek;}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;}
+
 /* ---------- podstrony: tusz, kosc, karmazyn; karty bez zaokraglen, zaokraglone tylko przyciski ---------- */
 body.kolaz{--ink:var(--tusz);--muted-dark:var(--szary);--th-label:var(--szary);}
 .podstrona .naglowek{background:var(--czern);border-bottom:0;padding-bottom:clamp(2.2rem,5vw,3.6rem);}
