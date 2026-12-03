@@ -105,6 +105,15 @@ body.kolaz{--ink:var(--tusz);--muted-dark:var(--szary);--th-label:var(--szary);}
 .papier .btn--obrys{color:var(--krew)!important;border-color:var(--krew)!important;}
 .papier :focus-visible{outline-color:#141013;}
 
+/* Instagram deadsory na „O mnie”: ikona z naszego kompletu + podpis */
+.ig{margin:1.4rem 0 0;}
+.ig a{display:inline-flex;align-items:center;gap:.9rem;min-height:56px;color:var(--kosc);text-decoration:none;--akcent:var(--karmazyn);}
+.ig .ik{display:block;width:52px;height:52px;transition:transform .3s var(--ease-soft);}
+.ig a:hover .ik{transform:rotate(-6deg) scale(1.06);}
+.ig .mono{margin:0;color:var(--kosc);}
+.ig a:hover .mono{text-decoration:underline;text-underline-offset:4px;}
+@media (prefers-reduced-motion:reduce){.ig .ik{transition:none;}}
+
 /* deadsora: więcej tuszu i czerni */
 .ds{background:var(--czern);padding-top:28px;}
 .ds__g{display:flex;gap:clamp(16px,3vw,36px);align-items:flex-start;margin-bottom:2.8rem;}

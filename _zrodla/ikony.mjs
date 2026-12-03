@@ -24,6 +24,9 @@ const p = (s) => s.trim().split(/\s+/).map((q) => q.split(',').map(Number));
 const kolo = (cx, cy, r, k = 14) => Array.from({ length: k }, (_, i) => [cx + r * Math.cos((i / k) * 2 * Math.PI + .2), cy + r * Math.sin((i / k) * 2 * Math.PI + .2)]);
 
 export const IKONY = {
+  instagram: { nazwa: 'Instagram', // aparat: ramka, obiektyw, lampka
+    m: [p('13,4 35,3 44,12 45,35 36,44 12,45 3,36 4,13'), p('15,9 33,8.5 39,15 39.5,33 33,39 15,39.5 8.5,33 9,15'), kolo(24, 25, 10.5), kolo(24, 25, 5.5, 10)],
+    a: [kolo(33.5, 14.5, 3.4, 8)] },
   coverart: { nazwa: 'Digital art',   // okładka-niebo: ramka, sierp księżyca, gwiazda
     m: [p('5,6 43,4 44,43 4,44'), p('9,10 39,9 40,39 8,40'), p('27,13 20,15 15,21 14,28 18,34 25,36 31,34 25,31 22,26 22,19')],
     a: [p('32,13 34,19 39,21 34,23 32,29 30,23 26,21 30,19')] },
@@ -50,7 +53,7 @@ export const IKONY = {
     a: [p('30,2 46,7 41,23 25,18')] },
 };
 
-const dziura = new Set(['coverart:1', 'strona:1', 'google:1', 'skrypt:1', 'bot:1', 'bot:2']);
+const dziura = new Set(['instagram:1', 'instagram:3', 'coverart:1', 'strona:1', 'google:1', 'skrypt:1', 'bot:1', 'bot:2']);
 const plansza = [];
 for (const [id, ik] of Object.entries(IKONY)) {
   ziarno = [...id].reduce((s, c) => s * 31 + c.charCodeAt(0), 7) % 2147483646 + 1;
