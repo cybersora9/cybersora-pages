@@ -38,16 +38,27 @@
 /* usługi */
 .co{border-top:1px solid #ffffff17;}
 .co__siatka{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;}
-.usluga{display:flex;flex-direction:column;align-items:flex-start;gap:.65rem;background:#16131a;padding:1.4rem;}
-.usluga__ik{--akcent:var(--karmazyn);display:block;margin-bottom:.4rem;}
-.usluga__ik .ik{width:56px;height:56px;display:block;}
+.usluga{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;gap:.65rem;background:#16131a;padding:1.4rem;}
+/* efekty kategorii (_zrodla/efekty.mjs): tło w rogu karty i znaczek pod ikoną, zawsze pod napisami */
+.usluga__tlo,.usluga__dol,.usluga__kanji{position:absolute;pointer-events:none;z-index:-1;}
+.usluga__tlo{top:0;right:0;width:100%;height:180px;}
+.usluga__kanji{top:76px;right:16px;font:400 32px/1.35 var(--wyd);color:var(--kosc);opacity:.5;}
+.usluga__ik{--akcent:#ff3550;position:relative;display:block;width:64px;height:64px;margin:26px 0 34px 22px;}
+.usluga__ik .ik{position:relative;width:64px;height:64px;display:block;}
+.usluga__pod{position:absolute;left:50%;top:50%;width:240%;height:240%;max-width:none;transform:translate(-50%,-50%);pointer-events:none;}
+html.js [data-odsl-ik] .usluga__pod{opacity:0;transform:translate(-50%,-50%) scale(.55) rotate(-14deg);transition:opacity .3s,transform .55s var(--ease-soft);}
+html.js [data-odsl-ik].in .usluga__pod{opacity:1;transform:translate(-50%,-50%);}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){html.js .usluga.in:hover .usluga__pod{transform:translate(-50%,-50%) rotate(6deg) scale(1.07);}}
 .usluga p{margin:0;color:var(--szary);font-size:var(--t-ui);}
 .usluga .usluga__cena{margin-top:auto;color:var(--kosc);font-family:var(--mono);}
 .usluga__a{font-size:var(--t-ui);font-weight:600;text-decoration:none;min-height:32px;}
 .usluga__a:hover{text-decoration:underline;}
 .usluga--glowna{grid-column:span 2;grid-row:span 2;background:var(--kosc);color:#141013;padding:clamp(1.5rem,3vw,2.8rem);gap:1rem;}
-.usluga--glowna .usluga__ik{color:#141013;}
-.usluga--glowna .usluga__ik .ik{width:clamp(96px,12vw,150px);height:auto;}
+.usluga--glowna .usluga__tlo{height:300px;}
+.usluga--glowna .usluga__dol{left:0;bottom:0;width:100%;height:40px;}
+.usluga--glowna .usluga__ik{--akcent:#0b0a0d;color:var(--kosc);width:clamp(92px,10vw,128px);height:auto;aspect-ratio:1;margin:34px 0 40px 28px;}
+.usluga--glowna .usluga__ik .ik{width:100%;height:100%;}
+.usluga--glowna .usluga__pod{width:200%;height:200%;}
 .usluga--glowna h3{font-size:clamp(1.6rem,3vw,2.5rem);}
 .usluga--glowna p{color:#3d3338;font-size:var(--t-body);}
 .usluga--glowna .usluga__cena{color:#141013;}
@@ -62,7 +73,7 @@
 .om__kroki{padding-left:1.2rem;margin:1.4rem 0;display:grid;gap:.4rem;}
 .start .ko .napisz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);}
 
-@media (max-width:1000px){.co__siatka{grid-template-columns:repeat(2,minmax(0,1fr));}.usluga--glowna{grid-row:auto;}.co__siatka>:last-child{grid-column:auto;}}
+@media (max-width:1000px){.co__siatka{grid-template-columns:repeat(2,minmax(0,1fr));}.usluga--glowna{grid-row:auto;}}
 @media (max-width:860px){
   .h{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:84px;gap:28px;align-content:start;}
   .h__sztuka{order:-1;width:min(78%,420px);justify-self:center;}
@@ -80,4 +91,5 @@
 @media (prefers-reduced-motion:reduce){
   .w{transform:none;}.w--kosc{transform:rotate(-4deg);}.w--fiolet{transform:rotate(5deg);}.w--praca{transform:rotate(1.2deg);}.w--pasek{transform:rotate(-3deg);}
   .pr__k:hover img{transform:none;}
+  html.js [data-odsl-ik] .usluga__pod{opacity:1;transform:translate(-50%,-50%);transition:none;}
 }

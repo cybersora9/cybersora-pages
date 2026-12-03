@@ -16,7 +16,7 @@ Cel strony (wybrany 03.12): najpierw pisze **firma**. Główny przycisk: darmowy
 | powierzchnia karty | węgiel | #16131a |
 
 ## Typografia
-Sora (nagłówki 700–800, tekst 400) i Geist Mono (nadtytuły, podpisy, ceny). 死空 krojem systemowym.
+Sora (nagłówki 700–800, tekst 400) i Geist Mono (nadtytuły, podpisy, ceny). 死空 w Deadsorze, poza nią krojem systemowym.
 H1 `clamp(3rem,7.6vw,6.4rem)`, H2 `clamp(1.9rem,4.6vw,3.4rem)`, manifest `clamp(1.9rem,5.2vw,4rem)`.
 
 Deadsora Wydarty (`_zrodla/font.py`): logo napisowe, menu, nagłówki, manifest i nazwy kategorii, tylko od 20 px.
@@ -34,6 +34,11 @@ Digital art, zakładka Sztuka (`/sztuka/`). „deadsora · 死空 · martwe nieb
 `node _zrodla/ikony.mjs` → `_zrodla/ikony-svg/*.svg` i fragmenty `{{>ik-nazwa}}`. Siatka 48 px, brzeg cięty,
 kość (`currentColor`) + jeden akcent (`--akcent`). Bez cieni, gradientów i efektów.
 Wyjątek (03.12): ikona Instagrama ma gradient w kolorach serwisu, żeby od razu było widać, co to.
+
+## Efekty kategorii
+`node _zrodla/efekty.mjs` → `assety/efekty/*.svg` (strona główna, „co robię”). Jasna karta (Google): ikona na wydartym
+kafelku, karmazyn, raster, drut. Ciemne karty: ikona na plamie tuszu, motyw w prawym górnym rogu, jedna rodzina
+karmazyn → wino → fiolet; akcent ikony na plamie #ff3550. Kształtów ikon efekty nie zmieniają. 死空 ma własne znaki w Deadsorze.
 
 ## Ruch (trzy animacje podpisowe)
 1. Odsłanianie wydartą krawędzią (`data-odsl`), raz.
