@@ -1,9 +1,15 @@
 /* start.css — tylko strona główna; wspólny język (kolory, deadsora, prace, ruch) jest w kolaz.css. Wydarte brzegi to stałe wielokąty.
    Ruch: tylko transform, opacity, clip-path. Bez JS wszystko widać. */
 
+/* nagłówki i nazwy kategorii w Deadsorze (krój ma tylko wersaliki i jedną grubość) */
+.start :is(h1,h2,h3,.man__z,.w--pasek){font-family:var(--wyd);font-weight:400;font-synthesis:none;letter-spacing:.015em;}
+.start main :is(h1,h2,h3){line-height:1.14;}
+.start .co h3,.start .pr h3{font-size:1.5rem;}
+.start .usluga--glowna h3{font-size:clamp(1.9rem,3.6vw,3rem);}
+
 /* hero */
 .h{max-width:1240px;margin:0 auto;min-height:100svh;padding:96px var(--rowek) 56px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center;}
-.h h1{font-size:clamp(3rem,7.6vw,6.4rem);font-weight:800;margin:0 0 1.2rem;}
+.h h1{font-size:clamp(3.4rem,9.2vw,7.6rem);margin:0 0 1.2rem;}
 .h__manifest{font-size:var(--t-s);line-height:1.45;max-width:24ch;margin:0 0 2rem;}
 .start .h__nota{margin:1.1rem 0 0;}
 .h__sztuka{--mx:0;--my:0;--sy:0;position:relative;aspect-ratio:1;width:100%;}
@@ -13,7 +19,7 @@
 .w--praca{inset:4%;clip-path:polygon(0.0% 0.4%,9.1% 0.9%,18.2% 0.6%,27.3% 1.0%,36.4% 1.0%,45.5% 0.1%,54.5% 0.0%,63.6% 1.3%,72.7% 0.4%,81.8% 0.4%,90.9% 1.6%,99.2% 0.0%,98.7% 9.1%,99.2% 18.2%,99.0% 27.3%,99.8% 36.4%,99.0% 45.5%,98.6% 54.5%,99.2% 63.6%,98.8% 72.7%,98.9% 81.8%,99.9% 90.9%,100.0% 98.8%,90.9% 99.1%,81.8% 99.5%,72.7% 100.0%,63.6% 98.6%,54.5% 99.2%,45.5% 98.8%,36.4% 98.6%,27.3% 98.9%,18.2% 98.5%,9.1% 99.4%,1.3% 100.0%,0.7% 90.9%,1.5% 81.8%,1.4% 72.7%,0.2% 63.6%,0.2% 54.5%,0.3% 45.5%,1.5% 36.4%,0.7% 27.3%,1.0% 18.2%,0.5% 9.1%);transform:translate3d(calc(var(--mx)*8px),calc(var(--my)*8px),0) rotate(1.2deg);}
 .w--praca img{display:block;width:100%;height:100%;}
 .w--plamy{inset:0;width:100%;height:100%;fill:var(--karmazyn);overflow:visible;pointer-events:none;transform:translate3d(calc(var(--mx)*30px),calc(var(--my)*26px + var(--sy)*-80px),0);}
-.w--pasek{left:-3%;bottom:7%;padding:.8rem 1.3rem .9rem;background:var(--kosc);color:var(--krew);font-weight:800;font-size:clamp(1.05rem,2.2vw,1.7rem);line-height:1.15;clip-path:polygon(0.0% 2.1%,14.3% 0.9%,28.6% 3.6%,42.9% 1.4%,57.1% 0.6%,71.4% 3.6%,85.7% 8.3%,92.8% 0.0%,93.1% 14.3%,98.0% 28.6%,95.2% 42.9%,97.5% 57.1%,98.4% 71.4%,99.0% 85.7%,100.0% 98.1%,85.7% 91.7%,71.4% 92.5%,57.1% 92.7%,42.9% 92.8%,28.6% 98.3%,14.3% 97.2%,5.6% 100.0%,6.6% 85.7%,7.7% 71.4%,7.9% 57.1%,0.8% 42.9%,5.5% 28.6%,6.0% 14.3%);transform:translate3d(calc(var(--mx)*20px),calc(var(--my)*16px + var(--sy)*-46px),0) rotate(-3deg);}
+.w--pasek{left:-3%;bottom:7%;padding:.8rem 1.3rem .9rem;background:var(--kosc);color:var(--krew);font-weight:800;font-size:clamp(1.3rem,2.2vw,1.8rem);line-height:1.15;clip-path:polygon(0.0% 2.1%,14.3% 0.9%,28.6% 3.6%,42.9% 1.4%,57.1% 0.6%,71.4% 3.6%,85.7% 8.3%,92.8% 0.0%,93.1% 14.3%,98.0% 28.6%,95.2% 42.9%,97.5% 57.1%,98.4% 71.4%,99.0% 85.7%,100.0% 98.1%,85.7% 91.7%,71.4% 92.5%,57.1% 92.7%,42.9% 92.8%,28.6% 98.3%,14.3% 97.2%,5.6% 100.0%,6.6% 85.7%,7.7% 71.4%,7.9% 57.1%,0.8% 42.9%,5.5% 28.6%,6.0% 14.3%);transform:translate3d(calc(var(--mx)*20px),calc(var(--my)*16px + var(--sy)*-46px),0) rotate(-3deg);}
 .w--pasek span{display:block;font:500 .7rem/1.6 var(--mono);color:#0b0a0d;letter-spacing:.08em;}
 
 .man__w{max-width:1040px;margin:0 auto;padding:clamp(64px,10vw,130px) var(--rowek);}
@@ -62,9 +68,8 @@
   .h__sztuka{order:-1;width:min(78%,420px);justify-self:center;}
   .w--fiolet{transform:translate3d(0,calc(var(--sy)*14px),0) rotate(5deg);}
   .w--kosc{transform:translate3d(0,calc(var(--sy)*-10px),0) rotate(-4deg);}
-  .h h1{font-size:clamp(2.7rem,13vw,4.4rem);margin-bottom:.8rem;}
-  .h h1 br{display:none;}
-  .h__manifest{margin-bottom:1.4rem;}
+  .h h1{font-size:clamp(3.4rem,17vw,5.8rem);margin-bottom:.8rem;}
+    .h__manifest{margin-bottom:1.4rem;}
   .id__siatka{grid-template-columns:minmax(0,1fr);}
   .id__siatka>:first-child{max-width:60%;}
   .pr__siatka,.om__w,.start .ko .napisz{grid-template-columns:minmax(0,1fr);}
