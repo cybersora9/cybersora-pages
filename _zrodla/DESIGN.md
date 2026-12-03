@@ -38,6 +38,10 @@ kość (`currentColor`) + jeden akcent (`--akcent`). Bez cieni, gradientów i ef
 1. Odsłanianie wydartą krawędzią (`data-odsl`), raz.
 2. Warstwy hero: mysz i przewijanie, tylko `transform`.
 3. Ikona wycina się z góry, akcent wskakuje (`data-odsl-ik`).
+Do tego pasek „żywy tusz” (`pasek.js`): kolaż w lukach (plamy, skrawki, drut, 死空), suchy pędzel pod menu,
+karmazynowa smuga pod paskiem. Kolaż płynie sam i nie reaguje na mysz ani dotyk; za kursorem idzie tylko pędzel.
+Napisy zawsze nad warstwą ozdób.
+
 Tylko transform, opacity, clip-path. reduced motion: wszystko stoi i jest widoczne. Bez JS: wszystko widoczne.
 
 ## Czego nie robimy
