@@ -1,12 +1,55 @@
 /* kolaz.css — wspólny język po rebrandingu „kolaż + precyzja” (zasady w _zrodla/DESIGN.md): body.kolaz.
    Ruch: tylko transform, opacity, clip-path. Bez JS wszystko widać. */
-body.kolaz{--tusz:#0b0a0d;--czern:#050406;--kosc:#ece4da;--karmazyn:#d4132b;--krew:#8f0f22;--fiolet:#6d3a8c;--szary:#b3a9ab;--rowek:clamp(16px,4vw,56px);background:var(--tusz);color:var(--kosc);}
+body.kolaz{--tusz:#0b0a0d;--czern:#050406;--kosc:#ece4da;--karmazyn:#d4132b;--krew:#8f0f22;--fiolet:#6d3a8c;--szary:#b3a9ab;--wegiel:#16131a;--rowek:clamp(16px,4vw,56px);background:var(--tusz);color:var(--kosc);}
 .kolaz .mono{font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;color:var(--szary);margin:0 0 .9rem;}
 .kolaz h1,.kolaz h2{letter-spacing:var(--ls-xl);line-height:var(--lh-display);}
-.kolaz h2{font-size:clamp(1.9rem,4.6vw,3.4rem);margin:0 0 1.6rem;text-wrap:balance;}
-.kolaz h3{font-size:var(--t-title);line-height:var(--lh-title);margin:0;}
+:is(.start,.sztuka) h2{font-size:clamp(1.9rem,4.6vw,3.4rem);margin:0 0 1.6rem;text-wrap:balance;}
+:is(.start,.sztuka) h3{font-size:var(--t-title);line-height:var(--lh-title);margin:0;}
 .kolaz .s{max-width:1240px;margin:0 auto;padding:clamp(64px,10vw,128px) var(--rowek);}
 .rob{display:inline-block;font:500 .62rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#0b0a0d;background:#e8c547;padding:.25rem .4rem;vertical-align:middle;}
+
+/* wydarty brzeg sekcji z kosci: manifest i .papier */
+.man,.papier{position:relative;background:var(--kosc);color:#141013;margin-top:28px;}
+.man::before,.man::after,.papier::before,.papier::after{content:"";position:absolute;left:0;right:0;height:28px;background:var(--kosc);}
+.man::before,.papier::before{bottom:100%;clip-path:polygon(0.0% 23%,2.1% 96%,4.2% 13%,6.2% 70%,8.3% 9%,10.4% 25%,12.5% 100%,14.6% 21%,16.7% 64%,18.8% 46%,20.8% 45%,22.9% 49%,25.0% 19%,27.1% 83%,29.2% 9%,31.2% 23%,33.3% 2%,35.4% 27%,37.5% 41%,39.6% 90%,41.7% 38%,43.8% 11%,45.8% 26%,47.9% 99%,50.0% 6%,52.1% 62%,54.2% 38%,56.2% 66%,58.3% 34%,60.4% 69%,62.5% 50%,64.6% 65%,66.7% 90%,68.8% 58%,70.8% 14%,72.9% 6%,75.0% 95%,77.1% 49%,79.2% 19%,81.2% 95%,83.3% 58%,85.4% 73%,87.5% 88%,89.6% 29%,91.7% 36%,93.8% 88%,95.8% 13%,97.9% 76%,100.0% 10%,100% 100%,0 100%);}
+.man::after,.papier::after{top:100%;clip-path:polygon(0.0% 46%,2.1% 37%,4.2% 14%,6.2% 87%,8.3% 1%,10.4% 50%,12.5% 90%,14.6% 8%,16.7% 55%,18.8% 62%,20.8% 4%,22.9% 38%,25.0% 70%,27.1% 45%,29.2% 73%,31.2% 16%,33.3% 24%,35.4% 11%,37.5% 51%,39.6% 92%,41.7% 59%,43.8% 77%,45.8% 38%,47.9% 75%,50.0% 10%,52.1% 29%,54.2% 67%,56.2% 73%,58.3% 42%,60.4% 9%,62.5% 27%,64.6% 21%,66.7% 28%,68.8% 81%,70.8% 20%,72.9% 89%,75.0% 88%,77.1% 5%,79.2% 38%,81.2% 49%,83.3% 2%,85.4% 42%,87.5% 91%,89.6% 11%,91.7% 60%,93.8% 12%,95.8% 58%,97.9% 90%,100.0% 20%,100% 100%,0 100%);transform:scaleY(-1);z-index:1;}
+.papier{margin-bottom:28px;}
+
+/* ---------- podstrony: tusz, kosc, karmazyn; karty bez zaokraglen, zaokraglone tylko przyciski ---------- */
+body.kolaz{--ink:var(--tusz);--muted-dark:var(--szary);--th-label:var(--szary);}
+.podstrona .naglowek{background:var(--czern);border-bottom:0;padding-bottom:clamp(2.2rem,5vw,3.6rem);}
+.podstrona .naglowek__w,.podstrona .sekcja__w{max-width:1128px;}
+.podstrona .naglowek__h{font-size:clamp(2.6rem,7vw,5.2rem);}
+.podstrona .naglowek__lead{color:var(--kosc);}
+.podstrona .nadtytul{font-weight:400;font-size:var(--t-label);color:var(--szary);}
+.podstrona .nadtytul::before{height:6px;background:var(--karmazyn);opacity:1;clip-path:polygon(0 20%,30% 0,55% 35%,100% 10%,92% 85%,60% 70%,35% 100%,4% 75%);}
+.podstrona .tytul{font-size:clamp(1.9rem,4.6vw,3.2rem);}
+.podstrona :is(.kafel,.usl,.prog,.form,.szczegoly,.pas,.polityka__skrot,.tabela,.prog__kot,.pigulka,.krok__czas,.form__temat,.konf){border-radius:0;}
+.podstrona :is(.kafel,.usl,.prog,.form,.pas){background:var(--wegiel);box-shadow:none;}
+.podstrona :is(.gal__shot,.wdroz__zrzut img,.gal__mini button,.form__pole input,.form__pole textarea){border-radius:0;}
+.podstrona .szczegoly{background:var(--wegiel);border:0;}
+.podstrona :is(.pigulka,.skroty a,.form__temat){background:transparent;border-color:#ffffff30;}
+.podstrona .pigulka::before{border-radius:0;transform:rotate(45deg);}
+.podstrona .usl:target{box-shadow:0 0 0 2px var(--karmazyn);}
+.podstrona .btn--obrys{color:var(--kosc);border-color:#ffffff45;}
+.usl__ik{--akcent:var(--karmazyn);display:block;}
+.usl__ik .ik{display:block;width:56px;height:56px;}
+.uslugi.uslugi--dwie{grid-template-columns:repeat(2,minmax(0,var(--measure)));}
+.uslugi.uslugi--jedna{margin-bottom:0;}
+@media (max-width:700px){.uslugi.uslugi--dwie{grid-template-columns:minmax(0,1fr);}}
+.kot404{width:160px;height:160px;}
+.studium h3{color:var(--kosc);}
+/* sekcja z kosci na podstronie */
+.papier .pigulka{color:#141013;border-color:#14101340;}
+.podstrona .napisz__h{font-size:var(--t-title);}
+.podstrona .papier{padding-block:clamp(3rem,7vw,5rem);}
+.papier :is(.nadtytul,.drobne){color:#6b5d60;}
+.papier :is(.akapit,.akapit--maly,.kafel p,.lista){color:#3d3338;}
+.papier .kafel{background:transparent;border-top:3px solid #141013;padding-inline:0;}
+.papier a:not(.btn){color:var(--krew);}
+.papier .lista li::before{color:var(--krew);}
+.papier .btn--obrys{color:var(--krew)!important;border-color:var(--krew)!important;}
+.papier :focus-visible{outline-color:#141013;}
 
 /* deadsora: więcej tuszu i czerni */
 .ds{background:var(--czern);padding-top:28px;}

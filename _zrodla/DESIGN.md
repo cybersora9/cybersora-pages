@@ -28,7 +28,7 @@ Wydarty brzeg: wyłącznie hero, przejścia do sekcji z kości i odsłanianie.
 Digital art, zakładka Sztuka (`/sztuka/`). „deadsora · 死空 · martwe niebo”. Ten sam system, więcej czerni i tuszu. Podpis: dead = martwy, sora (空) = niebo.
 
 ## Ikony
-`node _zrodla/ikony.mjs` → `assety/ikony/*.svg` i fragmenty `{{>ik-nazwa}}`. Siatka 48 px, brzeg cięty,
+`node _zrodla/ikony.mjs` → `_zrodla/ikony-svg/*.svg` i fragmenty `{{>ik-nazwa}}`. Siatka 48 px, brzeg cięty,
 kość (`currentColor`) + jeden akcent (`--akcent`). Bez cieni, gradientów i efektów.
 
 ## Ruch (trzy animacje podpisowe)

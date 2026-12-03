@@ -1,6 +1,8 @@
 // dane.mjs — jedno źródło cennika i szybkich pytań. Czyta je .github/buduj/sklej.mjs i wstawia w strony
 // (Oferta, Start, okienko „Szybkie pytania”, dane strukturalne). Zmiana ceny = zmiana tutaj i `node .github/buduj/sklej.mjs`.
 
+import { readFileSync } from 'node:fs';
+
 export const EMAIL = 'cybersora@zohomail.eu';
 
 // grupa: 'google' albo 'kod'. temat = wartość pola „temat” w formularzu (?temat=…).
@@ -34,14 +36,25 @@ export const USLUGI = [
   { id: 'strona', grupa: 'strona', nazwa: 'Strona firmowa', krotko: 'Do 5 podstron, bez szablonu', cena: 'od 1 900 zł', czas: '2–3 tygodnie',
     lead: 'Strona wizytówka Twojej firmy: projekt w Twoim stylu, czytelna na telefonie, z formularzem kontaktowym i podstawami widoczności w Google. Pojedyncza strona (one-page) od 1 500 zł.',
     przyklady: ['do 5 podstron, formularz kontaktowy, polityka prywatności', 'podstawowe SEO techniczne: tytuły, opisy, szybkość', '14 dni poprawek i przeniesienie praw autorskich po zapłacie'], temat: 'Strona internetowa', cta: 'Zapytaj o wycenę' },
+
+  { id: 'art', grupa: 'sztuka', nazwa: 'Digital art', krotko: 'deadsora · 死空', cena: 'od 150 zł', czas: 'termin po opisie',
+    lead: 'Okładka do utworu albo płyty, ilustracja albo kolaż w stylu, który widzisz w zakładce Sztuka.',
+    przyklady: ['okładka singla albo albumu', 'ilustracja albo kolaż pod Twój pomysł', '14 dni poprawek'], temat: 'Digital art na zamówienie', cta: 'Zamów digital art' },
+  { id: 'grafika', grupa: 'sztuka', nazwa: 'Grafika', krotko: 'Projekty użytkowe', cena: 'wycena po opisie', czas: 'termin po opisie',
+    lead: 'Rzeczy, które mają pracować: plakaty, posty, banery, loga i spójny wygląd profilu.',
+    przyklady: ['plakat, baner, post', 'logo i ikony', 'tło i okładka profilu'], temat: 'Grafika', cta: 'Zapytaj o wycenę' },
 ];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const nb = (s) => esc(s).replace(/(\d) (\d)/g, '$1&nbsp;$2').replace(/ zł/g, '&nbsp;zł');
+// ikona karty: te same pliki co na stronie głównej (_zrodla/ikony.mjs)
+const IKONY = { skan: 'google', start: 'google', pelny: 'google', meta: 'meta', mikro: 'skrypt', skrypt: 'skrypt', bot: 'bot', app: 'aplikacja', strona: 'strona', art: 'coverart', grafika: 'grafika' };
+const ikona = (id) => readFileSync(new URL(`./czesci/ik-${IKONY[id]}.html`, import.meta.url), 'utf8').trim();
 const link = (u) => '/kontakt/?temat=' + encodeURIComponent(u.temat);
 const u = (id) => USLUGI.find((x) => x.id === id);
 
 const karta = (x) => `<article class="usl" id="usl-${x.id}">
+            <span class="usl__ik">${ikona(x.id)}</span>
             <p class="usl__krotko">${esc(x.krotko)}</p>
             <h3 class="usl__nazwa">${esc(x.nazwa)}</h3>
             <p class="usl__cena"><b>${nb(x.cena)}</b><span>${esc(x.czas)}</span></p>
@@ -133,6 +146,7 @@ export const fragmenty = {
   'cennik-google': siatka('google'),
   'cennik-kod': siatka('kod'),
   'cennik-strona': siatka('strona'),
+  'cennik-sztuka': siatka('sztuka'),
   pytania: PYTANIA.map(([q, a, href, t]) => `<details class="pyt__p"><summary>${esc(q)}</summary><p>${a}</p><a href="${href}">${esc(t)} &rarr;</a></details>`).join('\n      '),
   'cena-skan': nb(u('skan').cena), 'cena-start': nb(u('start').cena), 'cena-pelny': nb(u('pelny').cena), 'cena-meta': nb(u('meta').cena),
   'cena-mikro': nb(u('mikro').cena), 'cena-skrypt': nb(u('skrypt').cena), 'cena-bot': nb(u('bot').cena), 'cena-app': nb(u('app').cena), 'cena-strona': nb(u('strona').cena),

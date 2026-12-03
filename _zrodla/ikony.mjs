@@ -58,7 +58,7 @@ for (const [id, ik] of Object.entries(IKONY)) {
   const a = ik.a.map((s) => wydarty(s, .4)).join('');
   const svg = `<svg class="ik" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><path class="ik__m" fill="currentColor" fill-rule="evenodd" d="${m}"/><path class="ik__a" fill="var(--akcent,#e11d33)" d="${a}"/></svg>`;
   writeFileSync(tu(`./czesci/ik-${id}.html`), svg + '\n');
-  writeFileSync(tu(`../assety/ikony/${id}.svg`), svg.replace('<svg class="ik"', '<svg xmlns="http://www.w3.org/2000/svg" color="#ece4da"').replace(' aria-hidden="true" focusable="false"', '') + '\n');
+  writeFileSync(tu(`./ikony-svg/${id}.svg`), svg.replace('<svg class="ik"', '<svg xmlns="http://www.w3.org/2000/svg" color="#ece4da"').replace(' aria-hidden="true" focusable="false"', '') + '\n');
   plansza.push([id, ik.nazwa, svg]);
 }
 console.log(plansza.map((x) => x[0]).join(' '));
