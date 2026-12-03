@@ -33,6 +33,7 @@ Digital art, zakładka Sztuka (`/sztuka/`). „deadsora · 死空 · martwe nieb
 ## Ikony
 `node _zrodla/ikony.mjs` → `_zrodla/ikony-svg/*.svg` i fragmenty `{{>ik-nazwa}}`. Siatka 48 px, brzeg cięty,
 kość (`currentColor`) + jeden akcent (`--akcent`). Bez cieni, gradientów i efektów.
+Wyjątek (03.12): ikona Instagrama ma gradient w kolorach serwisu, żeby od razu było widać, co to.
 
 ## Ruch (trzy animacje podpisowe)
 1. Odsłanianie wydartą krawędzią (`data-odsl`), raz.
