@@ -1,10 +1,10 @@
-<!--{"wyjscie":"projekty/index.html","tytul":"Projekty: SalonDesk, SoraFlux, SoraPDF, Pycodemath | cybersora","opis":"Programy, które napisałem: SalonDesk dla salonu beauty oraz darmowe SoraFlux, SoraPDF i Pycodemath do pobrania.","kanon":"/projekty/","menu":"projekty"}-->
+<!--{"wyjscie":"projekty/index.html","tytul":"Projekty: SalonDesk, SoraFlux, SoraPDF, Pycodemath | cybersora","opis":"Programy, które napisałem: SalonDesk dla salonu beauty oraz darmowe SoraFlux, SoraPDF i Pycodemath do pobrania.","kanon":"/projekty/","menu":"projekty","cialo":"kolaz podstrona"}-->
   <header class="naglowek">
     <div class="naglowek__w">
       <p class="nadtytul">projekty</p>
       <h1 class="naglowek__h">Projekty</h1>
       <p class="naglowek__lead">Programy, które napisałem. Jeden powstał na zamówienie i pracuje u klienta, pozostałe pobierasz za darmo.</p>
-      <nav class="skroty" aria-label="Na tej stronie"><a href="#salondesk">SalonDesk</a><a href="#pobierz">Do pobrania</a><a href="#meshuga">Meshuga</a></nav>
+      <nav class="skroty" aria-label="Na tej stronie"><a href="#salondesk">SalonDesk</a><a href="#pobierz">Do pobrania</a><a href="#sadzonki">Sadzonki</a></nav>
     </div>
   </header>
 
@@ -12,7 +12,7 @@
     <div class="sekcja__w">
       <article class="prog">
         <div class="prog__txt">
-          <span class="pigulka">na zamówienie · działa u klienta</span>
+          <span class="pigulka">studium · na zamówienie · działa u klienta</span>
           <h2 class="prog__h" id="sdH">Salon<b>Desk</b></h2>
           <p class="akapit">Program dla salonu beauty. Wszystko działa na komputerze salonu, bez internetu.</p>
           <ul class="lista">
@@ -27,6 +27,12 @@
         </div>
         {{>galeria-salondesk}}
       </article>
+      <p class="nadtytul">jak powstał <span class="rob">robocze</span></p>
+      <div class="trojka studium">
+        <div class="kafel trojka__k"><h3>Potrzeba</h3><p>Salon beauty prowadzi grafik, kasę, magazyn i karty klientek. To ma być jeden program, który działa bez internetu.</p></div>
+        <div class="kafel trojka__k"><h3>Co zrobiłem</h3><p>Aplikację na Windows z instalatorem: Python, interfejs w HTML i CSS, baza SQLite na komputerze salonu. Kwoty liczone w groszach, żeby suma dnia się zgadzała.</p></div>
+        <div class="kafel trojka__k"><h3>Gdzie jest dziś</h3><p>Działa w salonie i jest tam używany codziennie. Dane nie wychodzą poza komputery salonu.</p></div>
+      </div>
       <details class="szczegoly">
         <summary>Szczegóły techniczne SalonDeska</summary>
         <div class="szczegoly__w">
@@ -88,22 +94,31 @@
     </div>
   </section>
 
-  <section class="sekcja sekcja--ciasna reveal" id="meshuga" aria-labelledby="mshH">
+  <section class="sekcja papier" id="sadzonki" aria-labelledby="sadzH">
     <div class="sekcja__w">
-      <article class="prog prog--waski">
-        <img class="prog__kot" src="/assety/kot-320.webp" width="160" height="160" alt="" loading="lazy" decoding="async">
-        <div class="prog__txt">
-          <span class="pigulka">moje zaplecze</span>
-          <h2 class="prog__h" id="mshH">Meshuga</h2>
-          <p class="akapit">Asystent AI, którego zbudowałem dla siebie. To program, nie druga osoba: pomaga mi przy kodzie i researchu, a za każdą pracę, która trafia do klienta, odpowiadam ja.</p>
-          <ul class="lista">
-            <li>prowadzi bota społeczności na Discordzie przez całą dobę</li>
-            <li>przegląda nowe zlecenia i ocenia, które pasują</li>
-            <li>na tym samym kodzie stoją boty, które piszę na zamówienie</li>
-          </ul>
+      <div class="sekcja__glowa">
+        <p class="nadtytul">w szklarni <span class="rob">robocze</span></p>
+        <h2 class="tytul" id="sadzH">Sadzonki: to, co dopiero kiełkuje</h2>
+        <p class="akapit">Projekty, które buduję dla siebie. Część pracuje u mnie na co dzień, część dopiero rośnie. Nie ma ich w ofercie.</p>
+      </div>
+      <div class="trojka">
+        <article class="kafel trojka__k" id="meshuga">
+          <span class="pigulka">na co dzień</span>
+          <h3>Meshuga</h3>
+          <p>Mój asystent AI: rozmowa w terminalu i na Discordzie, głos, research i praca agenta. To program, nie druga osoba, a za pracę dla klienta odpowiadam ja.</p>
           <a class="lacze" href="/oferta/#usl-bot">Bot na zamówienie {{>cena-bot}} &rarr;</a>
-        </div>
-      </article>
+        </article>
+        <article class="kafel trojka__k" id="moonsora">
+          <span class="pigulka">na co dzień</span>
+          <h3>MoonSora</h3>
+          <p>Terminal do pracy z agentami AI. Polecenia układają się w bloki, asystent siedzi obok i pomaga przy błędzie, a agent ma własną przeglądarkę.</p>
+        </article>
+        <article class="kafel trojka__k" id="frostwall">
+          <span class="pigulka">rośnie</span>
+          <h3>Frostwall</h3>
+          <p>Biblioteka licencyjna do moich programów. Sprawdza licencję na miejscu, bez łączenia się z serwerem.</p>
+        </article>
+      </div>
       <p class="akapit akapit--maly">Poza tym, dla zabawy: <a href="/soraos/">SORA//OS</a>, pulpit w przeglądarce z grą DancyCloud.</p>
     </div>
   </section>
