@@ -113,7 +113,20 @@ const soraosUslugi = `<section data-soraos-app="uslugi">
         </ul>
       </section>`;
 
+// Galeria deadsory (/sztuka/): plik w assety/prace, podpis, opis dla czytników. Pierwsze 3 większe.
+const PRACE = [
+  ['flirt-with-death', 'flirt with death', 'Zielona okładka „Flirt with Death”: drut kolczasty, znaki 死空 i napisy'],
+  ['live-and-die', ';live & die', 'Postać w czarnym tuszu na kolażu w karmazynie i fiolecie'],
+  ['live-and-die-tekst', ';live & die, strona z tekstem', 'Typografia „;live & die” na zachlapanym papierze'],
+  ['dead-sora', 'DEAD SORA', 'Różowa okładka z krzyżem, kotem i nietoperzem'],
+  ['koty-mgla', 'koty we mgle', 'Czarno-biały pejzaż z kotami i kwiatami'],
+  ['sowa', 'sowa', 'Jasny kolaż z sową w odcieniach różu'],
+  ['koty-ksiezyc', 'pod księżycem', 'Czarny i biały kot przytulone pod księżycem'],
+];
+const galeriaSztuka = PRACE.map(([p, podpis, alt], i) => `<figure class="praca"${i > 2 ? ' data-odsl' : ''}><a class="praca__o" href="/assety/prace/${p}-960.webp" data-pow="${esc(podpis)}"><img src="/assety/prace/${p}-480.webp" srcset="/assety/prace/${p}-480.webp 480w, /assety/prace/${p}-960.webp 960w" sizes="(max-width:860px) ${i ? 46 : 92}vw, 400px" width="960" height="960" alt="${esc(alt)}"${i > 2 ? ' loading="lazy"' : ''} decoding="async"></a><figcaption>${esc(podpis)}</figcaption></figure>`).join('\n        ');
+
 export const fragmenty = {
+  'galeria-sztuka': galeriaSztuka,
   'soraos-uslugi': soraosUslugi,
   'galeria-salondesk': galeria(GALERIE.salondesk),
   'galeria-czytnik': galeria(GALERIE.czytnik),

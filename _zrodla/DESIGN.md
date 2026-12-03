@@ -25,7 +25,7 @@ Prace 4 kolumny (2 na telefonie), usługi 4 / 2 / 1. Karty bez zaokrągleń; zao
 Wydarty brzeg: wyłącznie hero, przejścia do sekcji z kości i odsłanianie.
 
 ## deadsora
-Coverart. „deadsora · 死空 · martwe niebo”. Ten sam system, więcej czerni i tuszu. Podpis: dead = martwy, sora (空) = niebo.
+Digital art, zakładka Sztuka (`/sztuka/`). „deadsora · 死空 · martwe niebo”. Ten sam system, więcej czerni i tuszu. Podpis: dead = martwy, sora (空) = niebo.
 
 ## Ikony
 `node _zrodla/ikony.mjs` → `assety/ikony/*.svg` i fragmenty `{{>ik-nazwa}}`. Siatka 48 px, brzeg cięty,
@@ -41,4 +41,4 @@ Tylko transform, opacity, clip-path. reduced motion: wszystko stoi i jest widocz
 Neonu, siatki cyber, narożników HUD, ciężkiego glitcha. Nie przerabiamy prac ani tekstów na nich.
 
 ## Do potwierdzenia przed publikacją
-Teksty z żółtą etykietą „robocze”, „Grafika” jako nowa usługa. Coverart od 150 zł potwierdzony 03.12.
+Teksty z żółtą etykietą „robocze”, „Grafika” jako nowa usługa. Digital art od 150 zł potwierdzony 03.12.

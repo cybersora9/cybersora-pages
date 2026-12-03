@@ -1,0 +1,62 @@
+/* kolaz.css — wspólny język po rebrandingu „kolaż + precyzja” (zasady w _zrodla/DESIGN.md): body.kolaz.
+   Ruch: tylko transform, opacity, clip-path. Bez JS wszystko widać. */
+body.kolaz{--tusz:#0b0a0d;--czern:#050406;--kosc:#ece4da;--karmazyn:#d4132b;--krew:#8f0f22;--fiolet:#6d3a8c;--szary:#b3a9ab;--rowek:clamp(16px,4vw,56px);background:var(--tusz);color:var(--kosc);}
+.kolaz .mono{font-family:var(--mono);font-size:var(--t-label);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;color:var(--szary);margin:0 0 .9rem;}
+.kolaz h1,.kolaz h2{letter-spacing:var(--ls-xl);line-height:var(--lh-display);}
+.kolaz h2{font-size:clamp(1.9rem,4.6vw,3.4rem);margin:0 0 1.6rem;text-wrap:balance;}
+.kolaz h3{font-size:var(--t-title);line-height:var(--lh-title);margin:0;}
+.kolaz .s{max-width:1240px;margin:0 auto;padding:clamp(64px,10vw,128px) var(--rowek);}
+.rob{display:inline-block;font:500 .62rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#0b0a0d;background:#e8c547;padding:.25rem .4rem;vertical-align:middle;}
+
+/* deadsora: więcej tuszu i czerni */
+.ds{background:var(--czern);padding-top:28px;}
+.ds__g{display:flex;gap:clamp(16px,3vw,36px);align-items:flex-start;margin-bottom:2.8rem;}
+.ds__ik{flex:none;--akcent:var(--karmazyn);}
+.ds__ik .ik{width:clamp(56px,9vw,112px);height:auto;}
+.ds h2{margin:0 0 .6rem;}
+.ds h2 span{color:var(--karmazyn);font-weight:400;}
+.ds__g p{max-width:46ch;margin:0;}
+.ds__g .mono{margin-bottom:.6rem;}
+.ds__siatka>*{grid-column:span 3;}
+.ds__siatka>:nth-child(-n+3){grid-column:span 4;}
+.ds__siatka{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(10px,2vw,22px);}
+.praca{margin:0;}
+.praca__o{overflow:hidden;}
+.praca__o img{display:block;width:100%;height:auto;transition:transform .5s var(--ease-soft);}
+.praca:hover img,.pr__k:hover img{transform:scale(1.03);}
+.praca figcaption{font:400 var(--t-label)/1.4 var(--mono);color:var(--szary);padding-top:.5rem;}
+.ds__cta{margin:2.4rem 0 0;}
+.praca__o{display:block;}
+a.praca__o:focus-visible{outline-offset:2px;}
+a.praca__o[data-pow]{cursor:zoom-in;}
+.ds__cta{display:flex;flex-wrap:wrap;gap:.9rem;}
+
+/* animacja 1: odsłanianie wydartą krawędzią */
+html.js [data-odsl]>*{clip-path:polygon(-4% -4%,-5.3% -4.0%,-4.6% 3.7%,-2.5% 11.4%,-5.2% 19.1%,-5.0% 26.9%,-4.5% 34.6%,-6.9% 42.3%,-4.9% 50.0%,-4.2% 57.7%,-3.2% 65.4%,-7.4% 73.1%,-6.2% 80.9%,-7.5% 88.6%,-3.1% 96.3%,-3.8% 104.0%,-4% 104%);transition:clip-path .9s var(--ease-soft);}
+
+html.js [data-odsl].in>*{clip-path:polygon(-4% -4%,107.7% -4.0%,108.4% 3.7%,110.5% 11.4%,107.8% 19.1%,108.0% 26.9%,108.5% 34.6%,106.1% 42.3%,108.1% 50.0%,108.8% 57.7%,109.8% 65.4%,105.6% 73.1%,106.8% 80.9%,105.5% 88.6%,109.9% 96.3%,109.2% 104.0%,-4% 104%);}
+/* animacja 3: ikona wycina się z papieru, akcent wskakuje po niej */
+html.js [data-odsl-ik] .ik__m{clip-path:inset(0 0 100% 0);transition:clip-path .7s var(--ease-soft);}
+html.js [data-odsl-ik] .ik__a{opacity:0;transform:translate(-4px,-6px) rotate(-14deg);transform-origin:center;transition:opacity .25s .45s,transform .5s .45s var(--ease-soft);}
+html.js [data-odsl-ik].in .ik__m{clip-path:inset(0 0 0 0);}
+html.js [data-odsl-ik].in .ik__a{opacity:1;transform:none;}
+
+/* nagłówek strony Sztuka */
+.ds--strona{padding-top:64px;}
+.ds--strona>.s{padding-top:clamp(40px,6vw,80px);}
+.ds h1{font-size:clamp(2.7rem,8vw,5.8rem);font-weight:800;margin:0 0 1rem;}
+.ds h1 span{color:var(--karmazyn);font-weight:400;}
+.ds h1 small{display:block;font:500 var(--t-label)/1.6 var(--mono);letter-spacing:var(--ls-brand);text-transform:uppercase;color:var(--szary);margin-top:.6rem;}
+.zam p{max-width:52ch;}
+
+@media (max-width:860px){
+  .ds--strona .ds__ik{display:none;}
+  .ds__siatka{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .ds__siatka>*,.ds__siatka>:nth-child(-n+3){grid-column:auto;}
+  .ds__siatka>:first-child{grid-column:span 2;}
+}
+@media (prefers-reduced-motion:reduce){
+  html.js [data-odsl]>*,html.js [data-odsl-ik] .ik__m{clip-path:none;transition:none;}
+  html.js [data-odsl-ik] .ik__a{opacity:1;transform:none;transition:none;}
+  .praca__o img{transition:none;}.praca:hover img{transform:none;}
+}

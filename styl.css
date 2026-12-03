@@ -435,8 +435,8 @@ html.mapa-biegnie .nav{-webkit-backdrop-filter:none;backdrop-filter:none;backgro
 .gal-ok[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;}
 .gal-ok__gora{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;}
 .gal-ok__licz{font:500 var(--t-label) var(--mono);letter-spacing:.08em;color:#cfc8cb;}
-.gal-ok__scena{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:0 12px;min-height:0;}
-.gal-ok__scena img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;margin:auto;border-radius:12px;object-fit:contain;}
+.gal-ok__scena{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr);align-items:center;gap:12px;padding:0 12px;min-height:0;}
+.gal-ok__scena img{display:block;min-height:0;max-width:100%;max-height:100%;width:auto;height:auto;margin:auto;border-radius:12px;object-fit:contain;}
 .gal-ok__opis{padding:12px 16px 20px;text-align:center;font-size:var(--t-ui);line-height:1.45;color:#cfc8cb;}
 .gal-ok button{width:48px;height:48px;border-radius:12px;border:1px solid rgba(246,242,243,.18);background:rgba(246,242,243,.06);color:#f6f2f3;font:600 22px/1 var(--f-sans);cursor:pointer;display:grid;place-items:center;}
 .gal-ok button:hover{border-color:var(--th-accent);}
