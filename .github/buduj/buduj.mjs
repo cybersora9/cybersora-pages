@@ -81,11 +81,13 @@ for (const n of JS_MIN) {
 }
 for (const n of CSS_MIN) { const kod = readFileSync(join(src, n), 'utf8'); zapisz(n, kod, minCss(kod, n)); }
 const stylMin = minCss(readFileSync(join(src, 'styl.css'), 'utf8'), 'styl.css');
+const kolazMin = minCss(readFileSync(join(src, 'kolaz.css'), 'utf8'), 'kolaz.css');
+const LINK_KOLAZ = /<link rel="stylesheet" href="\/kolaz\.css\?v=[0-9a-f]+">/;
 const LINK_STYL = /<link rel="stylesheet" href="\/styl\.css\?v=[0-9a-f]+">/;
 for (const n of HTML_MIN) {
   const kod = readFileSync(join(src, n), 'utf8');
   if (!LINK_STYL.test(kod)) throw new Error(n + ': brak <link> do styl.css');
-  zapisz(n, kod, minHtml(kod).replace(LINK_STYL, () => '<style>' + stylMin + '</style>'));
+  zapisz(n, kod, minHtml(kod).replace(LINK_STYL, () => '<style>' + stylMin + '</style>').replace(LINK_KOLAZ, () => '<style>' + kolazMin + '</style>'));
 }
 
 for (const [n, a, b] of raport) console.log(`${n.padEnd(12)} ${String(a).padStart(7)} → ${String(b).padStart(7)} B (${Math.round(100 * (b - a) / a)}%)`);

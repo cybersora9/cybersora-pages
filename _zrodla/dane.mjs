@@ -93,7 +93,7 @@ const galeria = (g) => {
   const src = (z, min) => `/zrzuty_projektow/${g.plik}-${z}${min ? '-min' : ''}.webp${g.v}`;
   const [z0, o0] = g.zrzuty[0];
   return `<div class="gal" data-galeria data-gal-nazwa="${g.nazwa}">
-            <figure class="gal__shot"><button type="button" class="gal__powieksz" data-gal-otworz aria-label="Powiększ zrzut na cały ekran"><img data-gal-duzy src="${src(z0)}" alt="${g.nazwa}: ${esc(o0)}" width="1600" height="1132" loading="lazy" decoding="async"><span class="gal__lupa" aria-hidden="true">Powiększ ⤢</span></button></figure>
+            <figure class="gal__shot"><button type="button" class="gal__powieksz" data-gal-otworz aria-label="Powiększ zrzut na cały ekran"><img data-gal-duzy src="${src(z0)}" alt="${g.nazwa}: ${esc(o0)}" width="1600" height="1132" loading="lazy" decoding="async"><span class="gal__lupa">Powiększ</span></button></figure>
             <p class="gal__opis" data-gal-podpis aria-live="polite">${esc(o0)}</p>
             <div class="gal__mini" role="group" aria-label="Zrzuty: ${g.nazwa}">
               ${g.zrzuty.map(([z, o], i) => `<button type="button" data-gal-src="${src(z)}" data-gal-opis="${esc(o)}" aria-pressed="${i === 0}" aria-label="${esc(o)}"><img src="${src(z, true)}" alt="" width="320" height="226" loading="lazy" decoding="async"></button>`).join('\n              ')}
@@ -136,7 +136,7 @@ const PRACE = [
   ['sowa', 'sowa', 'Jasny kolaż z sową w odcieniach różu'],
   ['koty-ksiezyc', 'pod księżycem', 'Czarny i biały kot przytulone pod księżycem'],
 ];
-const galeriaSztuka = PRACE.map(([p, podpis, alt], i) => `<figure class="praca"${i > 2 ? ' data-odsl' : ''}><a class="praca__o" href="/assety/prace/${p}-960.webp" data-pow="${esc(podpis)}"><img src="/assety/prace/${p}-480.webp" srcset="/assety/prace/${p}-480.webp 480w, /assety/prace/${p}-960.webp 960w" sizes="(max-width:860px) ${i ? 46 : 92}vw, 400px" width="960" height="960" alt="${esc(alt)}"${i > 2 ? ' loading="lazy"' : ''} decoding="async"></a><figcaption>${esc(podpis)}</figcaption></figure>`).join('\n        ');
+const galeriaSztuka = PRACE.map(([p, podpis, alt], i) => `<figure class="praca"${i > 2 ? ' data-odsl' : ''}><a class="praca__o" href="/assety/prace/${p}-960.webp" data-pow="${esc(podpis)}"><img src="/assety/prace/${p}-480.webp" srcset="/assety/prace/${p}-480.webp 480w, /assety/prace/${p}-720.webp 720w, /assety/prace/${p}-960.webp 960w" sizes="(max-width:860px) ${i ? 46 : 60}vw, 400px" width="960" height="960" alt="${esc(alt)}"${i ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async"></a><figcaption>${esc(podpis)}</figcaption></figure>`).join('\n        ');
 
 export const fragmenty = {
   'galeria-sztuka': galeriaSztuka,
