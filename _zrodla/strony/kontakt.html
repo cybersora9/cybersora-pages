@@ -10,16 +10,18 @@
   <section class="sekcja sekcja--ciasna" aria-label="Formularz kontaktowy">
     <div class="sekcja__w napisz">
       {{>formularz}}
+      {{>kontakt-wyslane}}
       <aside class="napisz__bok">
         <div class="kafel">
           <h2 class="napisz__h">Co dalej</h2>
-          <ol class="dalej">
-            <li>Czytam wiadomość i odpisuję: biorę zlecenie, dopytuję albo odmawiam z krótkim powodem.</li>
-            <li>Jeśli biorę, dostajesz wiążącą cenę. Ruszam dopiero po Twoim „tak”.</li>
-            <li>Po odbiorze masz 14 dni bezpłatnych poprawek.</li>
+          <ol class="dalej dalej--st">
+            <li>{{>kontakt-nr1}}<span>Czytam wiadomość i odpisuję: biorę zlecenie, dopytuję albo odmawiam z krótkim powodem.</span></li>
+            <li>{{>kontakt-nr2}}<span>Jeśli biorę, dostajesz wiążącą cenę. Ruszam dopiero po Twoim „tak”.</span></li>
+            <li>{{>kontakt-nr3}}<span>Po odbiorze masz 14 dni bezpłatnych poprawek.</span></li>
           </ol>
         </div>
-        <div class="kafel">
+        <div class="koperta">
+          {{>kontakt-koperta}}
           <h2 class="napisz__h">Wolisz e-mail?</h2>
           <p><a href="mailto:{{>email}}">{{>email}}</a></p>
         </div>
