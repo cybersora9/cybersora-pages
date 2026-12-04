@@ -269,3 +269,27 @@ html.js [data-odsl-ik].in .ik__a{opacity:1;transform:none;}
   .sztuka .poziome svg{display:block;width:100%;height:100%;overflow:visible;}
   .sztuka .loga{grid-template-columns:repeat(4,minmax(0,1fr));}
 }
+
+/* ---------- Kontakt „poczta tuszem” (04.12): grafiki z _zrodla/kontakt.mjs ---------- */
+.m-kontakt .wyd{font-family:var(--wyd);font-synthesis:none;}
+.m-kontakt .napisz{align-items:stretch;}
+.m-kontakt .form{grid-area:1/1;align-self:start;}
+.m-kontakt .napisz__bok{min-width:0;}
+.m-kontakt .dalej.dalej--st{list-style:none;padding:0;gap:1.1rem;}
+.m-kontakt .dalej--st li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:1rem;align-items:center;}
+.m-kontakt .dalej--st .nr{width:58px;height:58px;overflow:visible;}
+.m-kontakt .koperta{position:relative;isolation:isolate;flex:1;min-height:272px;display:flex;flex-direction:column;justify-content:flex-end;padding:40px 40px 46px 34px;color:#141013;margin-top:6px;}
+.m-kontakt .koperta__papier{position:absolute;inset:0;width:100%;height:100%;z-index:-1;}
+.m-kontakt .koperta .napisz__h{color:#141013;margin:0 0 .5rem;}
+.m-kontakt .koperta p a{color:#8f0f22;font-size:clamp(1rem,2.2vw,1.35rem);font-weight:700;overflow-wrap:anywhere;display:inline-block;padding:.4rem 0;}
+.m-kontakt .znaczek{position:absolute;right:28px;top:38px;width:132px;height:154px;transform:rotate(5deg);}
+.m-kontakt .kasownik{position:absolute;right:132px;top:60px;width:216px;height:120px;transform:rotate(-9deg);mix-blend-mode:multiply;pointer-events:none;}
+@media (max-width:520px){.m-kontakt .koperta{min-height:290px;padding-inline:26px;}.m-kontakt .znaczek{width:100px;height:117px;right:20px;top:34px;}.m-kontakt .kasownik{width:160px;height:89px;right:92px;top:52px;}}
+.m-kontakt .koperta .napisz__h{font-family:var(--wyd);font-weight:400;font-synthesis:none;letter-spacing:.015em;font-size:1.6rem;}
+/* po wysłaniu: pieczęć w tym samym polu siatki co formularz */
+.m-kontakt .pieczec{display:none;grid-area:1/1;justify-self:center;align-self:start;width:min(320px,78%);height:auto;margin-top:56px;transform:rotate(-8deg);z-index:1;pointer-events:none;}
+.m-kontakt .form[data-wyslano]{min-height:420px;padding-top:210px;text-align:center;}
+.m-kontakt .form[data-wyslano] .form__nota{display:none;}
+.m-kontakt .form[data-wyslano]+.pieczec{display:block;animation:bij .45s cubic-bezier(.16,1,.3,1);}
+@keyframes bij{from{opacity:0;transform:rotate(-14deg) scale(1.5);}to{opacity:1;transform:rotate(-8deg) scale(1);}}
+@media (prefers-reduced-motion:reduce){.m-kontakt .form[data-wyslano]+.pieczec{animation:none;}}
