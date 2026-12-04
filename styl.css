@@ -149,7 +149,6 @@ main{position:relative;z-index:1;}
   position:fixed;top:0;left:0;right:0;z-index:30;
   background:rgba(14,14,18,.72);
   -webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);
-  border-bottom:1px solid rgba(255,255,255,.09);
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nav{background:rgba(14,14,18,.96);}}
 /* nad pracującą mapą bez rozmycia: mapa przerysowuje się co klatkę, szkło liczyłoby blur za każdym razem */
