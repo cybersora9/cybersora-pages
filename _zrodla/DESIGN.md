@@ -63,3 +63,8 @@ co start. Motyw w rogu nagłówka wybiera klasa `m-*` na body. OG: `_zrodla/og.h
 ## Kontakt: poczta tuszem (04.12)
 `node _zrodla/kontakt.mjs` → `_zrodla/czesci/kontakt-*.html`: koperta z kasownikiem (logo z kotem w środku, bez znaczka),
 kroki „Co dalej” jako stemple, po wysłaniu pieczęć „wysłane”. Formularz i jego skrypt bez zmian.
+
+## Projekty: wizualki programów (04.12)
+`node _zrodla/projekty.mjs` → `_zrodla/czesci/projekty-*.html`; ruch w `projekty.js`, style `.pj-*` na końcu `kolaz.css`.
+Każde miejsce ma własny motyw: Pycodemath brudnopis, SalonDesk nożyczki/kalendarz/grzebień, SoraFlux plik w plik,
+SoraPDF spięte kartki, czytnik nadpalone strony i wstążka, Sadzonki pędy z pęknięć. Napisy na ozdobach duże, nic na nie nie nachodzi.

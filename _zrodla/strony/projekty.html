@@ -1,4 +1,7 @@
 <!--{"wyjscie":"projekty/index.html","tytul":"Projekty: SalonDesk, SoraFlux, SoraPDF, Pycodemath | cybersora","opis":"Programy, które napisałem: SalonDesk dla salonu beauty oraz darmowe SoraFlux, SoraPDF i Pycodemath do pobrania.","kanon":"/projekty/","menu":"projekty","cialo":"kolaz podstrona m-projekty"}-->
+<!--SKRYPTY-->
+<script src="/projekty.js?v={{v:projekty.js}}" defer></script>
+<!--/SKRYPTY-->
   <header class="naglowek">
     <div class="naglowek__w">
       <p class="nadtytul">projekty</p>
@@ -11,6 +14,7 @@
   <section class="sekcja sekcja--ciasna" id="pycodemath" aria-labelledby="pcmH">
     <div class="sekcja__w">
       <article class="prog">
+        {{>projekty-brudnopis}}
         <div class="prog__txt">
           <img class="prog__logo" src="/assety/loga/pycodemath.svg" width="184" height="120" alt="Logo Pycodemath">
           <span class="pigulka">Python · MIT · publicznie na PyPI</span>
@@ -45,6 +49,7 @@ sum_to(n=1)
 sum_to(n=1) returns 0, the formula gives 1</code></pre>
           </div>
           <figcaption class="drobne">Przykład z dokumentacji Pycodemath, plik i wynik skrócone.</figcaption>
+          <div class="pj-pod">{{>projekty-poprawka}}</div>
         </figure>
       </article>
     </div>
@@ -52,6 +57,7 @@ sum_to(n=1) returns 0, the formula gives 1</code></pre>
 
   <section class="sekcja sekcja--ciasna" id="salondesk" aria-labelledby="sdH">
     <div class="sekcja__w">
+      <div class="pj-pas pj-pas--salon">{{>projekty-salon}}</div>
       <article class="prog">
         <div class="prog__txt">
           <span class="pigulka">studium · na zamówienie · działa u klienta</span>
@@ -66,6 +72,7 @@ sum_to(n=1) returns 0, the formula gives 1</code></pre>
             <a class="btn" href="/kontakt/?temat=Aplikacja%20na%20zam%C3%B3wienie">Zapytaj o taki program &rarr;</a>
             <span class="drobne">Windows · zrzuty na danych pokazowych</span>
           </div>
+          {{>projekty-grzebien}}
         </div>
         {{>galeria-salondesk}}
       </article>
@@ -89,6 +96,7 @@ sum_to(n=1) returns 0, the formula gives 1</code></pre>
 
   <section class="sekcja sekcja--ciasna reveal" id="soraflux" aria-labelledby="sfH">
     <div class="sekcja__w">
+      <div class="pj-pas pj-pas--flux">{{>projekty-flux}}</div>
       <article class="prog">
         <div class="prog__txt">
           <img class="prog__logo prog__logo--kw" src="/assety/loga/soraflux.svg" width="120" height="120" alt="Logo SoraFlux">
@@ -106,6 +114,7 @@ sum_to(n=1) returns 0, the formula gives 1</code></pre>
         </div>
         <figure class="zrzut1"><img src="/zrzuty_projektow/soraflux-tasma.webp" width="1600" height="1000" alt="SoraFlux: Taśma z plikami i przepisem na zmniejszenie filmu" loading="lazy" decoding="async"></figure>
       </article>
+      <div class="pj-dol">{{>projekty-flux-dol}}</div>
     </div>
   </section>
 
@@ -117,10 +126,13 @@ sum_to(n=1) returns 0, the formula gives 1</code></pre>
       </div>
       <div class="trojka">
         <article class="kafel trojka__k">
+          <div class="pj-pdf">
           <span class="pigulka">Windows · wersja 1.0.0</span>
           <h3>SoraPDF</h3>
           <p>Łączy, dzieli, obraca i zmniejsza PDF-y. Pliki zostają na Twoim komputerze.</p>
           <a class="lacze" href="https://github.com/cybersora9/SoraPDF/releases/latest" target="_blank" rel="noopener noreferrer">Pobierz z GitHuba &#8599;</a>
+          </div>
+          {{>projekty-pliki}}
         </article>
       </div>
     </div>
@@ -128,7 +140,9 @@ sum_to(n=1) returns 0, the formula gives 1</code></pre>
 
   <section class="sekcja sekcja--ciasna reveal" id="czytnik" aria-labelledby="czH">
     <div class="sekcja__w">
+      <div class="pj-pas pj-pas--czyt">{{>projekty-strony}}</div>
       <article class="prog">
+        {{>projekty-wstazka}}
         <div class="prog__txt">
           <span class="pigulka">w przygotowaniu</span>
           <h2 class="prog__h" id="czH">Sora<b>EbookReader</b></h2>
@@ -154,17 +168,20 @@ sum_to(n=1) returns 0, the formula gives 1</code></pre>
       </div>
       <div class="trojka">
         <article class="kafel trojka__k" id="meshuga">
+          {{>projekty-meshuga}}
           <span class="pigulka">na co dzień</span>
           <h3>Meshuga</h3>
           <p>Mój asystent AI: rozmowa w terminalu i na Discordzie, głos, research i praca agenta. To program, nie druga osoba, a za pracę dla klienta odpowiadam ja.</p>
           <a class="lacze" href="/oferta/#usl-bot">Bot na zamówienie {{>cena-bot}} &rarr;</a>
         </article>
         <article class="kafel trojka__k" id="moonsora">
+          {{>projekty-moonsora}}
           <span class="pigulka">na co dzień</span>
           <h3>MoonSora</h3>
           <p>Terminal do pracy z agentami AI. Polecenia układają się w bloki, asystent siedzi obok i pomaga przy błędzie, a agent ma własną przeglądarkę.</p>
         </article>
         <article class="kafel trojka__k" id="frostwall">
+          {{>projekty-frostwall}}
           <span class="pigulka">rośnie</span>
           <h3>Frostwall</h3>
           <p>Biblioteka licencyjna do moich programów. Sprawdza licencję na miejscu, bez łączenia się z serwerem.</p>
