@@ -59,9 +59,9 @@ const ikona = (id) => readFileSync(new URL(`./czesci/ik-${IKONY[id]}.html`, impo
 const link = (u) => '/kontakt/?temat=' + encodeURIComponent(u.temat);
 const u = (id) => USLUGI.find((x) => x.id === id);
 
-const karta = (x) => `<article class="usl${IKONY[x.id] === 'google' ? ' usl--google' : ''}" id="usl-${x.id}">
+const karta = (x) => `<article class="usl${x.grupa === 'google' ? ' usl--google' : ''}" id="usl-${x.id}">
             <img class="usl__tlo" src="/assety/efekty/${IKONY[x.id]}-tlo.svg" alt="" loading="lazy">${x.id === 'art' ? '<span class="usl__kanji" aria-hidden="true">死空</span>' : ''}
-            <span class="usl__ik"><img class="usl__pod" src="/assety/efekty/${IKONY[x.id]}-pod.svg" alt="" loading="lazy">${ikona(x.id)}</span>
+            <span class="usl__ik"><img class="usl__pod" src="/assety/efekty/${x.grupa === 'google' ? 'google' : IKONY[x.id]}-pod.svg" alt="" loading="lazy">${ikona(x.id)}</span>
             <p class="usl__krotko">${esc(x.krotko)}</p>
             <h3 class="usl__nazwa">${esc(x.nazwa)}</h3>
             <p class="usl__cena"><b>${nb(x.cena)}</b><span>${esc(x.czas)}</span></p>
