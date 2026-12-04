@@ -26,23 +26,25 @@
             <a class="lacze" href="https://pypi.org/project/pycodemath/" target="_blank" rel="noopener noreferrer">Zobacz na PyPI &#8599;</a>
           </div>
         </div>
-        <figure class="pcm" data-odsl-pcm>
-          <p class="pcm__wzor" aria-label="Wzór: suma k od 0 do n równa się n razy n plus 1 przez 2"><span class="pcm__sig" aria-hidden="true">∑<small>k=0…n</small></span><span aria-hidden="true">k</span><em aria-hidden="true">=</em><span class="pcm__ul" aria-hidden="true"><span>n(n+1)</span><span>2</span></span></p>
-          <div class="pcm__kartka">
-            <p class="pcm__plik">Twój kod</p>
-            <pre tabindex="0"><code>def sum_to(n):
+        <figure class="term">
+          <div class="term__okno">
+            <div class="term__belka" aria-hidden="true"><i></i><i></i><i></i><span>pycodemath — zsh</span></div>
+            <pre tabindex="0"><code><b>~ %</b> pip install pycodemath
+<b>~ %</b> cat example.py
+def sum_to(n: int) -> int:      <s># 0 + 1 + ... + n</s>
     total = 0
-    <mark>for k in range(n):</mark>
+    for k in range(n):          <s># błąd: kończy na n-1</s>
         total += k
-    return total</code></pre>
-            <p class="pcm__pieczec">refuted</p>
+    return total
+
+r = check_code(SRC, "n*(n+1)/2")
+
+<b>~ %</b> python example.py
+<em>refuted</em>
+sum_to(n=1)
+sum_to(n=1) returns 0, the formula gives 1</code></pre>
           </div>
-          <p class="pcm__swiadek"><b>sum_to(1)</b> zwraca <b>0</b>, wzór daje <b>1</b></p>
-          <div class="pcm__ok">
-            <code>range(n + 1)</code><span aria-hidden="true">&rarr;</span><b>verified</b>
-          </div>
-          <ul class="pcm__liczby"><li><b>0.5.2</b> na PyPI</li><li><b>3084</b> testy</li><li><b>3.11–3.14</b> Python</li></ul>
-          <figcaption class="drobne">Przykład z dokumentacji. „Verified” przy dziedzinie: n całkowite, n&nbsp;≥&nbsp;0.</figcaption>
+          <figcaption class="drobne">Przykład z dokumentacji Pycodemath, plik i wynik skrócone.</figcaption>
         </figure>
       </article>
     </div>
