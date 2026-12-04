@@ -201,8 +201,28 @@ html.js [data-odsl-ik].in .ik__a{opacity:1;transform:none;}
 /* Projekty: Pycodemath i SoraFlux z logami */
 .prog__logo{display:block;width:150px;height:auto;margin-bottom:.4rem;}
 .prog__logo--kw{width:84px;}
-.kodbox,.zrzut1{margin:0;min-width:0;}
-.kodbox pre{margin:0 0 .7rem;padding:1.4rem;background:var(--czern);border-top:3px solid var(--karmazyn);overflow-x:auto;font:400 .8rem/1.75 var(--mono);color:var(--kosc);}
-.kodbox i{font-style:normal;color:#8d8290;}
-.kodbox b{color:#ff3550;text-transform:uppercase;}
+.zrzut1{margin:0;min-width:0;}
+.pcm{margin:0;min-width:0;position:relative;display:flex;flex-direction:column;gap:.9rem;isolation:isolate;}
+.pcm::before{content:"";position:absolute;z-index:-1;inset:-8% -6% 12% -4%;background:url('/assety/efekty/coverart-pod.svg') 100% 0/62% auto no-repeat,url('/assety/efekty/bot-pod.svg') 0 100%/55% auto no-repeat;opacity:.55;pointer-events:none;}
+.pcm__wzor{display:flex;align-items:center;justify-content:center;gap:.5em;margin:0;font:700 clamp(1.5rem,2.6vw,2.2rem)/1.1 var(--mono);color:var(--kosc);}
+.pcm__wzor em{font-style:normal;color:var(--karmazyn);}
+.pcm__sig{display:flex;flex-direction:column;align-items:center;font-size:1.5em;line-height:1;color:#ff3550;}
+.pcm__sig small{font:400 .3em/1.6 var(--mono);color:var(--szary);}
+.pcm__ul{display:flex;flex-direction:column;text-align:center;}
+.pcm__ul span+span{border-top:3px solid var(--karmazyn);padding:.1em .6em 0;}
+.pcm__kartka{position:relative;background:var(--kosc);color:#141013;padding:1.2rem 1.3rem 1.5rem;transform:rotate(-1.2deg);clip-path:polygon(0 3%,12% 0,27% 2.4%,44% .4%,61% 2.8%,78% .2%,90% 2%,100% 0,99% 22%,100% 47%,98.6% 70%,100% 100%,86% 97.4%,70% 99.6%,52% 97%,35% 99.8%,19% 97.6%,0 100%,1.2% 74%,0 49%,1.4% 26%);}
+.pcm__plik{margin:0 0 .6rem;font:500 var(--t-label)/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#6b5d60;}
+.pcm pre{margin:0;overflow-x:auto;font:500 clamp(.82rem,1.15vw,.98rem)/1.85 var(--mono);color:#141013;}
+.pcm mark{background:var(--karmazyn);color:#fff;padding:.12em .5em .12em .3em;clip-path:polygon(0 12%,97% 0,100% 50%,96% 100%,2% 90%);display:inline-block;line-height:1.45;}
+.pcm__pieczec{position:absolute;right:5%;bottom:14%;margin:0;padding:.35rem 1rem .25rem;font:400 clamp(1.9rem,3.4vw,3rem)/1.1 var(--wyd);letter-spacing:.05em;color:var(--krew);border:4px solid var(--krew);transform:rotate(-11deg);background:#ece4dacc;}
+.pcm__swiadek{margin:0;padding:.8rem 1.1rem;background:var(--czern);border-left:4px solid var(--karmazyn);font:400 .86rem/1.6 var(--mono);color:var(--kosc);}
+.pcm__swiadek b{color:#ff3550;}
+.pcm__ok{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem;align-self:flex-end;padding:.8rem 1.3rem;background:var(--fiolet);color:#fff;font:500 .86rem/1.4 var(--mono);transform:rotate(1deg);clip-path:polygon(0 8%,22% 0,49% 7%,74% 1%,100% 9%,98% 52%,100% 94%,70% 100%,46% 93%,21% 100%,1% 92%,2% 50%);}
+.pcm__ok b{font:400 1.8rem/1.1 var(--wyd);letter-spacing:.05em;text-transform:uppercase;}
+.pcm__liczby{list-style:none;margin:.3rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;}
+.pcm__liczby li{background:var(--czern);padding:.7rem .6rem;font:400 var(--t-label)/1.4 var(--mono);color:var(--szary);text-align:center;}
+.pcm__liczby b{display:block;font:400 1.6rem/1.2 var(--wyd);color:var(--kosc);}
+@media (prefers-reduced-motion:no-preference){.pcm__pieczec{animation:pcm-stempel .5s .5s cubic-bezier(.3,1.5,.5,1) both;}}
+@keyframes pcm-stempel{from{opacity:0;transform:rotate(-2deg) scale(1.9);}to{opacity:1;transform:rotate(-11deg) scale(1);}}
 .zrzut1 img{display:block;width:100%;height:auto;}
+@media (max-width:560px){.pcm__pieczec{right:2%;bottom:6%;font-size:1.6rem;border-width:3px;}.pcm__liczby b{font-size:1.2rem;white-space:nowrap;}}
