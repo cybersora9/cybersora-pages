@@ -92,18 +92,13 @@
     return { nr: i + 1, nazwa: RANGI_CS[i].pl, od: RANGI_CS[i].xp, nast: nast,
       proc: nast ? Math.max(0, Math.min(100, (xp - RANGI_CS[i].xp) / (nast.xp - RANGI_CS[i].xp) * 100)) : 100 };
   }
-  /* odznaki strony i DancyCloud: przyznaje serwer konta (konto-api), tu tylko nazwy, opisy, ikony i XP */
+  /* odznaki strony: przyznaje serwer konta (konto-api), tu tylko nazwy, opisy, ikony i XP */
   var ZRODLA_CS = {
     strona: { nazwa: 'cybersora.pl', krotko: 'strona', odznaki: [
       { klucz: 'konto', ikona: 'user', xp: 100, pl: ['Założone konto', 'Załóż konto na cybersora.pl.'] },
       { klucz: 'czytnik', ikona: 'link', xp: 150, pl: ['Połączony czytnik', 'Połącz SoraEbookReader z kontem.'] },
       { klucz: 'zamowienie', ikona: 'cart', xp: 200, pl: ['Pierwsze zamówienie', 'Wyślij pierwsze zamówienie z koszyka.'] },
       { klucz: 'zdjecie', ikona: 'cam', xp: 100, pl: ['Własne zdjęcie', 'Potwierdź konto i bądź z nami 7 dni. Zdjęcie przejdzie przegląd.'] }
-    ] },
-    dancy: { nazwa: 'DancyCloud', krotko: 'DancyCloud', odznaki: [
-      { klucz: 'pierwszy_taniec', ikona: 'music', xp: 100, pl: ['Pierwszy taniec', 'Zagraj pierwszą rundę w DancyCloud.'] },
-      { klucz: 'dziesiec_rund', ikona: 'bolt', xp: 200, pl: ['Dziesięć rund', 'Zagraj 10 rund na jednym koncie.'] },
-      { klucz: 'piec_tysiecy', ikona: 'cup', xp: 300, pl: ['Pięć tysięcy', 'Zdobądź 5 000 punktów w jednej rundzie.'] }
     ] }
   };
 

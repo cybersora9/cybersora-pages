@@ -166,7 +166,7 @@ ${[0, 1, 2].map(() => '<rect data-block style="display:none"/>').join('')}</svg>
     if (tydzien != null) LOG.push(['commity w 7 dni: <b>' + nf(tydzien) + '</b>', 'OK']);
     if (uslugi) LOG.push(['co zrobimy: <b>' + uslugi + '</b> ' + pl(uslugi, 'usługa', 'usługi', 'usług') + ' z ceną', 'OK']);
     if (lab) LOG.push(['laboratorium: <b>' + lab + '</b> ' + pl(lab, 'projekt', 'projekty', 'projektów') + ' w budowie', 'OK']);
-    LOG.push(['gra DancyCloud', 'GOTOWA'], ['łącze: cybersora.pl', 'OK']);
+    LOG.push(['łącze: cybersora.pl', 'OK']);
 
     const el = D.createElement('div');
     el.className = 'sxb';
