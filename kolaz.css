@@ -378,6 +378,7 @@ body.kolaz{--tlo-c:#050406;--tlo-t:#121015;}
 .kolaz .sz-t::before{background-image:url('/assety/szwy/nad-czern.svg');}
 .kolaz :is(.sz-c,.sz-t)[class*="m-z-"]::after{content:"";position:absolute;z-index:1;top:12px;right:max(8px,5vw);width:300px;height:84px;background:no-repeat right top/300px 84px;pointer-events:none;}
 .kolaz .m-z-sztuka::after{content:"死空"!important;font:400 34px/84px var(--wyd);text-indent:118px;white-space:nowrap;color:#a97bc9;background-image:url('/assety/szwy/m-sztuka.svg')!important;}
+.kolaz :is(.sz-c,.sz-t):is(.m-z-sztuka,.m-z-google)[class]::after{z-index:0;top:6px;}
 .kolaz .m-z-kod::after{background-image:url('/assety/szwy/m-kod.svg')!important;}
 .kolaz .m-z-google::after{background-image:url('/assety/szwy/m-google.svg')!important;}
 .kolaz .m-z-strony::after{background-image:url('/assety/szwy/m-strony.svg')!important;}
@@ -392,6 +393,7 @@ body.kolaz{--tlo-c:#050406;--tlo-t:#121015;}
 @media (max-width:760px){
   .kolaz :is(.sz-c,.sz-t)[class*="m-z-"]::after{top:9px;right:4px;width:140px;height:39px;background-size:140px 39px;}
   .kolaz .s:is(.sz-c,.sz-t)[class*="m-z-"]::after{right:calc(50% - 50vw + 4px);}
+  .kolaz :is(.sz-c,.sz-t):is(.m-z-sztuka,.m-z-google)[class]::after{top:6px;}
   .kolaz .m-z-sztuka::after{font-size:16px;line-height:39px;text-indent:55px;}
   .podstrona .sekcja:is(.sz-c,.sz-t){padding-top:3.6rem;}
 }
@@ -419,7 +421,10 @@ body.sztuka .footer::before{background-image:url('/assety/szwy/stopka-sztuka.svg
 .kolaz .footer__brand{letter-spacing:.03em;margin-right:0;}
 
 /* ramka „Napisz do mnie”: wydarty bok i raster zamiast gołego prostokąta */
-.podstrona .pas{position:relative;isolation:isolate;padding-left:clamp(2rem,4vw,2.8rem);background:url('/assety/szwy/pas-bok.svg') left top/16px 400px repeat-y,url('/assety/szwy/pas-raster.svg') right top no-repeat,var(--wegiel);}
+.podstrona .pas{position:relative;isolation:isolate;padding-left:clamp(2rem,4vw,2.8rem);background:url('/assety/szwy/pas-bok.svg') left top/16px 400px repeat-y,url('/assety/szwy/pas-raster.svg') right 230px center/200px 110px no-repeat,var(--wegiel);}
+
+@media (max-width:1099px){.podstrona .pas{background-size:16px 400px,0 0,auto;}}
+@media (max-width:760px){.podstrona .pas{background-position:left top,right 0 bottom 0,left top;background-size:16px 400px,150px 82px,auto;}}
 
 /* formularz na starcie kanciasty jak na Kontakcie */
 .start .form,.start .form :is(input,textarea,.form__temat){border-radius:0;}
