@@ -81,7 +81,9 @@ function pieczecWyslane(kolor) {
 }
 
 const czesc = (nazwa, w) => writeFileSync(new URL(`./czesci/kontakt-${nazwa}.html`, import.meta.url), w + String.fromCharCode(10));
-czesc('koperta', koperta() + kasownik() + swieta());
+const list = koperta() + kasownik();
+czesc('koperta', list + swieta());
+czesc('koperta-start', list); // start: ta sama koperta bez życzeń
 [[-7, KAR], [5, FIOS], [-3, KAR]].forEach(([kat, kolor], i) => czesc(`nr${i + 1}`, stempelNr(i + 1, kat, kolor)));
 czesc('wyslane', pieczecWyslane(AKC));
 console.log('fragmenty kontakt-* gotowe');
