@@ -166,3 +166,34 @@ html.js [data-odsl-ik].in .ik__a{opacity:1;transform:none;}
   html.js [data-odsl-ik] .ik__a{opacity:1;transform:none;transition:none;}
   .praca__o img{transition:none;}.praca:hover img{transform:none;}
 }
+
+/* ---------- KROK 4: Deadsora i efekty na podstronach (teksty, ceny i formularz zostają w Sorze) ---------- */
+.kolaz.podstrona :is(h1,h2,.naglowek__h,.tytul,.prog__h,.prog__h b,.wdroz__h,.wdroz__h b,.kafel h3,.studium h3,.usl__nazwa,.napisz__h),
+.kolaz.sztuka main :is(h1,h2){font-family:var(--wyd);font-weight:400;font-synthesis:none;letter-spacing:.015em;line-height:1.14;}
+.kolaz.podstrona .kafel h3,.kolaz.podstrona .studium h3{font-size:1.5rem;}
+.kolaz.podstrona .usl__nazwa{font-size:1.7rem;}
+.kolaz.podstrona .napisz__h{font-size:1.6rem;}
+.kolaz.podstrona .polityka h2{font-size:1.6rem;}
+.kolaz.podstrona :is(h1,h2,h3){overflow-wrap:break-word;}
+/* motyw kategorii w rogu nagłówka; który motyw = klasa m-* na body */
+.m-oferta{--motyw:url('/assety/efekty/meta-tlo.svg');}
+.m-projekty{--motyw:url('/assety/efekty/aplikacja-tlo.svg');}
+.m-omnie{--motyw:url('/assety/efekty/grafika-tlo.svg');}
+.m-kontakt{--motyw:url('/assety/efekty/bot-tlo.svg');}
+.m-polityka{--motyw:url('/assety/efekty/strona-tlo.svg');}
+.m-404{--motyw:url('/assety/efekty/skrypt-tlo.svg');}
+.m-sztuka{--motyw:url('/assety/efekty/coverart-tlo.svg');}
+.podstrona .naglowek,.ds--strona{position:relative;isolation:isolate;overflow:hidden;}
+.podstrona .naglowek::after,.ds--strona::after{content:"";position:absolute;z-index:-1;top:64px;right:0;width:min(500px,42%);height:300px;background:var(--motyw) no-repeat 0 0/100% 100%;pointer-events:none;}
+@media (max-width:860px){.podstrona .naglowek::after,.ds--strona::after{width:240px;height:144px;opacity:.45;}}
+/* karty cennika: te same efekty co na stronie głównej */
+.podstrona .usl{position:relative;overflow:hidden;isolation:isolate;}
+.usl__tlo,.usl__kanji{position:absolute;z-index:-1;pointer-events:none;}
+.usl__tlo{top:0;right:0;width:100%;height:180px;}
+.usl__kanji{top:76px;right:16px;font:400 32px/1.35 var(--wyd);color:var(--kosc);opacity:.5;}
+.podstrona .usl__ik{--akcent:#ff3550;position:relative;width:64px;height:64px;margin:20px 0 28px 20px;}
+.podstrona .usl--google .usl__ik{--akcent:#0b0a0d;color:var(--kosc);}
+.usl__ik .ik{position:relative;width:64px;height:64px;}
+.usl__pod{position:absolute;left:50%;top:50%;width:240%;height:240%;max-width:none;transform:translate(-50%,-50%);pointer-events:none;transition:transform .55s var(--ease-soft);}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.usl:hover .usl__pod{transform:translate(-50%,-50%) rotate(6deg) scale(1.07);}}
+@media (prefers-reduced-motion:reduce){.usl__pod{transition:none;}}

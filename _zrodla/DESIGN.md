@@ -55,3 +55,7 @@ Neonu, siatki cyber, narożników HUD, ciężkiego glitcha. Nie przerabiamy prac
 
 ## Do potwierdzenia przed publikacją
 Teksty z żółtą etykietą „robocze”, „Grafika” jako nowa usługa. Digital art od 150 zł potwierdzony 03.12.
+
+## Podstrony (krok 4, 04.12)
+Nagłówki, nazwy usług i tytuły kafli w Deadsorze (reguły na końcu `kolaz.css`). Karty cennika mają te same efekty
+co start. Motyw w rogu nagłówka wybiera klasa `m-*` na body. OG: `_zrodla/og.html`. SORA//OS bez zmian.
