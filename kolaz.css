@@ -197,3 +197,12 @@ html.js [data-odsl-ik].in .ik__a{opacity:1;transform:none;}
 .usl__pod{position:absolute;left:50%;top:50%;width:240%;height:240%;max-width:none;transform:translate(-50%,-50%);pointer-events:none;transition:transform .55s var(--ease-soft);}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.usl:hover .usl__pod{transform:translate(-50%,-50%) rotate(6deg) scale(1.07);}}
 @media (prefers-reduced-motion:reduce){.usl__pod{transition:none;}}
+
+/* Projekty: Pycodemath i SoraFlux z logami */
+.prog__logo{display:block;width:150px;height:auto;margin-bottom:.4rem;}
+.prog__logo--kw{width:84px;}
+.kodbox,.zrzut1{margin:0;min-width:0;}
+.kodbox pre{margin:0 0 .7rem;padding:1.4rem;background:var(--czern);border-top:3px solid var(--karmazyn);overflow-x:auto;font:400 .8rem/1.75 var(--mono);color:var(--kosc);}
+.kodbox i{font-style:normal;color:#8d8290;}
+.kodbox b{color:#ff3550;text-transform:uppercase;}
+.zrzut1 img{display:block;width:100%;height:auto;}
