@@ -28,7 +28,7 @@ if (!src || !out) { console.error('użycie: node buduj.mjs <źródło> <wydanie>
 }
 
 // 24.11 (po cięciu): wszystkie własne moduły. soraos.js i vendor/ są już zminifikowane.
-const JS_MIN = ['app.js', 'pasek.js', 'start.js', 'powieksz.js', 'js-flag.js', 'mapa-pl.js', 'konfigurator.js', 'soraos-start.js', 'soraos-pulpit.js', 'konto-api.js', 'konto.js', 'profil.js', 'programy-slownik.js'];
+const JS_MIN = ['app.js', 'pasek.js', 'start.js', 'powieksz.js', 'sztuka.js', 'js-flag.js', 'mapa-pl.js', 'konfigurator.js', 'soraos-start.js', 'soraos-pulpit.js', 'konto-api.js', 'konto.js', 'profil.js', 'programy-slownik.js'];
 const CSS_MIN = ['styl.css', 'kolaz.css', 'start.css', 'konfigurator.css', 'soraos-strona.css', 'soraos-pulpit.css', 'konto.css', 'profil.css'];
 // strony składane przez sklej.mjs; styl.css jest w nie wklejany jako <style> (jedno żądanie mniej przed pierwszym malowaniem)
 const HTML_MIN = ['index.html', '404.html', 'sztuka/index.html', 'oferta/index.html', 'projekty/index.html', 'o-mnie/index.html', 'kontakt/index.html', 'polityka/index.html', 'soraos/index.html'];

@@ -147,16 +147,7 @@ html.js [data-odsl-ik] .ik__a{opacity:0;transform:translate(-4px,-6px) rotate(-1
 html.js [data-odsl-ik].in .ik__m{clip-path:inset(0 0 0 0);}
 html.js [data-odsl-ik].in .ik__a{opacity:1;transform:none;}
 
-/* nagłówek strony Sztuka */
-.ds--strona{padding-top:64px;}
-.ds--strona>.s{padding-top:clamp(40px,6vw,80px);}
-.ds h1{font-size:clamp(2.7rem,8vw,5.8rem);font-weight:800;margin:0 0 1rem;}
-.ds h1 span{color:var(--karmazyn);font-weight:400;}
-.ds h1 small{display:block;font:500 var(--t-label)/1.6 var(--mono);letter-spacing:var(--ls-brand);text-transform:uppercase;color:var(--szary);margin-top:.6rem;}
-.zam p{max-width:52ch;}
-
 @media (max-width:860px){
-  .ds--strona .ds__ik{display:none;}
   .ds__siatka{grid-template-columns:repeat(2,minmax(0,1fr));}
   .ds__siatka>*,.ds__siatka>:nth-child(-n+3){grid-column:auto;}
   .ds__siatka>:first-child{grid-column:span 2;}
@@ -182,10 +173,9 @@ html.js [data-odsl-ik].in .ik__a{opacity:1;transform:none;}
 .m-kontakt{--motyw:url('/assety/efekty/bot-tlo.svg');}
 .m-polityka{--motyw:url('/assety/efekty/strona-tlo.svg');}
 .m-404{--motyw:url('/assety/efekty/skrypt-tlo.svg');}
-.m-sztuka{--motyw:url('/assety/efekty/coverart-tlo.svg');}
-.podstrona .naglowek,.ds--strona{position:relative;isolation:isolate;overflow:hidden;}
-.podstrona .naglowek::after,.ds--strona::after{content:"";position:absolute;z-index:-1;top:64px;right:0;width:min(500px,42%);height:300px;background:var(--motyw) no-repeat 0 0/100% 100%;pointer-events:none;}
-@media (max-width:860px){.podstrona .naglowek::after,.ds--strona::after{width:240px;height:144px;opacity:.45;}}
+.podstrona .naglowek{position:relative;isolation:isolate;overflow:hidden;}
+.podstrona .naglowek::after{content:"";position:absolute;z-index:-1;top:64px;right:0;width:min(500px,42%);height:300px;background:var(--motyw) no-repeat 0 0/100% 100%;pointer-events:none;}
+@media (max-width:860px){.podstrona .naglowek::after{width:240px;height:144px;opacity:.45;}}
 /* karty cennika: te same efekty co na stronie głównej */
 .podstrona .usl{position:relative;overflow:hidden;isolation:isolate;}
 .usl__tlo,.usl__kanji{position:absolute;z-index:-1;pointer-events:none;}
@@ -214,3 +204,68 @@ html.js [data-odsl-ik].in .ik__a{opacity:1;transform:none;}
 .term s{text-decoration:none;color:#8b8b8b;}
 .term em{font-style:normal;font-weight:700;color:#ff6159;}
 .zrzut1 img{display:block;width:100%;height:auto;}
+
+/* ---------- SZTUKA: strona przecięta na pół, lewa deadsora, prawa cybersora (04.12) ---------- */
+.sztuka .pol{display:grid;margin-top:0;padding-top:64px;position:relative;--gut:66px;background:#070609;}
+.sztuka .str{grid-area:1/1;min-width:0;margin-top:-64px;padding-top:64px;padding-bottom:96px;}
+.sztuka .str--l{background:#070609;clip-path:inset(0 50% 0 0);}
+.sztuka .str--p{background:#070609;clip-path:inset(0 0 0 50%);}
+.sztuka .tr{width:50%;box-sizing:border-box;padding:clamp(34px,5vh,62px) var(--gut) 0 clamp(16px,3vw,48px);position:relative;isolation:isolate;}
+.sztuka .str--p .tr{margin-left:50%;padding:clamp(34px,5vh,62px) clamp(16px,3vw,48px) 0 var(--gut);}
+.sztuka .tr::before{content:"";position:absolute;z-index:-1;top:0;height:340px;width:calc(100% - 60px);pointer-events:none;background:no-repeat;}
+.sztuka .str--l .tr::before{left:0;background:url('/assety/efekty/coverart-tlo.svg') no-repeat left -40px/520px 312px;transform:scaleX(-1);opacity:.32;}
+.sztuka .str--p .tr::before{right:0;background:url('/assety/efekty/grafika-tlo.svg') no-repeat right top/560px 336px;opacity:.6;}
+.kolaz.sztuka .pol h2{font:400 clamp(3rem,6.4vw,5.9rem)/1.05 var(--wyd);font-synthesis:none;margin:0 0 .35rem;letter-spacing:.015em;}
+.sztuka .str--l h2{text-shadow:4px 4px 0 #3f1f55;}.sztuka .str--p h2{text-shadow:4px 4px 0 #8f0f22;}
+.sztuka .pod{font:400 1.5rem/1.3 var(--wyd);letter-spacing:.06em;color:#b99ad0;margin:0 0 .9rem;}
+.sztuka .str--p .pod{color:#ff5a70;}
+.sztuka .lead{max-width:44ch;margin:0 0 1.4rem;min-height:3.2em;}
+.sztuka .pol .btn{margin:0 0 2.4rem;}
+.sztuka .kf{display:block;overflow:hidden;background:#16131a;}
+.sztuka .kf img{display:block;width:100%;height:auto;}
+.sztuka .kf:focus-visible{outline:3px solid #ece4da;outline-offset:2px;}
+.sztuka .prace{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.sztuka .prace>:first-child,.sztuka .prace>:nth-child(4),.sztuka .prace>:last-child{grid-column:span 2;}
+.sztuka .pol h3{font:400 1.7rem/1.2 var(--wyd);letter-spacing:.03em;margin:2.4rem 0 .8rem;}
+.sztuka .pol h3:first-of-type{margin-top:0;}
+.sztuka .loga{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;}
+.sztuka .loga .kf{aspect-ratio:1;}.sztuka .loga .kf img{height:100%;object-fit:cover;}
+.sztuka .banery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.sztuka .banery .cale{grid-column:span 2;}
+.sztuka .banery .kf:not(.cale){aspect-ratio:16/9;}.sztuka .banery .kf:not(.cale) img{height:100%;object-fit:cover;}
+.sztuka .ikony{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;--akcent:#d4132b;color:#ece4da;}
+.sztuka .ikony span{display:grid;place-items:center;background:#16131a;aspect-ratio:1.35;}
+.sztuka .ikony .ik{width:52%;max-width:64px;height:auto;aspect-ratio:1;}
+.sztuka .posty{align-items:start;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.sztuka .fauna .posty .kf{aspect-ratio:4/5;}.sztuka .fauna .posty .kf img{height:100%;object-fit:cover;}
+.sztuka .fauna{margin-top:2.8rem;padding:18px;background:#07172b;}
+.sztuka .fauna .loga{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:8px;}
+.sztuka .fauna .posty{margin-top:0;}
+.sztuka .fauna .ikony{margin:8px 0;}
+.sztuka .fauna .ik-menu{grid-template-columns:repeat(4,minmax(0,1fr));}
+.sztuka .fauna .ik-odz{grid-template-columns:repeat(6,minmax(0,1fr));}
+.sztuka .fauna .ikony span{background:#e1ecf6;aspect-ratio:1;border-radius:10px;}
+.sztuka .fauna .ik-menu span{aspect-ratio:1.35;}
+.sztuka .fauna .ikony img{width:72%;max-width:96px;height:auto;}
+.sztuka .fauna .ik-menu img{width:62%;}
+.sztuka .drobne2{font:400 .72rem/1.5 var(--mono);color:#b3a9ab;margin:.8rem 0 0;}
+.sztuka .dalej{margin:2.2rem 0 0;}.sztuka .dalej a{color:#ece4da;text-underline-offset:4px;display:inline-block;padding:.5rem 0;}
+/* cięcie: stoi w oknie, prace przewijają się pod nim */
+.sztuka .ciecie{grid-area:1/1;justify-self:center;align-self:start;position:sticky;top:64px;width:170px;height:calc(100svh - 64px);z-index:5;pointer-events:none;}
+.sztuka .ciecie svg{display:block;width:100%;height:100%;overflow:visible;}
+.sztuka .poziome{display:none;}
+.sztuka .tylkocz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+@media (max-width:1100px){.sztuka .loga{grid-template-columns:repeat(4,minmax(0,1fr));}.sztuka .fauna .ik-odz{grid-template-columns:repeat(4,minmax(0,1fr));}.sztuka .pol{--gut:58px;}}
+@media (max-width:860px){
+  .sztuka .pol{display:block;overflow:hidden;}
+  .sztuka .str--p{margin-top:0;padding-top:0;}
+  .sztuka .str--p .tr{padding-top:64px;}
+  .sztuka .str{clip-path:none;padding-bottom:70px;}
+  .sztuka .str--p{padding-bottom:110px;}
+  .sztuka .tr,.sztuka .str--p .tr{width:auto;margin:0;padding:34px 16px 0;}
+  .sztuka .tr::before{opacity:.35!important;}
+  .sztuka .ciecie{display:none;}
+  .sztuka .poziome{display:block;position:relative;z-index:5;height:96px;margin:-48px 0;pointer-events:none;}
+  .sztuka .poziome svg{display:block;width:100%;height:100%;overflow:visible;}
+  .sztuka .loga{grid-template-columns:repeat(4,minmax(0,1fr));}
+}
