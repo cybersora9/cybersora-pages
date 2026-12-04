@@ -137,6 +137,11 @@ tlo('bot', () => `${luk(252, 52, 62, -1.2, 4.2, 12, KREW)}${luk(252, 52, 40, 1.4
 
 pod('aplikacja', '#5e1d4e', [[-.2, 16, 3.2], [.55, 24, 2.8]]);
 tlo('aplikacja', () => `<path fill="${FIO2}" d="${strzep(176, 18, 52, 52, 2.6)}${strzep(176, 78, 52, 52, 2.6)}${strzep(236, 78, 52, 52, 2.6)}"/><g opacity=".8">${raster(202, 104, 34, 6, 2.2, FIO)}</g><g transform="rotate(14 268 34)"><path fill="${TUSZ}" d="${strzep(248, 18, 52, 52, 2.6)}"/><path fill="${KAR}" d="${strzep(242, 10, 52, 52, 2.6)}"/>${raster(282, 50, 40, 6, 2.4, KREW)}<path fill="#cfc4b6" opacity=".75" d="${strzep(246, 2, 40, 14, 1.2)}"/></g>${pas(96, 146, -8, 130, 5, FIO)}`);
+pod('ikony', '#4a2468', [[-.3, 20, 3], [.45, 12, 2.4]]);
+tlo('ikony', () => { let k = ''; for (let w = 0; w < 3; w++) for (let i = 0; i < 3; i++) k += `<path fill="${(i + w * 2) % 5 === 1 ? KAR : (i + w) % 2 ? FIO : FIO2}" d="${(i + w) % 2 ? plama(180 + i * 48, 26 + w * 48, 16, { bryzgi: 6 }) : strzep(163 + i * 48, 9 + w * 48, 34, 34, 2)}"/>`; return `<g transform="translate(0 -8) rotate(9 228 74)">${k}</g>${pas(100, 128, -14, 130, 6, KREW)}`; });
+
+pod('layout', '#80142f', [[-.5, 16, 2.8], [.2, 28, 3.2]], '#8a4fb0');
+tlo('layout', () => `<g transform="translate(0 -18) rotate(-6 236 72)"><path fill="${FIO2}" d="${strzep(154, -14, 168, 162, 4)}"/><path fill="${KOSC}" opacity=".85" d="${strzep(168, 8, 140, 22, 1.8)}"/><path fill="${KAR}" d="${strzep(168, 40, 42, 94, 2)}"/><path fill="${FIO}" d="${strzep(220, 40, 88, 44, 2)}"/><path fill="#8a8091" d="${strzep(220, 96, 88, 6, 1)}${strzep(220, 110, 66, 6, 1)}${strzep(220, 124, 76, 6, 1)}"/>${raster(264, 62, 38, 6, 2.2, TUSZ)}</g>${pas(106, 108, -20, 120, 6, FIO)}`);
 console.log('assety/efekty gotowe');
 
 // ---- manifest na starcie (04.12): ozdobne brzegi i kolaż po bokach, ten sam język co pasek u góry ----
