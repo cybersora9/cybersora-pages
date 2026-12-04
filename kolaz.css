@@ -366,3 +366,84 @@ html.pj-ruch .pj-ef--zlewej{transform:translateX(70px);}
 html.pj-ruch .pj-ef--zprawej{transform:translateX(-70px);}
 html.pj-ruch .pj-ef--rosnij{transform:scaleY(.15);transform-box:fill-box;transform-origin:50% 100%;transition-duration:1.4s,.3s;}
 html.pj-ruch .pj-widac .pj-ef{opacity:1;transform:none;}
+
+/* ---------- szwy (04.12, _zrodla/szwy.mjs): sz-c / sz-t = sekcja w czerni / jaśniejszym tuszu z wydartym szwem u góry,
+   tlo-t / tlo-c = samo tło (pod jasną sekcją szwu nie ma). m-z-* = motyw kategorii. Statycznie, bez reveal na tych sekcjach. */
+body.kolaz{--tlo-c:#050406;--tlo-t:#121015;}
+.kolaz main{overflow-x:clip;}
+.kolaz :is(.sz-c,.tlo-c){background-color:var(--tlo-c);}
+.kolaz :is(.sz-t,.tlo-t){background-color:var(--tlo-t);}
+.kolaz :is(.sz-c,.sz-t){position:relative;scroll-margin-top:-50px;}
+.kolaz :is(.sz-c,.sz-t)::before{content:"";position:absolute;z-index:1;left:0;right:0;top:-2px;height:24px;background:url('/assety/szwy/nad-tusz.svg') repeat-x center top/1920px 24px;pointer-events:none;}
+.kolaz .sz-t::before{background-image:url('/assety/szwy/nad-czern.svg');}
+.kolaz :is(.sz-c,.sz-t)[class*="m-z-"]::after{content:"";position:absolute;z-index:1;top:12px;right:max(8px,5vw);width:300px;height:84px;background:no-repeat right top/300px 84px;pointer-events:none;}
+.kolaz .m-z-sztuka::after{content:"死空"!important;font:400 34px/84px var(--wyd);text-indent:118px;white-space:nowrap;color:#a97bc9;background-image:url('/assety/szwy/m-sztuka.svg')!important;}
+.kolaz .m-z-kod::after{background-image:url('/assety/szwy/m-kod.svg')!important;}
+.kolaz .m-z-google::after{background-image:url('/assety/szwy/m-google.svg')!important;}
+.kolaz .m-z-strony::after{background-image:url('/assety/szwy/m-strony.svg')!important;}
+.podstrona .sekcja:is(.sz-c,.sz-t){padding-top:clamp(3.6rem,7vw,5.5rem);}
+.podstrona .sekcja:last-child{padding-bottom:clamp(3.4rem,6vw,5rem);}
+/* .s ma 1240 px szerokości: tło i szew na całe okno */
+.kolaz .s:is(.sz-c,.sz-t){border-image:linear-gradient(var(--tlo-c),var(--tlo-c)) fill 0//0 100vw;}
+.kolaz .s.sz-t{border-image-source:linear-gradient(var(--tlo-t),var(--tlo-t));}
+.kolaz .s:is(.sz-c,.sz-t)::before{left:calc(50% - 50vw);right:calc(50% - 50vw);}
+.kolaz .s:is(.sz-c,.sz-t)[class*="m-z-"]::after{right:calc(50% - 50vw + max(8px,5vw));}
+.start .om.sz-c{background-color:var(--tlo-c);}
+@media (max-width:760px){
+  .kolaz :is(.sz-c,.sz-t)[class*="m-z-"]::after{top:9px;right:4px;width:140px;height:39px;background-size:140px 39px;}
+  .kolaz .s:is(.sz-c,.sz-t)[class*="m-z-"]::after{right:calc(50% - 50vw + 4px);}
+  .kolaz .m-z-sztuka::after{font-size:16px;line-height:39px;text-indent:55px;}
+  .podstrona .sekcja:is(.sz-c,.sz-t){padding-top:3.6rem;}
+}
+/* stopka: ten sam szew w winie; kolor nad nim = tło ostatniej sekcji strony */
+body .footer::before{content:"";position:absolute;left:0;right:0;top:-2px;height:24px;background:url('/assety/szwy/stopka-tusz.svg') repeat-x center top/1920px 24px;pointer-events:none;}
+body:is(.m-omnie,.m-kontakt,.m-404,.soraos-strona) .footer::before{background-image:url('/assety/szwy/stopka-czern.svg');}
+body.sztuka .footer::before{background-image:url('/assety/szwy/stopka-sztuka.svg');}
+.podstrona .naglowek{background-color:var(--tlo-c);}
+
+/* jasne sekcje: te same ozdobne brzegi co manifest (fiolet, smuga, drut); bez odstępu, więc nie prześwituje pasek innej czerni */
+.papier{margin:0;}
+.papier::before,.papier::after{height:120px;clip-path:none;background:url('/assety/efekty/man-gora.svg') center/cover no-repeat;pointer-events:none;}
+.papier::before{top:-68px;bottom:auto;}
+.papier::after{top:auto;bottom:-68px;transform:scaleY(-1);}
+.papier{z-index:2;}
+.papier>.sekcja__w{position:relative;z-index:2;}
+.podstrona .papier{padding-block:clamp(4rem,7vw,5.5rem);}
+.podstrona .sekcja:has(+.papier){padding-bottom:clamp(4.6rem,8vw,6rem);}
+.podstrona .papier+.sekcja{padding-top:clamp(4.8rem,8vw,6rem);}
+
+/* stopka: ta sama lewa krawędź co treść, logo jak w pasku */
+.kolaz .footer__inner{max-width:1128px;}
+.footer__brand .footer__kot{display:inline-block;width:36px;height:36px;margin-right:.45em;border-radius:50%;vertical-align:-8px;}
+.footer .footer__brand{color:#f6f2f3;}.footer .footer__brand b{color:#0a0a0d;}
+.kolaz .footer__brand{letter-spacing:.03em;margin-right:0;}
+
+/* ramka „Napisz do mnie”: wydarty bok i raster zamiast gołego prostokąta */
+.podstrona .pas{position:relative;isolation:isolate;padding-left:clamp(2rem,4vw,2.8rem);background:url('/assety/szwy/pas-bok.svg') left top/16px 400px repeat-y,url('/assety/szwy/pas-raster.svg') right top no-repeat,var(--wegiel);}
+
+/* formularz na starcie kanciasty jak na Kontakcie */
+.start .form,.start .form :is(input,textarea,.form__temat){border-radius:0;}
+/* nadtytuły na starcie z tym samym pociągnięciem co na podstronach */
+.start :is(.ds__g,.s,.om__w,.napisz) p.mono:first-child::before,.start .man p.mono:first-child::before{content:"";display:inline-block;width:28px;height:6px;margin-right:.7em;vertical-align:1px;background:var(--karmazyn);clip-path:polygon(0 20%,30% 0,55% 35%,100% 10%,92% 85%,60% 70%,35% 100%,4% 75%);}
+
+/* Oferta: jedna karta „Strona firmowa” na całą szerokość, w dwóch kolumnach */
+.uslugi.uslugi--jedna{grid-template-columns:minmax(0,1fr);}
+@media (min-width:761px){
+  .uslugi--jedna .usl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(4,auto) 1fr;column-gap:3rem;align-content:start;}
+  .uslugi--jedna .usl>:is(.usl__ik,.usl__krotko,.usl__nazwa,.usl__cena,.usl__cta){grid-column:1;}
+  .uslugi--jedna .usl__lead{grid-column:2;grid-row:2/span 2;align-self:end;padding-top:0;border:0;}
+  .uslugi--jedna .usl>.lista{grid-column:2;grid-row:4/span 2;align-self:start;}
+  .uslugi--jedna .usl__cta{align-self:end;}
+  .uslugi--jedna .usl__tlo{width:60%;}
+}
+/* O mnie: „co robię” w dwóch kolumnach, polityka ze skrótem po prawej */
+@media (min-width:861px){
+  .rozklad .sekcja__glowa{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:3rem;align-content:start;}
+  .rozklad .sekcja__glowa>:not(.akapit){grid-column:1;}
+  .rozklad .akapit{grid-column:2;grid-row:1/span 2;align-self:end;}
+}
+@media (min-width:1000px){
+  .polityka{max-width:none;display:grid;grid-template-columns:minmax(0,46rem) minmax(0,1fr);column-gap:3rem;align-items:start;}
+  .polityka>section{grid-column:1;}
+  .polityka>.polityka__skrot{grid-column:2;grid-row:1/span 9;position:sticky;top:104px;}
+}
