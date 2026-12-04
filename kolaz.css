@@ -295,3 +295,74 @@ html.js [data-odsl-ik].in .ik__a{opacity:1;transform:none;}
 .m-kontakt .form[data-wyslano]+.pieczec{display:block;animation:bij .45s cubic-bezier(.16,1,.3,1);}
 @keyframes bij{from{opacity:0;transform:rotate(-14deg) scale(1.5);}to{opacity:1;transform:rotate(-8deg) scale(1);}}
 @media (prefers-reduced-motion:reduce){.m-kontakt .form[data-wyslano]+.pieczec{animation:none;}}
+
+/* ---------- PROJEKTY: wizualki programów (04.12), grafiki z _zrodla/projekty.mjs ---------- */
+.pj-oz{display:block;pointer-events:none;overflow:visible;max-width:100%;height:auto;}
+.pj-wyd{font-family:var(--wyd);}
+.pj-mono{font-family:var(--mono);font-weight:700;}
+#pycodemath,#salondesk,#soraflux,#pobierz,#czytnik{overflow-x:clip;}
+/* Pycodemath: brudnopis */
+#pycodemath{padding-top:150px;}
+#pycodemath .prog{position:relative;isolation:isolate;align-items:start;}
+#pycodemath .prog__logo{opacity:0;position:relative;z-index:2;height:98px;margin:6px 0 46px;}
+#pycodemath .term{align-self:stretch;display:flex;flex-direction:column;padding-top:30px;}
+#pycodemath .term__okno{position:relative;z-index:4;}
+#pycodemath figcaption{position:relative;z-index:5;}
+.pj-pod{flex:1;display:flex;align-items:center;justify-content:center;margin-top:.6rem;}
+.pj-a-kartka{position:absolute;left:-46px;top:-66px;width:300px;height:231px;z-index:1;}
+.pj-a-wzor{position:absolute;right:40px;top:-128px;width:auto;height:178px;z-index:1;}
+.pj-a-poprawka{width:min(600px,100%);height:auto;}
+/* SalonDesk, SoraFlux, czytnik: pas ozdób nad kartą */
+.pj-pas{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;position:relative;z-index:2;}
+.pj-pas--salon{margin-bottom:-22px;}
+.pj-pas--salon .pj-noz{width:min(440px,46%);}
+.pj-pas--salon .pj-kal{width:min(440px,48%);margin-right:-12px;}
+.pj-grz{width:min(340px,92%);margin:1.4rem 0 -.4rem;}
+.pj-pas--flux{justify-content:flex-end;margin-bottom:-24px;}
+.pj-pas--flux .pj-zmiana{width:min(470px,86%);margin-right:-30px;}
+.pj-dol{display:flex;margin-top:-26px;position:relative;z-index:2;}
+.pj-dol .pj-zmiana{width:min(300px,60%);margin-left:-24px;transform:rotate(-3deg);}
+.pj-pas--czyt{justify-content:flex-end;margin-bottom:-26px;}
+.pj-pas--czyt .pj-strony{width:min(520px,94%);margin-right:-24px;}
+#czytnik .prog{position:relative;}
+.pj-wstazka{position:absolute;left:-34px;top:-52px;width:52px;z-index:3;}
+/* SoraPDF: karta na całą szerokość */
+#pobierz .trojka{grid-template-columns:minmax(0,1fr);}
+.podstrona #pobierz .kafel{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:2rem;align-items:center;padding:clamp(1.3rem,3vw,2.4rem);overflow:visible;}
+.pj-pdf{display:flex;flex-direction:column;gap:.9rem;align-items:flex-start;}
+.kolaz.podstrona #pobierz .kafel h3{font-size:clamp(2rem,3.6vw,2.8rem);}
+.pj-pliki{width:100%;margin:-3.4rem 0 -1rem;justify-self:end;}
+/* Sadzonki: pęknięcie z pędem zamiast kreski nad kaflem */
+.podstrona #sadzonki .trojka__k{border-top:0;padding-top:0;}
+#sadzonki .pj-sadz{width:100%;max-width:none;margin:0 0 .5rem;}
+@media (max-width:900px){
+  #pycodemath{padding-top:118px;}
+  #pycodemath .prog__logo{width:122px;height:80px;margin:12px 0 34px;}
+  #pycodemath .term{padding-top:0;}
+  .pj-a-kartka{left:-18px;top:-30px;width:222px;height:171px;}
+  .pj-a-wzor{height:112px;right:4px;top:-92px;}
+  .podstrona #pobierz .kafel{grid-template-columns:minmax(0,1fr);row-gap:1.6rem;}
+  .pj-pliki{margin:0;justify-self:center;}
+  .pj-wstazka{left:-12px;top:-30px;width:30px;height:auto;}
+  .pj-pas--czyt .pj-strony{width:88%;margin-right:-10px;}
+  .pj-pas--flux .pj-zmiana{margin-right:-6px;}
+  .pj-dol .pj-zmiana{margin-left:-6px;}
+  #sadzonki .pj-sadz{max-width:360px;}
+}
+@media (max-width:520px){
+  #pycodemath .prog__logo{margin-top:24px;}
+  .pj-a-kartka{top:-18px;}
+  .pj-a-wzor{height:82px;right:-2px;top:-88px;}
+}
+/* wejścia: raz, tylko transform i opacity; bez JS i przy reduced motion wszystko stoi (projekty.js) */
+.pj-ef--spad{transform-box:fill-box;transform-origin:center;}
+html.pj-ruch .pj-ef{opacity:0;transition:transform .9s var(--ease-soft),opacity .5s;}
+html.pj-ruch .pj-i1{transition-delay:.12s;}
+html.pj-ruch .pj-i2{transition-delay:.24s;}
+html.pj-ruch .pj-i3{transition-delay:.36s;}
+html.pj-ruch .pj-ef--spad{transform:translateY(-26px) rotate(-5deg);}
+html.pj-ruch .pj-ef--tnij{transform:translateX(120px);transition-duration:1.5s,.4s;}
+html.pj-ruch .pj-ef--zlewej{transform:translateX(70px);}
+html.pj-ruch .pj-ef--zprawej{transform:translateX(-70px);}
+html.pj-ruch .pj-ef--rosnij{transform:scaleY(.15);transform-box:fill-box;transform-origin:50% 100%;transition-duration:1.4s,.3s;}
+html.pj-ruch .pj-widac .pj-ef{opacity:1;transform:none;}
