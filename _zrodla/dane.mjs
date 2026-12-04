@@ -42,13 +42,19 @@ export const USLUGI = [
     przyklady: ['okładka singla albo albumu', 'ilustracja albo kolaż pod Twój pomysł', '14 dni poprawek'], temat: 'Digital art na zamówienie', cta: 'Zamów digital art' },
   { id: 'grafika', grupa: 'sztuka', nazwa: 'Grafika', krotko: 'Projekty użytkowe', cena: 'wycena po opisie', czas: 'termin po opisie',
     lead: 'Rzeczy, które mają pracować: plakaty, posty, banery, loga i spójny wygląd profilu.',
-    przyklady: ['plakat, baner, post', 'logo i ikony', 'tło i okładka profilu'], temat: 'Grafika', cta: 'Zapytaj o wycenę' },
+    przyklady: ['plakat, baner, post', 'logo', 'tło i okładka profilu'], temat: 'Grafika', cta: 'Zapytaj o wycenę' },
+  { id: 'ikony', grupa: 'sztuka', nazwa: 'Ikony', krotko: 'Pojedyncze i w zestawach', cena: 'wycena po opisie', czas: 'termin po opisie',
+    lead: 'Ikonki możesz u mnie kupić: pojedyncze albo całe zestawy w jednym stylu.',
+    przyklady: ['zestaw ikon na stronę albo do aplikacji', 'ikonki do menu, profilu i wyróżnionych relacji', 'własny styl i kolory'], temat: 'Grafika', cta: 'Zapytaj o ikony' },
+  { id: 'layout', grupa: 'sztuka', nazwa: 'Layouty', krotko: 'Układ, zanim powstanie reszta', cena: 'wycena po opisie', czas: 'termin po opisie',
+    lead: 'Projekt układu: jak ma wyglądać strona, ekran aplikacji albo seria postów.',
+    przyklady: ['layout strony albo ekranu aplikacji', 'szablony postów w jednym stylu', 'układ plakatu albo oferty'], temat: 'Grafika', cta: 'Zapytaj o layout' },
 ];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const nb = (s) => esc(s).replace(/(\d) (\d)/g, '$1&nbsp;$2').replace(/ zł/g, '&nbsp;zł');
 // ikona karty: te same pliki co na stronie głównej (_zrodla/ikony.mjs)
-const IKONY = { skan: 'google', start: 'google', pelny: 'google', meta: 'meta', mikro: 'skrypt', skrypt: 'skrypt', bot: 'bot', app: 'aplikacja', strona: 'strona', art: 'coverart', grafika: 'grafika' };
+const IKONY = { skan: 'google', start: 'google', pelny: 'google', meta: 'meta', mikro: 'skrypt', skrypt: 'skrypt', bot: 'bot', app: 'aplikacja', strona: 'strona', art: 'coverart', grafika: 'grafika', ikony: 'ikony', layout: 'layout' };
 const ikona = (id) => readFileSync(new URL(`./czesci/ik-${IKONY[id]}.html`, import.meta.url), 'utf8').trim();
 const link = (u) => '/kontakt/?temat=' + encodeURIComponent(u.temat);
 const u = (id) => USLUGI.find((x) => x.id === id);
