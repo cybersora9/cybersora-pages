@@ -138,3 +138,34 @@ tlo('bot', () => `${luk(252, 52, 62, -1.2, 4.2, 12, KREW)}${luk(252, 52, 40, 1.4
 pod('aplikacja', '#5e1d4e', [[-.2, 16, 3.2], [.55, 24, 2.8]]);
 tlo('aplikacja', () => `<path fill="${FIO2}" d="${strzep(176, 18, 52, 52, 2.6)}${strzep(176, 78, 52, 52, 2.6)}${strzep(236, 78, 52, 52, 2.6)}"/><g opacity=".8">${raster(202, 104, 34, 6, 2.2, FIO)}</g><g transform="rotate(14 268 34)"><path fill="${TUSZ}" d="${strzep(248, 18, 52, 52, 2.6)}"/><path fill="${KAR}" d="${strzep(242, 10, 52, 52, 2.6)}"/>${raster(282, 50, 40, 6, 2.4, KREW)}<path fill="#cfc4b6" opacity=".75" d="${strzep(246, 2, 40, 14, 1.2)}"/></g>${pas(96, 146, -8, 130, 5, FIO)}`);
 console.log('assety/efekty gotowe');
+
+// ---- manifest na starcie (04.12): ozdobne brzegi i kolaż po bokach, ten sam język co pasek u góry ----
+const FIOJ = '#8a4fb0';
+function jag(y0, amp, krok) { const p = []; for (let x = -20; x <= 2440; x += los(krok * .6, krok * 1.4)) p.push([x, y0 + los(-amp, amp)]); return p; }
+const doDolu = (p, y) => poly([...p, [2460, y], [-40, y]]);
+const wstega = (p, g) => poly([...p, ...p.slice().reverse().map(([x, y]) => [x, y + g + los(-4, 4)])]);
+// brzeg 2400×120: u góry przezroczysto (ciemna sekcja), u dołu kość; pomiędzy fiolet, karmazynowa smuga, kleksy, drut
+function brzegMan(nazwa) {
+  siew(nazwa);
+  const kosc = jag(66, 9, 46), fio = jag(46, 11, 62);
+  let s = `<path fill="${FIO2}" d="${doDolu(jag(37, 13, 80), 92)}"/><path fill="${FIO}" d="${doDolu(fio, 92)}"/>`;
+  for (let x = 90; x < 2400; x += los(330, 520)) s += pas(n(x), n(los(46, 62)), n(los(-5, 5)), n(los(190, 330)), n(los(9, 17)), KAR);
+  s += `<path fill="${KOSC}" d="${doDolu(kosc, 122)}"/>`;
+  for (let x = 40; x < 2400; x += los(250, 390)) {
+    const k = los() > .5 ? KAR : FIO, y = los(60, 82);
+    s += `<path fill="${k}" d="${plama(x, y, los(6, 14), { bryzgi: 20, zacieki: los() > .55 ? [[los(-.4, .4), los(12, 22), 2]] : [] })}"/>`;
+    s += `<path fill="${FIOJ}" d="${kropla(x + los(50, 130), los(14, 30), los(2, 5))}${kropla(x + los(130, 200), los(20, 34), los(1, 3))}"/>`;
+  }
+  for (const [x, kat] of [[180, -3], [980, 4], [1760, -4]]) s += drut(x, n(los(40, 56)), x + 400, n(los(40, 56) + kat * 4), '#8d8290');
+  for (const x of [640, 1520, 2180]) s += `<g transform="rotate(${n(los(-12, 12))} ${x} 52)"><path fill="#cfc4b6" d="${strzep(x, 38, 74, 22, 1.8)}"/><g opacity=".85">${raster(x + 98, 54, 34, 6.5, 2.6, FIOJ)}</g></g>`;
+  plik(nazwa, '0 0 2400 120', s, 'xMidYMid slice');
+}
+brzegMan('man-gora');
+brzegMan('man-dol');
+
+// boki manifestu: kolaż na kości
+siew('man-lewy');
+plik('man-lewy', '0 0 300 420', `<g opacity=".92"><g transform="rotate(-9 110 150)"><path fill="${FIO}" d="${strzep(28, 66, 150, 176, 5)}"/><g opacity=".8">${raster(70, 200, 70, 8, 3.2, FIO2)}</g></g><path fill="${KAR}" d="${plama(150, 108, 34, { bryzgi: 42, zacieki: [[-.3, 62, 3.4], [.35, 34, 2.6]] })}"/>${pas(14, 300, -24, 230, 22, FIO)}${pas(50, 330, -24, 150, 7, KAR)}${drut(-10, 252, 280, 196, TUSZ)}<path fill="#b9ad9d" opacity=".8" d="${strzep(30, 58, 70, 20, 1.5)}" transform="rotate(-28 65 68)"/></g>`);
+siew('man-prawy');
+plik('man-prawy', '0 0 300 420', `<g transform="rotate(7 180 190)"><path fill="${TUSZ}" d="${strzep(104, 74, 148, 220, 5)}"/><path fill="${FIO}" d="${strzep(92, 62, 148, 220, 5)}"/><g opacity=".85">${raster(210, 96, 78, 8, 3.3, TUSZ)}</g><path fill="${KAR}" d="${strzep(130, 244, 140, 40, 3)}"/></g><path fill="${FIO2}" d="${plama(84, 300, 27, { bryzgi: 34, zacieki: [[.1, 54, 3]] })}"/><path fill="${KAR}" d="${plama(252, 58, 19, { bryzgi: 28 })}"/>${pas(36, 118, 18, 200, 12, KAR)}${drut(24, 356, 310, 288, TUSZ)}<path fill="#b9ad9d" opacity=".8" d="${strzep(126, 50, 76, 20, 1.5)}" transform="rotate(5 164 60)"/>`);
+console.log('manifest gotowy');
