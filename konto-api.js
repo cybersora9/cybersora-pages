@@ -1,6 +1,6 @@
 /*! konto-api (04.11.2026, krok 2 serii KONTA BEZPIECZNIE 06.11): warstwa danych konta cybersory, jednego na całą stronę.
  *  Dwa tryby, ten sam interfejs:
- *   'artefakt' = udawany serwer w localStorage tej przeglądarki (konta, sesje, awatar jako data-URL, koszyk, zamówienia, rozmowy, gra),
+ *   'artefakt' = udawany serwer w localStorage tej przeglądarki (konta, sesje, awatar jako data-URL, koszyk, zamówienia, rozmowy),
  *   'zywo'     = prawdziwy Worker pod KONTO_API (R2 na zdjęcia, D1 na resztę), jeszcze niewdrożony (P3a–P3d).
  *  UI (konto.js) woła tylko funkcje z window.KontoAPI, więc przejście na żywo = zmiana trybu, bez zmian w UI.
  *  Każda funkcja zwraca Promise; błąd ma pole .kod ('nick', 'sesja', 'siec', 'klucz', ...) i polski komunikat.
@@ -153,7 +153,7 @@
     return k;
   }
   function sposoby(k) { return k.klucze.length + Object.keys(k.oauth).length; }
-  /* odznaki strony i DancyCloud przyznaje serwer z tego, co sam wie (konto, zamówienia, programy, gra);
+  /* odznaki strony przyznaje serwer z tego, co sam wie (konto, zamówienia, programy);
      data = pierwsza chwila, w której serwer to zauważył (konto: data założenia) */
   function przyznaj(k) {
     var t = Date.now(), z = k.zdob;
@@ -161,10 +161,6 @@
     daj('strona:konto', Date.parse(k.od) || t);
     if (k.urz.length) daj('strona:czytnik', Date.parse(k.urz[0].od) || t);
     if (k.zam && k.zam.length) daj('strona:zamowienie', Date.parse(k.zam[k.zam.length - 1].od) || t);
-    var g = k.gra || {};
-    if (g.gier >= 1) daj('dancy:pierwszy_taniec');
-    if (g.gier >= 10) daj('dancy:dziesiec_rund');
-    if (g.najlepszy >= 5000) daj('dancy:piec_tysiecy');
   }
   /* klucze odznak, które konto ma naprawdę (do gabloty): 'strona:konto', 'czytnik:seria_7', … */
   function zdobyteKlucze(k) {
@@ -254,7 +250,7 @@
   }
   function calosc(k, d) {
     uzupelnij(k);
-    return { profil: profil(k), koszyk: k.koszyk, zamowienia: k.zam, rozmowy: k.rozmowy, gra: k.gra,
+    return { profil: profil(k), koszyk: k.koszyk, zamowienia: k.zam, rozmowy: k.rozmowy, 
       programy: k.programy, urzadzenia: urzadzeniaJawne(k), bezpieczenstwo: bezpieczenstwo(d || db(), k) };
   }
 
@@ -283,7 +279,7 @@
   function noweKonto(d, nick, uid) {
     d.nr += 1;
     var k = { nick: nick, nr: d.nr, od: dzis(), kot: 'kosc', ava: null, uid: uid || b64url(losoweBajty(16)),
-      koszyk: [], zam: [], rozmowy: [], gra: { najlepszy: 0, gier: 0 }, klucze: [], oauth: {} };
+      koszyk: [], zam: [], rozmowy: [], klucze: [], oauth: {} };
     d.konta[nick.toLowerCase()] = k;
     d.rej.push(Date.now());
     return uzupelnij(k);
@@ -551,12 +547,6 @@
       var k = kontoZSesji(d), q = String(c.q || '').trim().slice(0, 300);
       if (q) { k.rozmowy.unshift({ q: q, kiedy: dzis() }); k.rozmowy = k.rozmowy.slice(0, 50); }
       return { rozmowy: k.rozmowy };
-    },
-    'POST /gra': function (d, c) {
-      var k = kontoZSesji(d), w = Math.max(0, Math.round(Number(c.wynik) || 0));
-      k.gra.gier += 1; if (w > k.gra.najlepszy) k.gra.najlepszy = w;
-      przyznaj(k);
-      return { gra: k.gra };
     },
     'DELETE /': function (d, c) {
       // krok 2: bez hasła potwierdzeniem jest wpisany nick (Worker P3a może dołożyć świeży klucz dostępu)
@@ -894,7 +884,6 @@
     koszykScal: zSesja(function (lista) { return wolaj('POST', '/koszyk/scal', { koszyk: lista }); }),
     zamowienie: zSesja(function (pozycje) { return wolaj('POST', '/zamowienia', { pozycje: pozycje }); }),
     rozmowa: zSesja(function (q) { return wolaj('POST', '/rozmowy', { q: q }); }),
-    wynikGry: zSesja(function (w) { return wolaj('POST', '/gra', { wynik: w }); }),
     usunKonto: zSesja(function (nick) {
       return wolaj('DELETE', '/', { nick: nick }).then(function (r) {
         // klucze-atrapy usuniętego konta znikają z „urządzenia” (prawdziwy klucz usuwa się w menedżerze haseł/systemie)

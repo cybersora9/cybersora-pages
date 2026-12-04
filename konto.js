@@ -1,6 +1,6 @@
 /*! konto.js (04.11.2026): konto cybersory na całą stronę, kierunek B „Szkło nocne”.
  *  Pasek: awatar (gość: sylwetka → logowanie; zalogowany: menu konta). Okna: logowanie/rejestracja/odzyskiwanie,
- *  „Moje konto” (Przegląd, Koszyk, Zamówienia, Gra, Meshuga, Ustawienia), kadrowanie zdjęcia.
+ *  „Moje konto” (Przegląd, Koszyk, Zamówienia, Meshuga, Ustawienia), kadrowanie zdjęcia.
  *  Dane wyłącznie przez window.KontoAPI (konto-api.js). Koszyk strony (app.js) zostaje źródłem prawdy w przeglądarce:
  *  słuchamy 'cybersora:koszyk' (zmiana), a po zalogowaniu/wylogowaniu wołamy 'cybersora:koszyk-wczytaj'. */
 (function () {
@@ -17,7 +17,6 @@
     ja: '<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
     koszyk: '<path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
     zam: '<path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/>',
-    gra: '<rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 11v3M6.5 12.5h3M15 12h.01M17 14h.01"/>',
     czat: '<path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>',
     wyjdz: '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l-4 4 4 4M6 12h10"/>',
     x: '<path d="M6 6l12 12M18 6L6 18"/>',
@@ -53,7 +52,7 @@
   }
 
   /* ---------------- stan ---------------- */
-  var stan = null;          // { profil, koszyk, zamowienia, rozmowy, gra } po zalogowaniu
+  var stan = null;          // { profil, koszyk, zamowienia, rozmowy } po zalogowaniu
   function zmiana() {
     odswiezPasek();
     if (ark.open) rysujArkusz();
@@ -132,7 +131,6 @@
       pozycjaMenu('odznaka', 'Osiągnięcia', 'osiagniecia', stan && stan.programy && stan.programy.czytnik ? el('span', 'kn-wiersz__po', 'R' + stan.programy.czytnik.ranga) : null),
       pozycjaMenu('koszyk', 'Koszyk', 'koszyk', el('span', 'kn-wiersz__po', String(n))),
       pozycjaMenu('zam', 'Zamówienia', 'zamowienia', ost ? el('span', 'kn-pill', ETYKIETA[ost.status] || ost.status) : null),
-      pozycjaMenu('gra', 'Gra DancyCloud', 'gra', stan && stan.gra.najlepszy ? el('span', 'kn-wiersz__po', String(stan.gra.najlepszy)) : null),
       pozycjaMenu('czat', 'Rozmowy z Meshugą', 'meshuga'),
       el('div', 'kn-sep'),
       pozycjaMenu('wyjdz', 'Wyloguj', 'wyloguj')
@@ -588,17 +586,12 @@
       zmiana(); powiedz('Zamówienie ' + r.zamowienie.nr + ' jest na Twoim koncie.');
     }).catch(function () {});
   });
-  /* gra: wynik każdej rundy */
-  window.addEventListener('dancycloud:wynik', function (e) {
-    if (!stan || !e.detail) return;
-    api.wynikGry(e.detail.score).then(function (r) { stan.gra = r.gra; if (ark.open) rysujArkusz(); }).catch(function () {});
-  });
 
   /* ---------------- Moje konto ---------------- */
   var ao = okno('kn-ark', 'Moje konto'), ark = ao.d;
   var ETYKIETA = { wyslane: 'Wysłane', wycena: 'Wycena', praca: 'W pracy', gotowe: 'Gotowe' };
   var KROKI = ['wyslane', 'wycena', 'praca', 'gotowe'];
-  var ZAKLADKI = [['przeglad', 'Przegląd'], ['profil', 'Profil'], ['osiagniecia', 'Osiągnięcia'], ['programy', 'Programy'], ['koszyk', 'Koszyk'], ['zamowienia', 'Zamówienia'], ['gra', 'Gra'], ['meshuga', 'Meshuga'], ['ustawienia', 'Ustawienia']];
+  var ZAKLADKI = [['przeglad', 'Przegląd'], ['profil', 'Profil'], ['osiagniecia', 'Osiągnięcia'], ['programy', 'Programy'], ['koszyk', 'Koszyk'], ['zamowienia', 'Zamówienia'], ['meshuga', 'Meshuga'], ['ustawienia', 'Ustawienia']];
   var zakladka = 'przeglad';
   var arkGlowa = el('div', 'kn-glowa');
   var arkTaby = el('div', 'kn-taby'); arkTaby.setAttribute('role', 'tablist'); arkTaby.setAttribute('aria-label', 'Sekcje konta');
@@ -644,7 +637,7 @@
     aparat.addEventListener('click', function () { pokazKadr(); });
     avW.appendChild(aparat);
     arkGlowa.append(avW, el('h2', null, p.nick), el('span', 'kn-mono', p.nr + ' · od ' + data(p.od)));
-    ({ przeglad: pPrzeglad, profil: pProfil, osiagniecia: pOsiagniecia, programy: pProgramy, koszyk: pKoszyk, zamowienia: pZamowienia, gra: pGra, meshuga: pMeshuga, ustawienia: pUstawienia })[zakladka]();
+    ({ przeglad: pPrzeglad, profil: pProfil, osiagniecia: pOsiagniecia, programy: pProgramy, koszyk: pKoszyk, zamowienia: pZamowienia, meshuga: pMeshuga, ustawienia: pUstawienia })[zakladka]();
     narysowana = zakladka;
   }
   var narysowana = null;   // zakładka z poprzedniego rysowania (null po zamknięciu okna): Ustawienia odświeżają się tylko przy wejściu
@@ -675,10 +668,6 @@
     var k2 = karta(z ? 'Zamówienie · ' + z.nr : 'Zamówienia', 'zamowienia');
     if (z) { k2.appendChild(el('span', null, z.pozycje.map(function (i) { return i.name; }).join(', '))); k2.appendChild(kroki(z.status)); }
     else k2.appendChild(el('span', 'kn-pod', 'Jeszcze żadnych.'));
-    var k3 = karta('Gra DancyCloud', 'gra');
-    var w = el('div'); w.style.cssText = 'display:flex;align-items:baseline;gap:10px';
-    w.append(el('span', 'kn-duzy', stan.gra.najlepszy ? stan.gra.najlepszy.toLocaleString('pl-PL') : '—'), el('span', 'kn-lab', 'najlepszy wynik'));
-    k3.appendChild(w);
     var r = stan.rozmowy[0];
     var k4 = karta('Meshuga · ostatnie pytanie', 'meshuga');
     if (r) { k4.append(el('span', null, '„' + r.q + '”'), el('span', 'kn-lab', data(r.kiedy, true))); }
@@ -1028,16 +1017,6 @@
       arkPanel.appendChild(k);
     });
     arkPanel.appendChild(el('p', 'kn-pod', 'Wycenę dostaniesz mailem do 2 dni roboczych.'));
-  }
-  function pGra() {
-    var k = el('div', 'kn-karta');
-    var w = el('div'); w.style.cssText = 'display:flex;align-items:baseline;gap:10px';
-    w.append(el('span', 'kn-duzy', stan.gra.najlepszy ? stan.gra.najlepszy.toLocaleString('pl-PL') : '—'), el('span', 'kn-lab', 'najlepszy wynik'));
-    k.append(el('span', 'kn-lab', 'DancyCloud'), w, el('span', 'kn-pod', stan.gra.gier ? 'Rozegrane rundy: ' + stan.gra.gier : 'Jeszcze nie grałeś na tym koncie.'));
-    var a = el('a', 'kn-btn kn-btn--p', 'Zagraj w DancyCloud'); a.href = '#soraos'; a.dataset.nav = 'soraos'; a.style.alignSelf = 'flex-start';
-    a.addEventListener('click', function () { ark.close(); });
-    k.appendChild(a);
-    arkPanel.appendChild(k);
   }
   function pMeshuga() {
     var pisz = btn('kn-btn kn-btn--p', 'Napisz do Meshugi'); pisz.style.alignSelf = 'flex-start';

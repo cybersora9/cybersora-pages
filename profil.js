@@ -43,9 +43,9 @@
   }
 
   /* ---------------- dane: wszystkie odznaki, suma XP, ranga ---------------- */
-  var ZRODLA = [['czytnik', 'Czytnik'], ['dancy', 'DancyCloud'], ['strona', 'Strona']];
+  var ZRODLA = [['czytnik', 'Czytnik'], ['strona', 'Strona']];
   function zbierz(d) {
-    var lista = [], suma = 0, podzial = { czytnik: 0, dancy: 0, strona: 0 };   // podział do „Skąd XP?” (P1.1)
+    var lista = [], suma = 0, podzial = { czytnik: 0, strona: 0 };   // podział do „Skąd XP?” (P1.1)
     var cz = d.programy && d.programy.czytnik, defCz = SL.programy.czytnik;
     if (defCz) {
       var zd = {}; (cz ? cz.odznaki : []).forEach(function (o) { zd[o.klucz] = o; });
@@ -59,7 +59,7 @@
       });
       if (cz) { suma += cz.xp; podzial.czytnik = cz.xp; }   // XP czytnika liczy sam czytnik (odznaki + czytanie)
     }
-    ['dancy', 'strona'].forEach(function (zr) {
+    ['strona'].forEach(function (zr) {
       CS.zrodla[zr].odznaki.forEach(function (o) {
         var ms = (d.odznaki_cs || {})[zr + ':' + o.klucz] || null;
         lista.push({ zr: zr, klucz: zr + ':' + o.klucz, nazwa: o.pl[0], opis: o.pl[1], ikona: o.ikona, xp: o.xp, ms: ms });
@@ -121,7 +121,7 @@
     var sk = el('details', 'pf-skad');
     sk.appendChild(el('summary', null, 'Skąd XP?'));
     var ul = el('ul', 'pf-skad__l');
-    [[nazwaZrodla('czytnik'), z.podzial.czytnik], ['Odznaki strony', z.podzial.strona], [nazwaZrodla('dancy'), z.podzial.dancy]].forEach(function (w) {
+    [[nazwaZrodla('czytnik'), z.podzial.czytnik], ['Odznaki strony', z.podzial.strona]].forEach(function (w) {
       var li = el('li'); li.append(el('span', null, w[0]), el('b', null, liczba(w[1]) + ' XP')); ul.appendChild(li);
     });
     var su = el('li', 'pf-skad__suma'); su.append(el('span', null, 'Suma'), el('b', null, liczba(z.suma) + ' XP')); ul.appendChild(su);
