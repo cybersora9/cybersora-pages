@@ -61,5 +61,5 @@ Nagłówki, nazwy usług i tytuły kafli w Deadsorze (reguły na końcu `kolaz.c
 co start. Motyw w rogu nagłówka wybiera klasa `m-*` na body. OG: `_zrodla/og.html`. SORA//OS bez zmian.
 
 ## Kontakt: poczta tuszem (04.12)
-`node _zrodla/kontakt.mjs` → `_zrodla/czesci/kontakt-*.html`: koperta ze znaczkiem (czarny kotek) i kasownikiem,
+`node _zrodla/kontakt.mjs` → `_zrodla/czesci/kontakt-*.html`: koperta z kasownikiem (logo z kotem w środku, bez znaczka),
 kroki „Co dalej” jako stemple, po wysłaniu pieczęć „wysłane”. Formularz i jego skrypt bez zmian.
