@@ -1,4 +1,4 @@
-// kontakt.mjs — grafiki strony Kontakt „poczta tuszem” (wybór 04.12): koperta ze znaczkiem i kasownikiem,
+// kontakt.mjs — grafiki strony Kontakt „poczta tuszem” (wybór 04.12): koperta z kasownikiem (logo w środku),
 // stemple kroków 1–3, pieczęć „wysłane”. SVG idzie wprost do HTML (napisy w Deadsorze), więc powstają
 // fragmenty _zrodla/czesci/kontakt-*.html. Użycie: node _zrodla/kontakt.mjs, potem node .github/buduj/sklej.mjs
 import { writeFileSync } from 'node:fs';
@@ -55,18 +55,16 @@ function koperta() {
   for (let y = 322; y >= 9; y -= 12) brzeg.push([8 + los(-1.4, 1.4), y]);
   return svg('0 0 560 332', `<path fill="${FIO2}" d="${strzep(18, 18, 536, 312, 3)}"/><path fill="${KOSC}" d="${poly(brzeg)}"/>${pasy}`, 'none', 'koperta__papier');
 }
-siew('znaczek');
-function znaczek() {
-  let zeby = '';
-  for (let x = 12; x <= 108; x += 12) zeby += `<circle cx="${x}" cy="4" r="4.2"/><circle cx="${x}" cy="136" r="4.2"/>`;
-  for (let y = 16; y <= 126; y += 12) zeby += `<circle cx="4" cy="${y}" r="4.2"/><circle cx="116" cy="${y}" r="4.2"/>`;
-  return svg('0 0 120 140', `<mask id="zeby"><rect x="4" y="4" width="112" height="132" fill="#fff"/><g fill="#000">${zeby}</g></mask><g mask="url(#zeby)"><rect width="120" height="140" fill="#fbf7f0"/><rect x="13" y="13" width="94" height="114" fill="${KAR}"/><image href="/assety/kot-320.webp" x="14" y="24" width="92" height="92"/></g>`, '', 'znaczek');
-}
+// kasownik z logo w środku; litery mają własny pas między pierścieniami, żeby nic na nie nie nachodziło
 siew('kasownik');
 function kasownik() {
+  const cx = 228, cy = 100;
   let fale = '';
-  for (let i = 0; i < 4; i++) { let d = ''; for (let x = 150; x <= 262; x += 4) d += `${x > 150 ? 'L' : 'M'}${x} ${n(47 + i * 17 + Math.sin(x / 11) * 5)}`; fale += `<path d="${d}"/>`; }
-  return svg('0 0 270 150', odbitka(270, 150, `<g fill="none" stroke="${FIO2}"><circle cx="75" cy="75" r="68" stroke-width="4.5"/><circle cx="75" cy="75" r="43" stroke-width="2.5"/><g stroke-width="4">${fale}</g></g><path id="luk-g" fill="none" d="M21 75A54 54 0 0 1 129 75"/><path id="luk-d" fill="none" d="M10 75A65 65 0 0 0 140 75"/><g fill="${FIO2}" class="wyd" font-size="21" letter-spacing="2" text-anchor="middle"><text><textPath href="#luk-g" startOffset="50%">cybersora</textPath></text><text><textPath href="#luk-d" startOffset="50%">cybersora</textPath></text></g><g transform="translate(49 49) scale(.51)"><path fill="${FIO2}" d="${glowa}"/>${oczy(KOSC)}</g>`, 150), '', 'kasownik');
+  for (let i = 0; i < 4; i++) { let d = ''; for (let x = 8; x <= 124; x += 4) d += `${x > 8 ? 'L' : 'M'}${x} ${n(58 + i * 21 + Math.sin(x / 12) * 6)}`; fale += `<path d="${d}"/>`; }
+  const gora = 67, dol = 85;
+  const pierscienie = `<g fill="none" stroke="${FIO2}"><circle cx="${cx}" cy="${cy}" r="95" stroke-width="5"/><circle cx="${cx}" cy="${cy}" r="59" stroke-width="2.5"/><g stroke-width="4.5">${fale}</g></g><path fill="${FIO2}" d="${kropla(cx - 76, cy, 4.5)}${kropla(cx + 76, cy, 4.5)}"/>`;
+  const napisy = `<path id="luk-g" fill="none" d="M${cx - gora} ${cy}A${gora} ${gora} 0 0 1 ${cx + gora} ${cy}"/><path id="luk-d" fill="none" d="M${cx - dol} ${cy}A${dol} ${dol} 0 0 0 ${cx + dol} ${cy}"/><g fill="${FIO2}" class="wyd" font-size="27" letter-spacing="3" text-anchor="middle"><text><textPath href="#luk-g" startOffset="50%">cybersora</textPath></text><text><textPath href="#luk-d" startOffset="50%">cybersora.pl</textPath></text></g>`;
+  return svg('0 0 328 200', `${odbitka(328, 200, pierscienie, 90)}${napisy}<image href="/assety/kot-320.webp" x="${cx - 55}" y="${cy - 55}" width="110" height="110"/>`, '', 'kasownik');
 }
 const stempelNr = (nr, kat, kolor) => { siew('nr' + nr); return svg('0 0 64 64', odbitka(64, 64, `<g transform="rotate(${kat} 32 32)"><path fill="none" stroke="${kolor}" stroke-width="4" d="${strzep(7, 7, 50, 50, 1.4)}"/><path fill="none" stroke="${kolor}" stroke-width="1.6" d="${strzep(13, 13, 38, 38, .8)}"/><text x="32" y="43" text-anchor="middle" fill="${kolor}" class="wyd" font-size="33">${nr}</text></g>`, 34), '', 'nr'); };
 function pieczecWyslane(kolor) {
@@ -75,7 +73,7 @@ function pieczecWyslane(kolor) {
 }
 
 const czesc = (nazwa, w) => writeFileSync(new URL(`./czesci/kontakt-${nazwa}.html`, import.meta.url), w + String.fromCharCode(10));
-czesc('koperta', koperta() + znaczek() + kasownik());
+czesc('koperta', koperta() + kasownik());
 [[-7, KAR], [5, FIOS], [-3, KAR]].forEach(([kat, kolor], i) => czesc(`nr${i + 1}`, stempelNr(i + 1, kat, kolor)));
 czesc('wyslane', pieczecWyslane(AKC));
 console.log('fragmenty kontakt-* gotowe');
