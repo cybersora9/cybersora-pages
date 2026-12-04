@@ -88,8 +88,8 @@
   /* ---------- dolna krawędź: postrzępiony brzeg z karmazynową smugą ---------- */
   {
     const W = 1920, R = los(107);
-    const rwij = (a, b) => { let d = `M0 0H${W}`; for (let x = W; x >= 0; x -= 7 + R() * 14) d += `L${f1(x)} ${f1(a + R() * b + Math.sin(x / 130) * 2)}`; return d + 'L0 4Z'; };
-    [[20, rwij(4, 9), KARM], [18, rwij(2, 7), '#0e0d11']].forEach(([h, d, kolor]) => {
+    const rwij = (a, b, gora, min) => { let d = `M0 ${gora}H${W}`; for (let x = W; x >= 0; x -= 7 + R() * 14) d += `L${f1(x)} ${f1(Math.max(min, a + R() * b + Math.sin(x / 130) * 2))}`; return d + 'L0 4Z'; };
+    [[20, rwij(4, 9, 1, 4), KARM], [18, rwij(2, 7, 0, 3), '#0e0d11']].forEach(([h, d, kolor]) => {
       const s = E('svg', { class: 'tusz-brzeg', viewBox: `0 0 ${W} ${h}`, preserveAspectRatio: 'xMidYMin slice', height: h, 'aria-hidden': 'true', focusable: 'false' });
       s.appendChild(E('path', { d, fill: kolor })); nav.appendChild(s);
     });
