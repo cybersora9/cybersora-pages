@@ -37,6 +37,11 @@ body.kolaz{--wyd:'Deadsora Wydarty','Deadsora Fallback',var(--f-sans);}
 .kolaz :is(.nav__brand,.nav__side){position:relative;}
 @media (min-width:821px){.kolaz .nav__links{position:relative;}}
 .kolaz .nav__link{text-shadow:0 1px 2px #0b0a0d;}
+/* przyciski w kroju strony; od 20 px, strzałki spadają na krój zapasowy */
+.kolaz :is(.btn,.konf-btn){font-family:var(--wyd);font-weight:400;font-synthesis:none;font-size:1.3rem;letter-spacing:.04em;}
+/* na karmazynowym tle akcenty kroju (kropki, ogonki) muszą być jasne, inaczej znikają */
+@font-palette-values --na-krwi{font-family:'Deadsora Wydarty';override-colors:0 #fff;}
+.kolaz :is(.btn:not(.btn--obrys),.konf-btn--go,.nav__cta,.wys__btn,.filtry button[aria-pressed="true"]){font-palette:--na-krwi;}
 .kolaz .nav__cta{font:400 1.25rem/1.2 var(--wyd);font-synthesis:none;letter-spacing:.04em;padding:.55rem 1.25rem .5rem;}
 .kolaz .nav__burger{background:#0e0d11;}
 .kolaz .nav.ma-pedzel .nav__link:hover{background:none;color:#fff;}
