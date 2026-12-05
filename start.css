@@ -10,6 +10,8 @@
 /* hero */
 .h{max-width:1240px;margin:0 auto;min-height:100svh;padding:96px var(--rowek) 56px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center;}
 .h h1{font-size:clamp(3.4rem,9.2vw,7.6rem);margin:0 0 1.2rem;}
+.start .h h1{margin-bottom:.2rem;}
+.start .h .ig{margin:0 0 1.2rem;}
 .h__manifest{font-size:var(--t-s);line-height:1.45;max-width:24ch;margin:0 0 2rem;}
 .start .h__nota{margin:1.1rem 0 0;}
 .h__sztuka{--mx:0;--my:0;--sy:0;position:relative;aspect-ratio:1;width:100%;}
