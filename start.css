@@ -112,3 +112,38 @@ html.js [data-odsl-ik].in .usluga__pod{opacity:1;transform:translate(-50%,-50%);
 @media (max-width:1000px){.man__bok--p{top:auto;bottom:26px;right:-30px;width:150px;opacity:.55;}.man__bok span{display:none;}}
 @media (max-width:560px){.man__bok--p{display:none;}}
 @media (prefers-reduced-motion:reduce){.man__bok{animation:none;}}
+
+/* ---------- wystawa na starcie ---------- */
+.kolaz .wys{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;min-height:320px;margin:0 0 34px;padding:clamp(24px,4vw,52px);color:#fff;text-decoration:none;}
+.wys__tlo{position:absolute;inset:0;z-index:-1;}
+.wys__tekst{display:flex;flex-direction:column;align-items:flex-start;gap:1rem;min-width:0;}
+.wys__h{font-family:var(--wyd);font-size:clamp(3.8rem,9vw,7.6rem);line-height:.95;}
+.wys__p{max-width:24rem;line-height:1.6;}
+.wys__dol{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;}
+.wys__btn{display:inline-block;font-family:var(--wyd);font-size:1.5rem;padding:.55rem 1.6rem .45rem;border-radius:99px;background:#050406;color:#ece4da;}
+.wys__kiedy{font:500 .8rem/1 var(--mono);}
+.wys__rzeczy{position:relative;display:block;align-self:stretch;min-height:240px;}
+.wys__strz{position:absolute;left:4%;top:6%;width:44%;max-width:210px;height:auto;transform:rotate(-9deg);filter:none;z-index:1;transition:transform .35s cubic-bezier(.3,1.5,.5,1);}
+.wys__k{position:absolute;display:grid;place-items:center;width:clamp(76px,10vw,128px);aspect-ratio:1;background:#16131a;transition:transform .35s cubic-bezier(.3,1.5,.5,1);}
+.wys__k svg{width:68%;height:68%;}
+.wys__k--1{right:30%;top:2%;transform:rotate(8deg);}.wys__k--2{right:2%;top:30%;transform:rotate(-7deg);}.wys__k--3{right:36%;bottom:0;transform:rotate(-4deg);}
+.wys:hover .wys__strz{transform:rotate(-2deg) translate(18px,14px) scale(1.06);}
+.wys:hover .wys__k--1{transform:rotate(15deg) translateY(-10px);}.wys:hover .wys__k--2{transform:rotate(-14deg) translateX(10px);}.wys:hover .wys__k--3{transform:rotate(-12deg) translateY(8px);}
+.wys:focus-visible{outline:3px solid #ece4da;outline-offset:6px;}
+@media (max-width:700px){.kolaz .wys{grid-template-columns:minmax(0,1fr);gap:1rem;}.wys__rzeczy{min-height:190px;}}
+@media (prefers-reduced-motion:reduce){.wys__strz,.wys__k{transition:none;}}
+.kolaz .wys{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);overflow:hidden;background:#050406;color:#141013;padding:clamp(22px,3.4vw,40px);min-height:380px;}
+.wys .wys__tlo{z-index:-1;}
+.wys .wys__tlo::after{content:"";position:absolute;right:0;top:0;width:34%;height:62%;background:radial-gradient(circle,#ece4da 1.8px,transparent 2.4px) 0 0/13px 13px;opacity:.2;}
+.wys .wys__tekst{position:relative;isolation:isolate;justify-content:center;min-height:300px;padding:30px 30px 40px clamp(70px,7vw,100px);transform:rotate(-2deg);transform-origin:24px 50%;transition:transform .35s cubic-bezier(.3,1.5,.5,1);}
+.wys .wys__tekst::before{content:"";position:absolute;inset:0;z-index:-1;background:#ece4da;clip-path:polygon(54px 0,26% 7px,47% 1px,69% 8px,88% 0,100% 6px,98.6% 24%,100% 47%,97.8% 68%,100% calc(100% - 4px),83% 100%,64% calc(100% - 9px),42% 100%,23% calc(100% - 7px),54px 100%,0 63%,0 37%);}
+.wys .wys__tekst::after{content:"";position:absolute;left:22px;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:50%;background:#050406;box-shadow:0 0 0 6px #d4132b;}
+.wys .wys__h{color:#8f0f22;}
+.wys .wys__btn{background:#d4132b;color:#fff;}
+.wys__sznur{position:absolute;left:0;top:0;width:clamp(60px,6vw,86px);height:50%;overflow:visible;pointer-events:none;}
+.wys:hover .wys__tekst{transform:rotate(-3.6deg);}
+@media (max-width:700px){.kolaz .wys{grid-template-columns:minmax(0,1fr);padding:16px 14px 24px;}.wys .wys__tekst{min-height:0;padding:26px 18px 34px 62px;transform:rotate(-1deg);}.wys .wys__tekst::after{left:19px;width:20px;height:20px;margin-top:-10px;}.wys__pedzel{width:100%;bottom:4px;}.wys__kleks{inset:-14% -12%;width:124%;height:128%;}.wys__sznur{display:none;}}
+@media (prefers-reduced-motion:reduce){.wys .wys__tekst{transition:none;}}
+.wys__pedzel{position:absolute;left:0;bottom:12px;z-index:-1;width:94%;height:56px;}
+.wys__kleks{position:absolute;z-index:-1;left:-18%;top:-24%;width:140%;height:148%;pointer-events:none;}
+@media (max-width:700px){.wys__pedzel{width:100%;bottom:2px;}.wys__kleks{left:-12%;top:-14%;width:124%;height:128%;}}

@@ -455,3 +455,12 @@ body.sztuka .footer::before{background-image:url('/assety/szwy/stopka-sztuka.svg
 .start .napisz .poczta .poczta__h{font:400 clamp(1.6rem,2.6vw,2.2rem)/1.15 var(--wyd);font-synthesis:none;}
 .start .napisz .poczta .poczta__p{margin-top:.4rem;color:#8f0f22;font-weight:700;}
 @media (max-width:860px){.start .poczta{min-height:300px;margin-bottom:1.4rem;padding-inline:26px;}.start .poczta .kasownik{width:230px;height:140px;right:22px;top:30px;}}
+
+/* Sklep w menu: papierowa metka na tle tuszu */
+.kolaz .nav__link.nav__sklep,.kolaz .nav.ma-pedzel .nav__link.nav__sklep:hover{position:relative;isolation:isolate;display:inline-flex;align-items:center;margin-inline:.35rem;padding:.3rem .85rem .25rem 1.65rem;background:none;box-shadow:none;text-shadow:none;color:#141013;transform:rotate(-4deg);}
+.nav__sklep::before{content:"";position:absolute;left:9px;top:50%;width:7px;height:7px;margin-top:-4px;border-radius:50%;background:#d4132b;}
+.kolaz .nav .nav__sklep::after{content:"";display:block;position:absolute;inset:0;width:auto;height:auto;z-index:-1;background:#ece4da;clip-path:polygon(12px 0,34% 6%,68% 0,100% 5%,97% 36%,100% 62%,96% 100%,62% 93%,34% 100%,12px 94%,0 50%);}
+.nav__plama{position:absolute;left:-7px;right:-9px;top:-5px;bottom:-6px;z-index:-2;background:#6d3a8c;clip-path:polygon(8% 30%,22% 6%,36% 22%,58% 0,70% 18%,96% 8%,89% 40%,100% 56%,88% 66%,98% 96%,72% 82%,56% 100%,40% 80%,14% 94%,18% 66%,0 55%);}
+.kolaz .nav__link.nav__sklep:focus-visible{outline:2px solid #ff3550;outline-offset:7px;}
+@media (max-width:960px) and (min-width:821px){.kolaz .nav__link.nav__sklep{margin-inline:.15rem;font-size:1.15rem;}.nav__plama{left:-3px;right:-4px;}}
+@media (max-width:820px){.kolaz .nav__link.nav__sklep{align-self:flex-start;margin:.2rem .4rem;}}
