@@ -193,8 +193,8 @@ window.SK = (() => {
       <div class="p__tryby" role="group" aria-label="Widok podglądu">${TRYBY.map((n, t) => `<button type="button" data-tryb="${t}" aria-pressed="${t === tryb}">${n}</button>`).join('')}</div>
       <div class="p__glowa"><h2 class="wyd p__h">${p.nazwa}</h2>${p.gotowa ? '' : '<span class="pieczatka">zaślepka</span>'}</div>
       <p class="p__zaw">W paczce: ${p.paczka.join(' · ')}</p>
-      <p class="p__formaty"><span class="sr">Formaty: </span>${p.formaty.map((x) => `<span class="p__f">${x}</span>`).join('')}<small>${p.gotowa ? 'Licencja: do użytku własnego, bez odsprzedaży. Pełne zasady przed startem sprzedaży.' : 'Licencja: zasady pojawią się przed startem sprzedaży.'}</small></p>
-      <div class="p__kup"><a class="btn" href="/kontakt/">Napisz o tę paczkę</a><button class="p__nie" type="button" disabled>Kup · wkrótce</button></div>
+      <p class="p__formaty"><span class="sr">Formaty: </span>${p.formaty.map((x) => `<span class="p__f">${x}</span>`).join('')}<small>${p.pobierz ? 'Za darmo, prywatnie i w pracy, bez odsprzedaży. Instalacja: rozpakuj zip i zainstaluj plik Instaluj.inf prawym przyciskiem.' : 'Licencja: zasady pojawią się przed startem sprzedaży.'}</small></p>
+      <div class="p__kup">${p.pobierz ? `<a class="btn" href="${p.pobierz}" download>Pobierz za darmo · ZIP ${p.waga}</a>` : '<a class="btn" href="/kontakt/">Napisz o tę paczkę</a><button class="p__nie" type="button" disabled>Kup · wkrótce</button>'}</div>
     </article>`;
   };
 
