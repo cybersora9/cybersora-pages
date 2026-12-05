@@ -106,7 +106,7 @@
   let nad = null;
   function ustawPedzel() {
     const cel = nad || linki.querySelector('[aria-current]');
-    if (!cel || !cel.offsetWidth) { wlosie.classList.remove('jest'); return; }
+    if (!cel || !cel.offsetWidth || cel.classList.contains('nav__sklep')) { wlosie.classList.remove('jest'); return; }   // Sklep ma własną metkę
     const skad = !wlosie.classList.contains('jest');
     if (skad) wlosie.style.transition = 'none';         // pierwsze pokazanie: od razu na miejscu, bez wjazdu z boku
     wlosie.style.transform = telefon.matches
