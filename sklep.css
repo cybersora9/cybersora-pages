@@ -210,3 +210,7 @@
 .pr-font .pr__ster{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
 .pr-font .pr__ster label{display:flex;align-items:center;gap:8px;min-width:0;max-width:100%;}
 @media (max-width:900px){.pr-font .pr__ster label{flex:1 1 100%;}.pr-font input[type=text],.pr-font input[type=range]{flex:1;width:auto;min-width:0;}.pr-font .pr__ster label{white-space:nowrap;}}
+/* 05.12: sześć kategorii musi się mieścić bez przewijania; pole szukania oddaje miejsce */
+@media (min-width:901px){.sk .c-pasek .c-szukaj{flex:1 1 90px;min-width:90px;max-width:210px;}.sk .c-pasek .c-szukaj input{width:100%;}.sk .c-pasek .filtry{flex:0 1 auto;}.sk .c-pasek .c-ton{margin-left:auto;}}
+@media (min-width:901px) and (max-width:1400px){.sk .c-pasek .w{gap:6px;}.sk .c-pasek .filtry{gap:4px;}.sk .c-pasek .filtry button{padding-inline:.6rem;font-size:1.05rem;}.sk .c-pasek .filtry sup{margin-left:.2rem;}.sk .c-pasek .c-ton select{max-width:132px;padding:0 .6rem;font-size:.85rem;}}
+@media (min-width:901px) and (max-width:1000px){.sk .c-pasek .filtry button{padding-inline:.45rem;font-size:1rem;}.sk .c-pasek .filtry sup{display:none;}}
