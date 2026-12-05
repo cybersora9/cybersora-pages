@@ -443,18 +443,8 @@ body.sztuka .footer::before{background-image:url('/assety/szwy/stopka-sztuka.svg
   .polityka>.polityka__skrot{grid-column:2;grid-row:1/span 9;position:sticky;top:104px;}
 }
 
-/* kontakt na starcie: koperta z kasownikiem pod tekstem (wybór A, 04.12) */
-.start .napisz{align-items:stretch;}
-.start .napisz__txt{display:flex;flex-direction:column;min-width:0;}
-.start .napisz .form{align-self:start;}
-.start .poczta{position:relative;isolation:isolate;flex:1;min-height:330px;display:flex;flex-direction:column;justify-content:flex-end;margin-block:2.2rem .8rem;padding:40px 44px 48px 36px;transform:rotate(-1.2deg);}
-.start .poczta .wyd{font-family:var(--wyd);font-synthesis:none;}
-.start .poczta .koperta__papier{position:absolute;inset:0;width:100%;height:100%;z-index:-1;}
-.start .poczta .kasownik{position:absolute;right:30px;top:40px;width:300px;height:183px;transform:rotate(-6deg);pointer-events:none;}
-.start .napisz .poczta p{margin:0;max-width:none;color:#141013;}
-.start .napisz .poczta .poczta__h{font:400 clamp(1.6rem,2.6vw,2.2rem)/1.15 var(--wyd);font-synthesis:none;}
-.start .napisz .poczta .poczta__p{margin-top:.4rem;color:#8f0f22;font-weight:700;}
-@media (max-width:860px){.start .poczta{min-height:300px;margin-bottom:1.4rem;padding-inline:26px;}.start .poczta .kasownik{width:230px;height:140px;right:22px;top:30px;}}
+/* kontakt na starcie: tekst obok formularza */
+.start .napisz{align-items:center;}
 
 /* Sklep w menu: papierowa metka na tle tuszu */
 .kolaz .nav__link.nav__sklep,.kolaz .nav.ma-pedzel .nav__link.nav__sklep:hover{position:relative;isolation:isolate;display:inline-flex;align-items:center;margin-inline:.35rem;padding:.3rem .85rem .25rem 1.65rem;background:none;box-shadow:none;text-shadow:none;color:#141013;transform:rotate(-4deg);}
