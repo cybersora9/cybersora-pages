@@ -2,9 +2,10 @@
 // [id, kategoria, nazwa, ton] · kategoria: kursory|ikony|layouty|grafiki · ton: krew|wegiel|kosc|fiolet
 // Prawdziwa paczka ma piąte pole: gotowa = katalog podglądów w assety/sklep/, hot = punkty kliknięcia k0–k5.png,
 // paczka i formaty = zawartość. Bez piątego pola to zaślepka. Plików na sprzedaż NIE wolno dodawać do repo.
+// pobierz = adres zipa paczki DARMOWEJ (tylko takie mogą leżeć w repo).
 window.SK_PRODUKTY = [
   ['k1', 'kursory', 'Tusz', 'krew', {
-    gotowa: 'tusz', hot: [[3, 2], [13, 2], [16, 16], [16, 16], [16, 16], [16, 16]],
+    gotowa: 'tusz', pobierz: '/assety/sklep/tusz/cybersora-kursory-tusz.zip', waga: '1,3 MB', hot: [[3, 2], [13, 2], [16, 16], [16, 16], [16, 16], [16, 16]],
     paczka: ['17 kursorów Windows', 'dwa kolory: kość i karmazyn', 'dwa animowane', 'rozmiary od 32 do 128 px', 'instalator INF i instrukcja po polsku'],
     formaty: ['CUR', 'ANI', 'INF'],
   }],
