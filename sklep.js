@@ -1,6 +1,6 @@
 // sklep.js: /sklep/. Lista paczek w sklep-produkty.js, ikony w sklep-ikony.js (z _zrodla/sklep.mjs).
 // Wstawiany HTML pochodzi tylko z tych plików; wpisany tekst szukania nigdy nie trafia do HTML.
-// Opisy i rysunki podglądów paczek (zaślepki rysowane w locie).
+// Opisy i rysunki podglądów paczek: zaślepki rysowane w locie, gotowe paczki mają obrazy w assety/sklep/.
 window.SK = (() => {
   const KAT = [['wszystko', 'Wszystko'], ['kursory', 'Kursory'], ['ikony', 'Ikony'], ['layouty', 'Layouty'], ['grafiki', 'Grafiki']];
   const OPIS = {
@@ -9,7 +9,9 @@ window.SK = (() => {
     layouty: { paczka: ['strona główna', 'podstrony', 'widok na telefon', 'krótka instrukcja'], formaty: ['HTML', 'CSS', 'JS'] },
     grafiki: { paczka: ['plansze w pełnym rozmiarze', 'kadry na telefon i monitor', 'wersje bez napisów'], formaty: ['PNG', 'JPG'] },
   };
-  const PRODUKTY = window.SK_PRODUKTY.map(([id, kat, nazwa, ton]) => ({ id, kat, nazwa, ton, ...OPIS[kat] }));
+  const PRODUKTY = window.SK_PRODUKTY.map(([id, kat, nazwa, ton, wlasne]) => ({ id, kat, nazwa, ton, ...OPIS[kat], ...wlasne }));
+  const plik = (p, n) => `/assety/sklep/${p.gotowa}/${n}`;
+  const obraz = (href, w, h) => `<svg class="rys" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="${href}" width="${w}" height="${h}"/></svg>`;
   // tło, plama, znak, akcent
   const TONY = {
     krew: ['#16090d', '#8f0f22', '#ece4da', '#ff3550'], wegiel: ['#16131a', '#050406', '#ece4da', '#d4132b'],
@@ -52,6 +54,7 @@ window.SK = (() => {
 
   // widok: 0 okładka, 1 zawartość, 2 zbliżenie
   function rys(p, widok = 0) {
+    if (p.gotowa) return obraz(plik(p, `widok-${widok}.webp`), 800, 600);
     siej(p.id + widok);
     const [tlo, plama, m, a] = TONY[p.ton], u = `r${++nr}`, v = +p.id.slice(1), drugi = v % 2 === 0;
     const papier = p.ton === 'kosc' ? '#fbf6ef' : '#ece4da';
@@ -105,7 +108,7 @@ window.SK = (() => {
     el.addEventListener('click', (e) => { const b = e.target.closest('[data-kat]'); if (!b) return; el.querySelectorAll('[data-kat]').forEach((x) => x.setAttribute('aria-pressed', x === b)); wybierz(b.dataset.kat); });
   }
 
-  return { KAT, PRODUKTY, rys, grafika, katNazwa, filtry, wydarty, siej, ikony, KURSORY, TONY };
+  return { plik, KAT, PRODUKTY, rys, grafika, katNazwa, filtry, wydarty, siej, ikony, KURSORY, TONY };
 })();
 
 (() => {
@@ -121,8 +124,8 @@ window.SK = (() => {
   // ---------- kursory paczki ----------
   const KUR = [[0, 'Strzałka', 5, 2, 'default'], [1, 'Rączka', 14, 3, 'pointer'], [2, 'Tekst', 16, 16, 'text'], [3, 'Czekanie', 16, 16, 'wait'], [4, 'Przesuwanie', 16, 16, 'move'], [5, 'Zaznaczanie', 16, 16, 'crosshair']];
   const akcentP = (p) => ({ krew: '#ff3550', wegiel: '#d4132b', kosc: '#d4132b', fiolet: '#9b5cc0' }[p.ton]);
-  const svgK = (p, n, r = 32) => `<svg xmlns="http://www.w3.org/2000/svg" width="${r}" height="${r}" viewBox="0 0 48 48" aria-hidden="true"><path d="M${SK.KURSORY[n][0].split(' ').join('L')}Z" fill="${n === 1 || n === 3 ? akcentP(p) : '#ece4da'}" stroke="#050406" stroke-width="3.5" stroke-linejoin="round"/></svg>`;
-  const url = (p, [n, , x, y, zapas]) => `url("data:image/svg+xml,${encodeURIComponent(svgK(p, n))}") ${x} ${y},${zapas}`;
+  const svgK = (p, n, r = 32) => p.gotowa ? `<svg xmlns="http://www.w3.org/2000/svg" width="${r}" height="${r}" viewBox="0 0 32 32" aria-hidden="true"><image href="${SK.plik(p, `k${n}.png`)}" width="32" height="32"/></svg>` : `<svg xmlns="http://www.w3.org/2000/svg" width="${r}" height="${r}" viewBox="0 0 48 48" aria-hidden="true"><path d="M${SK.KURSORY[n][0].split(' ').join('L')}Z" fill="${n === 1 || n === 3 ? akcentP(p) : '#ece4da'}" stroke="#050406" stroke-width="3.5" stroke-linejoin="round"/></svg>`;
+  const url = (p, [n, , x, y, zapas]) => p.gotowa ? `url("${SK.plik(p, `k${n}.png`)}") ${p.hot[n].join(' ')},${zapas}` : `url("data:image/svg+xml,${encodeURIComponent(svgK(p, n))}") ${x} ${y},${zapas}`;
   const zmienne = (p) => KUR.map((k) => `--k${k[0]}:${url(p, k)}`).join(';');
 
   // ---------- Wypróbuj: własne ciemne tło, niezależne od koloru paczki ----------
@@ -188,9 +191,9 @@ window.SK = (() => {
       <div class="p__nawigacja"><button type="button" data-krok="-1"${i <= 0 ? ' disabled' : ''}>← Poprzednia</button><span>${i < 0 ? '' : `${i + 1} z ${widoczne.length}`}</span><button type="button" data-krok="1"${i < 0 || i >= widoczne.length - 1 ? ' disabled' : ''}>Następna →</button>${waski.matches ? '<button type="button" class="p__zamknij" data-zamknij>Zamknij</button>' : ''}</div>
       <div class="p__scena" style="background:${SK.TONY[p.ton][0]}">${scena(p)}</div>
       <div class="p__tryby" role="group" aria-label="Widok podglądu">${TRYBY.map((n, t) => `<button type="button" data-tryb="${t}" aria-pressed="${t === tryb}">${n}</button>`).join('')}</div>
-      <div class="p__glowa"><h2 class="wyd p__h">${p.nazwa}</h2><span class="pieczatka">zaślepka</span></div>
+      <div class="p__glowa"><h2 class="wyd p__h">${p.nazwa}</h2>${p.gotowa ? '' : '<span class="pieczatka">zaślepka</span>'}</div>
       <p class="p__zaw">W paczce: ${p.paczka.join(' · ')}</p>
-      <p class="p__formaty"><span class="sr">Formaty: </span>${p.formaty.map((x) => `<span class="p__f">${x}</span>`).join('')}<small>Licencja: zasady pojawią się przed startem sprzedaży.</small></p>
+      <p class="p__formaty"><span class="sr">Formaty: </span>${p.formaty.map((x) => `<span class="p__f">${x}</span>`).join('')}<small>${p.gotowa ? 'Licencja: do użytku własnego, bez odsprzedaży. Pełne zasady przed startem sprzedaży.' : 'Licencja: zasady pojawią się przed startem sprzedaży.'}</small></p>
       <div class="p__kup"><a class="btn" href="/kontakt/">Napisz o tę paczkę</a><button class="p__nie" type="button" disabled>Kup · wkrótce</button></div>
     </article>`;
   };
@@ -209,7 +212,7 @@ window.SK = (() => {
     }
     if (nowy && p) (waski.matches ? okno : stol).querySelector('.p__scena').classList.add('p__scena--nowa');
   }
-  const kafel = (p) => `<li><button type="button" class="c-poz" data-p="${p.id}"${p.kat === 'kursory' ? ` style='cursor:${url(p, KUR[0])}'` : ''}><span class="c-poz__obraz">${SK.rys(p)}<span class="pieczatka" aria-hidden="true">zaślepka</span></span><span class="c-poz__nazwa">${p.nazwa}</span><span class="sr">, zaślepka</span></button></li>`;
+  const kafel = (p) => `<li><button type="button" class="c-poz" data-p="${p.id}"${p.kat === 'kursory' ? ` style='cursor:${url(p, KUR[0])}'` : ''}><span class="c-poz__obraz">${SK.rys(p)}${p.gotowa ? '' : '<span class="pieczatka" aria-hidden="true">zaślepka</span>'}</span><span class="c-poz__nazwa">${p.nazwa}</span>${p.gotowa ? '' : '<span class="sr">, zaślepka</span>'}</button></li>`;
 
   function pokaz() {
     const slowo = bezOgonkow(szukaj.value.trim());
