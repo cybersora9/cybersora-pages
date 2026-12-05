@@ -1,7 +1,13 @@
 // Jedyne miejsce z listą paczek: nowa paczka = jeden wiersz (i później pliki podglądów).
 // [id, kategoria, nazwa, ton] · kategoria: kursory|ikony|layouty|grafiki · ton: krew|wegiel|kosc|fiolet
+// Prawdziwa paczka ma piąte pole: gotowa = katalog podglądów w assety/sklep/, hot = punkty kliknięcia k0–k5.png,
+// paczka i formaty = zawartość. Bez piątego pola to zaślepka. Plików na sprzedaż NIE wolno dodawać do repo.
 window.SK_PRODUKTY = [
-  ['k1', 'kursory', 'Kursory pierwsze', 'krew'],
+  ['k1', 'kursory', 'Tusz', 'krew', {
+    gotowa: 'tusz', hot: [[3, 2], [13, 2], [16, 16], [16, 16], [16, 16], [16, 16]],
+    paczka: ['17 kursorów Windows', 'dwa kolory: kość i karmazyn', 'dwa animowane', 'rozmiary od 32 do 128 px', 'instalator INF i instrukcja po polsku'],
+    formaty: ['CUR', 'ANI', 'INF'],
+  }],
   ['k2', 'kursory', 'Kursory drugie', 'kosc'],
   ['i1', 'ikony', 'Ikony pierwsze', 'wegiel'],
   ['i2', 'ikony', 'Ikony drugie', 'fiolet'],
