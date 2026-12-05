@@ -278,13 +278,6 @@ html.js [data-odsl-ik].in .ik__a{opacity:1;transform:none;}
 .m-kontakt .dalej.dalej--st{list-style:none;padding:0;gap:1.1rem;}
 .m-kontakt .dalej--st li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:1rem;align-items:center;}
 .m-kontakt .dalej--st .nr{width:58px;height:58px;overflow:visible;}
-.m-kontakt .koperta{position:relative;isolation:isolate;flex:1;min-height:272px;display:flex;flex-direction:column;justify-content:flex-end;padding:40px 40px 46px 34px;color:#141013;margin-top:6px;}
-.m-kontakt .koperta__papier{position:absolute;inset:0;width:100%;height:100%;z-index:-1;}
-.m-kontakt .koperta .napisz__h{color:#141013;margin:0 0 .5rem;}
-.m-kontakt .koperta p a{color:#8f0f22;font-size:clamp(1rem,2.2vw,1.35rem);font-weight:700;overflow-wrap:anywhere;display:inline-block;padding:.4rem 0;}
-.m-kontakt .kasownik{position:absolute;right:30px;top:42px;width:282px;height:172px;transform:rotate(-6deg);pointer-events:none;}
-@media (max-width:520px){.m-kontakt .koperta{min-height:310px;padding-inline:26px;}.m-kontakt .kasownik{width:230px;height:140px;right:26px;top:42px;}}
-.m-kontakt .koperta .napisz__h{font-family:var(--wyd);font-weight:400;font-synthesis:none;letter-spacing:.015em;font-size:1.6rem;}
 /* po wysłaniu: pieczęć w tym samym polu siatki co formularz */
 .m-kontakt .pieczec{display:none;grid-area:1/1;justify-self:center;align-self:start;width:min(320px,78%);height:auto;margin-top:56px;transform:rotate(-8deg);z-index:1;pointer-events:none;}
 .m-kontakt .form[data-wyslano]{min-height:420px;padding-top:210px;text-align:center;}

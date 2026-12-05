@@ -1,4 +1,4 @@
-// kontakt.mjs — grafiki strony Kontakt „poczta tuszem” (wybór 04.12): koperta z kasownikiem (logo w środku),
+// kontakt.mjs — grafiki „poczta tuszem” (wybór 04.12): koperta z kasownikiem (logo w środku, tylko na starcie),
 // stemple kroków 1–3, pieczęć „wysłane”. SVG idzie wprost do HTML (napisy w Deadsorze), więc powstają
 // fragmenty _zrodla/czesci/kontakt-*.html. Użycie: node _zrodla/kontakt.mjs, potem node .github/buduj/sklej.mjs
 import { writeFileSync } from 'node:fs';
@@ -74,7 +74,6 @@ function pieczecWyslane(kolor) {
 
 const czesc = (nazwa, w) => writeFileSync(new URL(`./czesci/kontakt-${nazwa}.html`, import.meta.url), w + String.fromCharCode(10));
 const list = koperta() + kasownik();
-czesc('koperta', list);
 czesc('koperta-start', list);
 [[-7, KAR], [5, FIOS], [-3, KAR]].forEach(([kat, kolor], i) => czesc(`nr${i + 1}`, stempelNr(i + 1, kat, kolor)));
 czesc('wyslane', pieczecWyslane(AKC));
