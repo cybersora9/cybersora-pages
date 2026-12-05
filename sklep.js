@@ -2,8 +2,9 @@
 // Wstawiany HTML pochodzi tylko z tych plików; wpisany tekst szukania nigdy nie trafia do HTML.
 // Opisy i rysunki podglądów paczek: zaślepki rysowane w locie, gotowe paczki mają obrazy w assety/sklep/.
 window.SK = (() => {
-  const KAT = [['wszystko', 'Wszystko'], ['kursory', 'Kursory'], ['ikony', 'Ikony'], ['layouty', 'Layouty'], ['grafiki', 'Grafiki']];
+  const KAT = [['wszystko', 'Wszystko'], ['kursory', 'Kursory'], ['fonty', 'Fonty'], ['ikony', 'Ikony'], ['layouty', 'Layouty'], ['grafiki', 'Grafiki']];
   const OPIS = {
+    fonty: { paczka: [], formaty: [] },
     kursory: { paczka: ['strzałka, rączka, tekst', 'czekanie i praca w tle', 'zmiana rozmiaru i przenoszenie', 'plik instalacyjny'], formaty: ['CUR', 'ANI', 'INF'] },
     ikony: { paczka: ['komplet ikon w jednym stylu', 'wersja jasna i ciemna', 'kilka rozmiarów', 'plansza z podglądem'], formaty: ['SVG', 'PNG', 'ICO'] },
     layouty: { paczka: ['strona główna', 'podstrony', 'widok na telefon', 'krótka instrukcja'], formaty: ['HTML', 'CSS', 'JS'] },
@@ -130,6 +131,9 @@ window.SK = (() => {
 
   // ---------- Wypróbuj: własne ciemne tło, niezależne od koloru paczki ----------
   function proba(p) {
+    if (p.kat === 'fonty') {
+      return `<div class="pr pr-font"><div class="pr__ster"><label>Twój tekst <input type="text" data-pisz maxlength="60" value="Zażółć gęślą jaźń"></label><label>Rozmiar <input type="range" min="24" max="140" value="72" data-ster="--rozm" data-jedn="px"></label><button type="button" class="pr__przel" data-przel="jasne" aria-pressed="false">Jasne tło</button></div><p class="pr-f__wynik">Zażółć gęślą jaźń</p></div>`;
+    }
     if (p.kat === 'kursory') {
       const ik = (n, t) => `<button type="button" class="pl-ik" data-k="1">${svgK(p, n, 26)}<span>${t}</span></button>`;
       return `<div class="pr pr-pulpit" data-k="0" style='${zmienne(p)}'>
@@ -164,9 +168,10 @@ window.SK = (() => {
   const scena = (p) => (tryb === 3 ? proba(p) : SK.rys(p, tryb).replace('xMidYMid slice', 'xMidYMid meet'));
 
   // ---------- rama panelu: pociągnięcie tuszu, rozbryzgi, okrągła pieczęć; motyw i kolor z kategorii ----------
-  const KOLOR = { kursory: '#d4132b', ikony: '#6d3a8c', layouty: '#b3a9ab', grafiki: '#8f0f22' };
+  const KOLOR = { fonty: '#8f0f22', kursory: '#d4132b', ikony: '#6d3a8c', layouty: '#b3a9ab', grafiki: '#8f0f22' };
   const MOTYW = { ikony: 7, layouty: 8, grafiki: 1 };
   function godlo(p) {
+    if (p.kat === 'fonty') return '<svg viewBox="0 0 48 48"><text x="24" y="35" text-anchor="middle" font-family="Deadsora Wydarty" font-size="30" fill="#ece4da">AA</text></svg>';
     if (p.kat === 'kursory') return `<svg viewBox="0 0 48 48"><path d="M${SK.KURSORY[0][0].split(' ').join('L')}Z" fill="#ece4da"/></svg>`;
     const [m, k] = SK.ikony[MOTYW[p.kat]];
     return `<svg viewBox="0 0 48 48"><path d="${m}" fill="#ece4da" fill-rule="evenodd"/><path d="${k}" fill="#d4132b"/></svg>`;
@@ -193,7 +198,7 @@ window.SK = (() => {
       <div class="p__tryby" role="group" aria-label="Widok podglądu">${TRYBY.map((n, t) => `<button type="button" data-tryb="${t}" aria-pressed="${t === tryb}">${n}</button>`).join('')}</div>
       <div class="p__glowa"><h2 class="wyd p__h">${p.nazwa}</h2>${p.gotowa ? '' : '<span class="pieczatka">zaślepka</span>'}</div>
       <p class="p__zaw">W paczce: ${p.paczka.join(' · ')}</p>
-      <p class="p__formaty"><span class="sr">Formaty: </span>${p.formaty.map((x) => `<span class="p__f">${x}</span>`).join('')}<small>${p.pobierz ? 'Za darmo, prywatnie i w pracy, bez odsprzedaży. Instalacja: rozpakuj zip i zainstaluj plik Instaluj.inf prawym przyciskiem.' : 'Licencja: zasady pojawią się przed startem sprzedaży.'}</small></p>
+      <p class="p__formaty"><span class="sr">Formaty: </span>${p.formaty.map((x) => `<span class="p__f">${x}</span>`).join('')}<small>${p.jak || 'Licencja: zasady pojawią się przed startem sprzedaży.'}</small></p>
       <div class="p__kup">${p.pobierz ? `<a class="btn" href="${p.pobierz}" download>Pobierz za darmo · ZIP ${p.waga}</a>` : '<a class="btn" href="/kontakt/">Napisz o tę paczkę</a><button class="p__nie" type="button" disabled>Kup · wkrótce</button>'}</div>
     </article>`;
   };
@@ -278,7 +283,7 @@ window.SK = (() => {
   for (const c of [stol, okno]) {
     c.addEventListener('click', klik);
     ['pointerover', 'focusin', 'pointerdown'].forEach((n) => c.addEventListener(n, legenda));
-    c.addEventListener('input', (e) => { const s = e.target.dataset.ster; if (s) e.target.closest('.pr').style.setProperty(s, e.target.value + e.target.dataset.jedn); });
+    c.addEventListener('input', (e) => { if (e.target.matches('[data-pisz]')) e.target.closest('.pr').querySelector('.pr-f__wynik').textContent = e.target.value || ' '; const s = e.target.dataset.ster; if (s) e.target.closest('.pr').style.setProperty(s, e.target.value + e.target.dataset.jedn); });
   }
   okno.addEventListener('close', () => {
     if (!waski.matches || !wybrany) return;
