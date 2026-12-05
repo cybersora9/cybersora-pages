@@ -1,5 +1,4 @@
-// kontakt.mjs — grafiki „poczta tuszem” (wybór 04.12): koperta z kasownikiem (logo w środku, tylko na starcie),
-// stemple kroków 1–3, pieczęć „wysłane”. SVG idzie wprost do HTML (napisy w Deadsorze), więc powstają
+// kontakt.mjs — grafiki „poczta tuszem” (wybór 04.12): stemple kroków 1–3, pieczęć „wysłane”. SVG idzie wprost do HTML (napisy w Deadsorze), więc powstają
 // fragmenty _zrodla/czesci/kontakt-*.html. Użycie: node _zrodla/kontakt.mjs, potem node .github/buduj/sklej.mjs
 import { writeFileSync } from 'node:fs';
 
@@ -42,30 +41,6 @@ const oczy = (k = AKC) => `<path fill="${k}" d="M28 56Q37 50 46 60Q35 65 28 56ZM
 const wasy = (k) => `<path fill="none" stroke="${k}" stroke-width="1.3" stroke-linecap="round" d="M24 68L-2 63M24 74L0 76M25 80L5 88M78 68L104 63M78 74L102 76M77 80L97 88"/>`;
 
 // ---------- A: Poczta tuszem ----------
-siew('koperta');
-function koperta() {
-  let pasy = '';
-  const pas = (x, y, i) => `<path fill="${i % 2 ? FIO : KAR}" d="${poly([[x, y], [x + 17, y + los(-.8, .8)], [x + 9, y + 11], [x - 8, y + 11 + los(-.8, .8)]])}"/>`;
-  for (let x = 24, i = 0; x < 535; x += 30, i++) pasy += pas(x, 17, i) + pas(x, 302, i + 1);
-  // rozdarte prawe oko koperty: poszarpany bok
-  const brzeg = [[8, 9]];
-  for (let x = 8; x <= 550; x += 9) brzeg.push([x, 9 + los(-1.6, 1.6)]);
-  for (let y = 9; y <= 322; y += 8) brzeg.push([546 + los(-9, 7), y]);
-  for (let x = 546; x >= 8; x -= 9) brzeg.push([x, 322 + los(-1.6, 1.6)]);
-  for (let y = 322; y >= 9; y -= 12) brzeg.push([8 + los(-1.4, 1.4), y]);
-  return svg('0 0 560 332', `<path fill="${FIO2}" d="${strzep(18, 18, 536, 312, 3)}"/><path fill="${KOSC}" d="${poly(brzeg)}"/>${pasy}`, 'none', 'koperta__papier');
-}
-// kasownik z logo w środku; litery mają własny pas między pierścieniami, żeby nic na nie nie nachodziło
-siew('kasownik');
-function kasownik() {
-  const cx = 228, cy = 100;
-  let fale = '';
-  for (let i = 0; i < 4; i++) { let d = ''; for (let x = 8; x <= 124; x += 4) d += `${x > 8 ? 'L' : 'M'}${x} ${n(58 + i * 21 + Math.sin(x / 12) * 6)}`; fale += `<path d="${d}"/>`; }
-  const gora = 67, dol = 85;
-  const pierscienie = `<g fill="none" stroke="${FIO2}"><circle cx="${cx}" cy="${cy}" r="95" stroke-width="5"/><circle cx="${cx}" cy="${cy}" r="59" stroke-width="2.5"/><g stroke-width="4.5">${fale}</g></g><path fill="${FIO2}" d="${kropla(cx - 76, cy, 4.5)}${kropla(cx + 76, cy, 4.5)}"/>`;
-  const napisy = `<path id="luk-g" fill="none" d="M${cx - gora} ${cy}A${gora} ${gora} 0 0 1 ${cx + gora} ${cy}"/><path id="luk-d" fill="none" d="M${cx - dol} ${cy}A${dol} ${dol} 0 0 0 ${cx + dol} ${cy}"/><g fill="${FIO2}" class="wyd" font-size="27" letter-spacing="3" text-anchor="middle"><text><textPath href="#luk-g" startOffset="50%">cybersora</textPath></text><text><textPath href="#luk-d" startOffset="50%">cybersora.pl</textPath></text></g>`;
-  return svg('0 0 328 200', `${odbitka(328, 200, pierscienie, 90)}${napisy}<image href="/assety/kot-320.webp" x="${cx - 55}" y="${cy - 55}" width="110" height="110"/>`, '', 'kasownik');
-}
 const stempelNr = (nr, kat, kolor) => { siew('nr' + nr); return svg('0 0 64 64', odbitka(64, 64, `<g transform="rotate(${kat} 32 32)"><path fill="none" stroke="${kolor}" stroke-width="4" d="${strzep(7, 7, 50, 50, 1.4)}"/><path fill="none" stroke="${kolor}" stroke-width="1.6" d="${strzep(13, 13, 38, 38, .8)}"/><text x="32" y="43" text-anchor="middle" fill="${kolor}" class="wyd" font-size="33">${nr}</text></g>`, 34), '', 'nr'); };
 function pieczecWyslane(kolor) {
   siew('pieczeca');
@@ -73,8 +48,6 @@ function pieczecWyslane(kolor) {
 }
 
 const czesc = (nazwa, w) => writeFileSync(new URL(`./czesci/kontakt-${nazwa}.html`, import.meta.url), w + String.fromCharCode(10));
-const list = koperta() + kasownik();
-czesc('koperta-start', list);
 [[-7, KAR], [5, FIOS], [-3, KAR]].forEach(([kat, kolor], i) => czesc(`nr${i + 1}`, stempelNr(i + 1, kat, kolor)));
 czesc('wyslane', pieczecWyslane(AKC));
 console.log('fragmenty kontakt-* gotowe');

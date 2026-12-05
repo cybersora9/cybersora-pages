@@ -144,6 +144,9 @@ html.js [data-odsl-ik].in .usluga__pod{opacity:1;transform:translate(-50%,-50%);
 .wys:hover .wys__tekst{transform:rotate(-3.6deg);}
 @media (max-width:700px){.kolaz .wys{grid-template-columns:minmax(0,1fr);padding:16px 14px 24px;}.wys .wys__tekst{min-height:0;padding:26px 18px 34px 62px;transform:rotate(-1deg);}.wys .wys__tekst::after{left:19px;width:20px;height:20px;margin-top:-10px;}.wys__pedzel{width:100%;bottom:4px;}.wys__kleks{inset:-14% -12%;width:124%;height:128%;}.wys__sznur{display:none;}}
 @media (prefers-reduced-motion:reduce){.wys .wys__tekst{transition:none;}}
+/* 05.12: mniejszy pas, dopóki w sklepie są same zaślepki */
+@media (min-width:701px){.kolaz .wys{min-height:0;padding:16px clamp(18px,2.4vw,30px);}.wys .wys__tekst{min-height:0;gap:.55rem;padding-block:18px 24px;}.wys .wys__h{font-size:clamp(2.6rem,4.6vw,3.9rem);}.wys .wys__btn{font-size:1.2rem;padding:.4rem 1.2rem .32rem;}.wys__rzeczy{min-height:170px;}.wys__strz{max-width:104px;}.wys__k{width:clamp(56px,6vw,78px);}}
+@media (max-width:700px){.kolaz .wys{gap:.4rem;padding:12px 12px 16px;}.wys .wys__tekst{gap:.55rem;padding-block:18px 24px;}.wys .wys__h{font-size:2.8rem;}.wys .wys__btn{font-size:1.2rem;padding:.4rem 1.2rem .32rem;}.wys__rzeczy{min-height:96px;}.wys__strz{max-width:64px;}.wys__k{width:50px;}}
 .wys__pedzel{position:absolute;left:0;bottom:12px;z-index:-1;width:94%;height:56px;}
 .wys__kleks{position:absolute;z-index:-1;left:-18%;top:-24%;width:140%;height:148%;pointer-events:none;}
 @media (max-width:700px){.wys__pedzel{width:100%;bottom:2px;}.wys__kleks{left:-12%;top:-14%;width:124%;height:128%;}}
