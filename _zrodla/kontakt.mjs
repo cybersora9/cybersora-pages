@@ -66,14 +66,6 @@ function kasownik() {
   const napisy = `<path id="luk-g" fill="none" d="M${cx - gora} ${cy}A${gora} ${gora} 0 0 1 ${cx + gora} ${cy}"/><path id="luk-d" fill="none" d="M${cx - dol} ${cy}A${dol} ${dol} 0 0 0 ${cx + dol} ${cy}"/><g fill="${FIO2}" class="wyd" font-size="27" letter-spacing="3" text-anchor="middle"><text><textPath href="#luk-g" startOffset="50%">cybersora</textPath></text><text><textPath href="#luk-d" startOffset="50%">cybersora.pl</textPath></text></g>`;
   return svg('0 0 328 200', `${odbitka(328, 200, pierscienie, 90)}${napisy}<image href="/assety/kot-320.webp" x="${cx - 55}" y="${cy - 55}" width="110" height="110"/>`, '', 'kasownik');
 }
-// życzenia na kopercie (04.12, na sezon świąteczny): czerwona pieczątka ze śnieżynkami; zdjąć po świętach
-function swieta() {
-  siew('swieta');
-  const sniezka = (x, y, r, k) => `<path fill="none" stroke="${k}" stroke-width="3.2" stroke-linecap="round" d="${[0, 60, 120].map((t) => { const a = t * Math.PI / 180, dx = Math.cos(a) * r, dy = Math.sin(a) * r; return `M${n(x - dx)} ${n(y - dy)}L${n(x + dx)} ${n(y + dy)}`; }).join('')}"/>`;
-  const ramka = `<path fill="none" stroke="${KAR}" stroke-width="4.5" d="${strzep(7, 7, 206, 96, 1.8)}"/><path fill="none" stroke="${KAR}" stroke-width="1.8" d="${strzep(15, 15, 190, 80, 1)}"/>`;
-  const tresc = `${ramka}${sniezka(42, 73, 11, FIO)}${sniezka(179, 73, 11, FIO)}<g fill="${KREW}" class="wyd" font-size="32" letter-spacing="1.5" text-anchor="middle"><text x="111" y="49">wesołych</text><text x="111" y="87">świąt</text></g>`;
-  return `<svg class="swieta" viewBox="0 0 220 110" role="img" aria-label="Wesołych świąt">${odbitka(220, 110, tresc, 55)}</svg>`;
-}
 const stempelNr = (nr, kat, kolor) => { siew('nr' + nr); return svg('0 0 64 64', odbitka(64, 64, `<g transform="rotate(${kat} 32 32)"><path fill="none" stroke="${kolor}" stroke-width="4" d="${strzep(7, 7, 50, 50, 1.4)}"/><path fill="none" stroke="${kolor}" stroke-width="1.6" d="${strzep(13, 13, 38, 38, .8)}"/><text x="32" y="43" text-anchor="middle" fill="${kolor}" class="wyd" font-size="33">${nr}</text></g>`, 34), '', 'nr'); };
 function pieczecWyslane(kolor) {
   siew('pieczeca');
@@ -82,8 +74,8 @@ function pieczecWyslane(kolor) {
 
 const czesc = (nazwa, w) => writeFileSync(new URL(`./czesci/kontakt-${nazwa}.html`, import.meta.url), w + String.fromCharCode(10));
 const list = koperta() + kasownik();
-czesc('koperta', list + swieta());
-czesc('koperta-start', list); // start: ta sama koperta bez życzeń
+czesc('koperta', list);
+czesc('koperta-start', list);
 [[-7, KAR], [5, FIOS], [-3, KAR]].forEach(([kat, kolor], i) => czesc(`nr${i + 1}`, stempelNr(i + 1, kat, kolor)));
 czesc('wyslane', pieczecWyslane(AKC));
 console.log('fragmenty kontakt-* gotowe');

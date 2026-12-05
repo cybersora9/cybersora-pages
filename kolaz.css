@@ -284,9 +284,6 @@ html.js [data-odsl-ik].in .ik__a{opacity:1;transform:none;}
 .m-kontakt .koperta p a{color:#8f0f22;font-size:clamp(1rem,2.2vw,1.35rem);font-weight:700;overflow-wrap:anywhere;display:inline-block;padding:.4rem 0;}
 .m-kontakt .kasownik{position:absolute;right:30px;top:42px;width:282px;height:172px;transform:rotate(-6deg);pointer-events:none;}
 @media (max-width:520px){.m-kontakt .koperta{min-height:310px;padding-inline:26px;}.m-kontakt .kasownik{width:230px;height:140px;right:26px;top:42px;}}
-.m-kontakt .swieta{position:absolute;left:30px;top:40px;width:176px;height:88px;transform:rotate(-7deg);pointer-events:none;}
-/* węższa koperta: życzenia schodzą pod kasownik */
-@media (max-width:520px),(min-width:861px) and (max-width:1180px){.m-kontakt .koperta{min-height:400px;}.m-kontakt .swieta{left:26px;top:172px;width:156px;height:78px;}}
 .m-kontakt .koperta .napisz__h{font-family:var(--wyd);font-weight:400;font-synthesis:none;letter-spacing:.015em;font-size:1.6rem;}
 /* po wysłaniu: pieczęć w tym samym polu siatki co formularz */
 .m-kontakt .pieczec{display:none;grid-area:1/1;justify-self:center;align-self:start;width:min(320px,78%);height:auto;margin-top:56px;transform:rotate(-8deg);z-index:1;pointer-events:none;}
