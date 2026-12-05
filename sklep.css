@@ -198,3 +198,15 @@
 @media (max-width:900px){.c-okno .p__scena{max-height:max(220px,calc(100dvh - 365px));}}
 .sk .c-pasek .filtry{min-height:50px;}
 .sk .c-ile{min-height:1.2em;}
+
+/* Wypróbuj: font */
+.pr-font{display:flex;flex-direction:column;gap:12px;width:100%;height:100%;min-height:300px;padding:14px;background:#0b0a0d;color:#ece4da;}
+.pr-font input[type=text]{min-width:0;width:14rem;max-width:100%;padding:.4rem .6rem;background:#16131a;color:#ece4da;border:1px solid #3a333d;font:inherit;}
+.pr-font .pr-f__wynik{flex:1;display:grid;place-items:center;margin:0;padding:10px;overflow:auto;text-align:center;overflow-wrap:anywhere;font-family:'Deadsora Wydarty';font-synthesis:none;font-size:var(--rozm,72px);line-height:1.05;}
+.pr-font.pr--jasne{background:#ece4da;color:#141013;}
+.pr-font.pr--jasne .pr__ster{background:#0b0a0d;color:#ece4da;padding:8px;}
+@media (max-width:900px){.pr-font .pr-f__wynik{font-size:min(var(--rozm,72px),56px);}}
+
+.pr-font .pr__ster{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+.pr-font .pr__ster label{display:flex;align-items:center;gap:8px;min-width:0;max-width:100%;}
+@media (max-width:900px){.pr-font .pr__ster label{flex:1 1 100%;}.pr-font input[type=text],.pr-font input[type=range]{flex:1;width:auto;min-width:0;}.pr-font .pr__ster label{white-space:nowrap;}}
