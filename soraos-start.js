@@ -48,12 +48,14 @@
     return dni >= 0 && dni <= 14 ? d : null;
   }
   /* „Zamów” i linki z pulpitu prowadzą na zwykłe podstrony */
-  const STRONY = { start: '/', oferta: '/oferta/', cennik: '/oferta/#cennik', marketplace: '/oferta/', products: '/projekty/', rnd: '/projekty/', somi: '/projekty/#meshuga', meshuga: '/projekty/#meshuga', onas: '/o-mnie/', contact: '/kontakt/', polityka: '/polityka/' };
-  const idz = (widok) => { if (widok !== 'soraos') location.href = STRONY[widok] || '/'; };
+  /* polskie strony leżą pod /pl/, angielskie w katalogu głównym */
+  const P = document.documentElement.lang === 'pl' ? '/pl' : '';
+  const STRONY = { start: P + '/', oferta: P + '/oferta/', cennik: P + '/oferta/#cennik', marketplace: P + '/oferta/', products: P + '/projekty/', rnd: P + '/projekty/', somi: P + '/projekty/#meshuga', meshuga: P + '/projekty/#meshuga', onas: P + '/o-mnie/', contact: P + '/kontakt/', polityka: P + '/polityka/' };
+  const idz = (widok) => { if (widok !== 'soraos') location.href = STRONY[widok] || P + '/'; };
   function zamow(usluga) {
     const li = usluga && tresc.querySelector('li[data-id="' + usluga + '"]');
     const temat = li && li.dataset.topic;
-    location.href = '/kontakt/' + (temat ? '?temat=' + encodeURIComponent(temat) : '');
+    location.href = P + '/kontakt/' + (temat ? '?temat=' + encodeURIComponent(temat) : '');
   }
 
   function kafelPulpit() {

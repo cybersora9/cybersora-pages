@@ -78,7 +78,7 @@ const PYTANIA = [
   ['Jak działa darmowy skan?', `Podajesz adres strony. W ciągu 2 dni roboczych dostajesz raport: co Google widzi u Ciebie, lista usterek i co poprawić najpierw. Nic nie musisz potem kupować.`, link(u('skan')), 'Poproś o skan'],
   ['Jak szybko odpiszesz?', 'Zwykle w 24 godziny, najdalej w 2 dni robocze. Odpisuję osobiście: biorę zlecenie, dopytuję albo odmawiam z krótkim powodem.', '/kontakt/', 'Napisz do mnie'],
   ['Co dostaję po zakończeniu?', 'Kod źródłowy, instrukcję i 14 dni bezpłatnych poprawek. Prawa autorskie przenoszę na Ciebie krótką umową po zapłacie.', '/oferta/', 'Zobacz ofertę'],
-  ['Kto to robi?', 'Jedna osoba: Patryk Gwóźdź. Projektuję i piszę kod sam, więc rozmawiasz z tym, kto wykonuje pracę.', '/o-mnie/', 'O mnie'],
+  ['Kto to robi?', 'Jedna osoba: deadsora. Projektuję i piszę kod sam, więc rozmawiasz z tym, kto wykonuje pracę.', '/o-mnie/', 'O mnie'],
 ];
 
 // Galeria zrzutów programu (Projekty): duży zrzut + miniatury; app.js podmienia obraz i otwiera podgląd na cały ekran.

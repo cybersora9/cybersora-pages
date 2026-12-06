@@ -187,6 +187,9 @@ html.mapa-biegnie .nav{-webkit-backdrop-filter:none;backdrop-filter:none;backgro
   transition:background .2s ease, transform .2s ease;
 }
 .nav__cta:hover{background:color-mix(in srgb, var(--th-solid) 88%, #fff);transform:translateY(-1px);}
+/* przełącznik języka PL / EN (06.12): mały znak w kroju mono, bez obramowania pigułki */
+.nav__lang{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;font-weight:600;color:var(--th-label);text-decoration:none;padding:.5rem .55rem;border-radius:6px;}
+.nav__lang:hover,.nav__lang:focus-visible{color:#fff;}
 .nav__burger{
   display:none;width:44px;height:44px;align-items:center;justify-content:center;flex-direction:column;gap:5px;
   background:transparent;border:1px solid rgba(255,255,255,.14);border-radius:999px;cursor:pointer;

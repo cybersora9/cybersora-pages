@@ -1,0 +1,24 @@
+<form class="form" id="formularz" novalidate>
+  <input type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="form__pulapka">
+  <input type="hidden" name="temat" value="">
+  <input type="hidden" name="konfigurator" value="">
+  <p class="form__temat" id="formTemat" hidden><span>Topic: <b></b></span><button type="button" data-temat-usun aria-label="Remove topic">&#x2715;</button></p>
+  <p class="form__temat" id="formKonf" hidden><span>Quote attached from the configurator: <b></b></span><button type="button" data-konf-usun aria-label="Remove quote">&#x2715;</button></p>
+  <noscript><p class="form__status blad">The form needs JavaScript. Without it, email {{>email}}.</p></noscript>
+  <label class="form__pole">
+    <span>Name</span>
+    <input type="text" name="imie" required autocomplete="name" placeholder="e.g. Anna">
+  </label>
+  <label class="form__pole">
+    <span>Email or phone</span>
+    <input type="text" name="kontakt" required autocomplete="email" inputmode="email" placeholder="where I should reply">
+  </label>
+  <label class="form__pole">
+    <span>How can I help</span>
+    <textarea name="wiadomosc" rows="5" required placeholder="e.g. I want my business to show up on Google"></textarea>
+  </label>
+  <div class="h-captcha" data-captcha="true"></div>
+  <button class="btn" type="submit">Send &rarr;</button>
+  <p class="form__status" id="formStatus" role="status" aria-live="polite" tabindex="-1"></p>
+  <p class="form__nota">I usually reply within 24 hours, at most 2 business days. What I do with this data: <a href="/polityka/">privacy policy</a>.</p>
+</form>

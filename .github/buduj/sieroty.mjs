@@ -38,6 +38,8 @@ const tresci = pliki.filter((p) => publiczny(p) && TEKST.test(p))
 const sieroty = [];
 for (const p of pliki.filter(publiczny)) {
   if (WYJATKI.some(([re]) => re.test(p))) continue;
+  // stary adres polskiej strony (06.12): sklej.mjs zostawia tam przekierowanie do /pl/…, nikt go nie linkuje, ale ma działać
+  if (tresci.some(({ p: q, t }) => q === p && t.includes('<!--PRZENIESIONA-->'))) continue;
   const nazwa = posix.basename(p), kat = posix.dirname(p);
   // 24.11: podstrona katalog/index.html jest wskazywana adresem "/katalog/" (menu, stopka, sitemap.xml)
   const adres = nazwa === 'index.html' && kat !== '.' ? '/' + kat + '/' : null;

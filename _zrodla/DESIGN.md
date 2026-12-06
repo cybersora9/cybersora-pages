@@ -1,6 +1,6 @@
 # cybersora: „kolaż + precyzja”
 
-Strona o Patryku Gwóździu i jego portfolio. Prace są bohaterem, interfejs jest spokojny.
+Strona o deadsorze i jego portfolio. Prace są bohaterem, interfejs jest spokojny.
 Cel strony (wybrany 03.12): najpierw pisze **firma**. Główny przycisk: darmowy skan.
 
 ## Kolory

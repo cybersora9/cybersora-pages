@@ -9,13 +9,35 @@
   const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   document.documentElement.classList.add('js');   // zwykle robi to js-flag.js w <head>; tu asekuracja
 
+  /* napisy tworzone w skrypcie: język bierze się z <html lang> (en = główna wersja, pl = /pl/) */
+  const PL = document.documentElement.lang === 'pl';
+  const T = PL ? {
+    zamknijMenu: 'Zamknij menu', otworzMenu: 'Otwórz menu', zamknijPodglad: 'Zamknij podgląd', poprzedni: 'Poprzedni zrzut', nastepny: 'Następny zrzut',
+    kontaktZle: 'Podaj e-mail albo numer telefonu, na który mam odpisać.', polaZle: 'Uzupełnij zaznaczone pola.',
+    captcha: (m) => 'Zaznacz pole „Jestem człowiekiem” nad przyciskiem. Jeśli go nie widać, napisz na ' + m + '.',
+    od: 'Od: ', kontakt: 'Kontakt: ', temat: 'Temat: ', strona: 'Strona: ', wiadomosc: 'Wiadomość:\n', temat0: 'Zgłoszenie ze strony',
+    wysylanie: 'Wysyłanie…', wyslij: 'Wyślij →', nieznany: 'nieznany błąd',
+    ok: (i, k) => 'Dziękuję, ' + i + '. Wiadomość wysłana. Odpiszę na ' + k + ', zwykle w 24 godziny, najdalej w 2 dni robocze.',
+    blad: (m) => 'Nie udało się wysłać wiadomości. Spróbuj jeszcze raz albo napisz na ' + m + '.',
+    wczytuje: 'Wczytuję…', konfBlad: 'Nie udało się wczytać. Spróbuj ponownie'
+  } : {
+    zamknijMenu: 'Close menu', otworzMenu: 'Open menu', zamknijPodglad: 'Close preview', poprzedni: 'Previous screenshot', nastepny: 'Next screenshot',
+    kontaktZle: 'Enter the email or phone number I should reply to.', polaZle: 'Please fill in the highlighted fields.',
+    captcha: (m) => 'Tick the “I am human” box above the button. If you cannot see it, email ' + m + '.',
+    od: 'From: ', kontakt: 'Contact: ', temat: 'Topic: ', strona: 'Page: ', wiadomosc: 'Message:\n', temat0: 'Message from the website',
+    wysylanie: 'Sending…', wyslij: 'Send →', nieznany: 'unknown error',
+    ok: (i, k) => 'Thank you, ' + i + '. Message sent. I will reply to ' + k + ', usually within 24 hours, at most 2 business days.',
+    blad: (m) => 'The message could not be sent. Try again or email ' + m + '.',
+    wczytuje: 'Loading…', konfBlad: 'Could not load. Try again'
+  };
+
   /* ---------- menu na telefonie ---------- */
   const nav = $('#nav'), burger = $('.nav__burger');
   if (nav && burger) {
     const ustaw = (on) => {
       nav.classList.toggle('is-open', on);
       burger.setAttribute('aria-expanded', String(on));
-      burger.setAttribute('aria-label', on ? 'Zamknij menu' : 'Otwórz menu');
+      burger.setAttribute('aria-label', on ? T.zamknijMenu : T.otworzMenu);
     };
     burger.addEventListener('click', () => ustaw(!nav.classList.contains('is-open')));
     nav.addEventListener('click', (e) => { if (e.target.closest('.nav__link')) ustaw(false); });
@@ -85,13 +107,13 @@
     function zbuduj() {   // okno powstaje przy pierwszym otwarciu, nie przy ładowaniu strony
       ok = zrob('dialog', 'gal-ok'); ok.setAttribute('aria-label', nazwa ? 'Zrzuty: ' + nazwa : 'Zrzuty');
       licz = zrob('span', 'gal-ok__licz'); zamknij = zrob('button', null, '×');
-      zamknij.type = 'button'; zamknij.setAttribute('aria-label', 'Zamknij podgląd');
+      zamknij.type = 'button'; zamknij.setAttribute('aria-label', T.zamknijPodglad);
       const gora = zrob('div', 'gal-ok__gora'); gora.append(licz, zamknij);
       const strzalka = (znak, etyk, krok) => { const s = zrob('button', null, znak); s.type = 'button'; s.setAttribute('aria-label', etyk); s.addEventListener('click', () => pokaz(nr + krok)); return s; };
       obraz = zrob('img'); obraz.decoding = 'async';
-      const scena = zrob('div', 'gal-ok__scena'); scena.append(strzalka('‹', 'Poprzedni zrzut', -1), obraz, strzalka('›', 'Następny zrzut', 1));
+      const scena = zrob('div', 'gal-ok__scena'); scena.append(strzalka('‹', T.poprzedni, -1), obraz, strzalka('›', T.nastepny, 1));
       opis = zrob('p', 'gal-ok__opis'); opis.setAttribute('aria-live', 'polite');
-      const dol = zrob('div', 'gal-ok__dol'); dol.append(strzalka('‹', 'Poprzedni zrzut', -1), strzalka('›', 'Następny zrzut', 1));
+      const dol = zrob('div', 'gal-ok__dol'); dol.append(strzalka('‹', T.poprzedni, -1), strzalka('›', T.nastepny, 1));
       ok.append(gora, scena, opis, dol); document.body.appendChild(ok);
       zamknij.addEventListener('click', () => ok.close());
       ok.addEventListener('close', () => { document.documentElement.classList.remove('okno-otwarte'); otworz.focus({ preventScroll: true }); });
@@ -171,27 +193,27 @@
       sprawdz('kontakt', jakEmail(kontakt) || jakTelefon(kontakt));
       sprawdz('wiadomosc', tresc.length > 0);
       if (zle.length) {
-        komunikat(zle[0] === 'kontakt' && kontakt ? 'Podaj e-mail albo numer telefonu, na który mam odpisać.' : 'Uzupełnij zaznaczone pola.', true);
+        komunikat(zle[0] === 'kontakt' && kontakt ? T.kontaktZle : T.polaZle, true);
         pole(zle[0]).focus();
         return;
       }
       const token = fd.get('h-captcha-response');
       if (!token) {
         ladujCaptche();
-        komunikat('Zaznacz pole „Jestem człowiekiem” nad przyciskiem. Jeśli go nie widać, napisz na ' + POCZTA + '.', true);
+        komunikat(T.captcha(POCZTA), true);
         return;
       }
       const temat = (fd.get('temat') || '').trim();
       const wiadomosc =
-        'Od: ' + imie + '\n' +
-        'Kontakt: ' + kontakt + '\n' +
-        (temat ? 'Temat: ' + temat + '\n' : '') +
-        'Strona: ' + location.pathname + '\n\n' +
+        T.od + imie + '\n' +
+        T.kontakt + kontakt + '\n' +
+        (temat ? T.temat + temat + '\n' : '') +
+        T.strona + location.pathname + '\n\n' +
         (fd.get('konfigurator') ? fd.get('konfigurator') + '\n\n' : '') +
-        'Wiadomość:\n' + tresc;
-      guzik.disabled = true; guzik.textContent = 'Wysyłanie…';
+        T.wiadomosc + tresc;
+      guzik.disabled = true; guzik.textContent = T.wysylanie;
       try {
-        const dane = { access_key: KLUCZ, subject: 'Zgłoszenie ze strony' + (temat ? ': ' + temat : ''), from_name: imie, message: wiadomosc, 'h-captcha-response': token };
+        const dane = { access_key: KLUCZ, subject: T.temat0 + (temat ? ': ' + temat : ''), from_name: imie, message: wiadomosc, 'h-captcha-response': token };
         if (jakEmail(kontakt)) dane.email = kontakt;
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
@@ -199,13 +221,13 @@
           body: JSON.stringify(dane)
         });
         const wynik = await res.json();
-        if (!wynik.success) throw new Error(wynik.message || 'nieznany błąd');
+        if (!wynik.success) throw new Error(wynik.message || T.nieznany);
         form.dataset.wyslano = '1';
-        komunikat('Dziękuję, ' + imie + '. Wiadomość wysłana. Odpiszę na ' + kontakt + ', zwykle w 24 godziny, najdalej w 2 dni robocze.');
+        komunikat(T.ok(imie, kontakt));
         status.focus();
       } catch (err) {
-        guzik.disabled = false; guzik.textContent = 'Wyślij →';
-        komunikat('Nie udało się wysłać wiadomości. Spróbuj jeszcze raz albo napisz na ' + POCZTA + '.', true);
+        guzik.disabled = false; guzik.textContent = T.wyslij;
+        komunikat(T.blad(POCZTA), true);
       }
     });
   }
@@ -222,12 +244,12 @@
     });
     konfStart.addEventListener('click', () => {
       if (laduje) return;
-      konfStart.disabled = true; konfStart.textContent = 'Wczytuję…';
+      konfStart.disabled = true; konfStart.textContent = T.wczytuje;
       laduje = Promise.all([
         zasob('link', { rel: 'stylesheet', href: konfMiejsce.dataset.css }),
         zasob('script', { src: konfMiejsce.dataset.js })
       ]).then(() => { window.Konfigurator.zamontuj(konfMiejsce); })
-        .catch(() => { laduje = null; konfStart.disabled = false; konfStart.textContent = 'Nie udało się wczytać. Spróbuj ponownie'; });
+        .catch(() => { laduje = null; konfStart.disabled = false; konfStart.textContent = T.konfBlad; });
     });
   }
 

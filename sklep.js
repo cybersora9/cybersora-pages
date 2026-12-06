@@ -199,7 +199,7 @@ window.SK = (() => {
       <div class="p__glowa"><h2 class="wyd p__h">${p.nazwa}</h2>${p.gotowa ? '' : '<span class="pieczatka">zaślepka</span>'}</div>
       <p class="p__zaw">W paczce: ${p.paczka.join(' · ')}</p>
       <p class="p__formaty"><span class="sr">Formaty: </span>${p.formaty.map((x) => `<span class="p__f">${x}</span>`).join('')}<small>${p.jak || 'Licencja: zasady pojawią się przed startem sprzedaży.'}</small></p>
-      <div class="p__kup">${p.pobierz ? `<a class="btn" href="${p.pobierz}" download>Pobierz za darmo · ZIP ${p.waga}</a>` : '<a class="btn" href="/kontakt/">Napisz o tę paczkę</a><button class="p__nie" type="button" disabled>Kup · wkrótce</button>'}</div>
+      <div class="p__kup">${p.pobierz ? `<a class="btn" href="${p.pobierz}" download>Pobierz za darmo · ZIP ${p.waga}</a>` : '<a class="btn" href="${document.documentElement.lang === 'pl' ? '/pl' : ''}/kontakt/">Napisz o tę paczkę</a><button class="p__nie" type="button" disabled>Kup · wkrótce</button>'}</div>
     </article>`;
   };
 
