@@ -28,7 +28,7 @@ const WYJATKI = [
   [/^vendor\/simplewebauthn-browser-LICENSE\.md$/, 'licencja MIT SimpleWebAuthn (15.11): musi jechać razem z biblioteką, strona jej nie linkuje'],
   [/^404\.html$/, 'strona błędu: podaje ją GitHub Pages, nic jej nie linkuje'],
   [/^assety\/kot-awatar\/kot-(kosc|krew|szary)-(64|256)\.webp$/, 'konto.js kotUrl() składa nazwę'],
-  [/^assety\/sklep\/[\w-]+\/(widok-\d\.webp|k\d\.png)$/, 'podglądy paczek: sklep.js plik() składa nazwę'],
+  [/^assety\/sklep\/[\w-]+\/(widok-(en-)?\d\.webp|k\d\.png)$/, 'podglądy paczek: sklep.js plik() składa nazwę'],
 ];
 
 const TEKST = /\.(html|js|mjs|css|json|xml|txt|webmanifest|svg)$/i;

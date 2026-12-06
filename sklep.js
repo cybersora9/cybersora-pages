@@ -58,7 +58,7 @@ window.SK = (() => {
 
   // widok: 0 okładka, 1 zawartość, 2 zbliżenie
   function rys(p, widok = 0) {
-    if (p.gotowa) return obraz(plik(p, `widok-${widok}.webp`), 800, 600);
+    if (p.gotowa) return obraz(plik(p, `widok-${!PL && p.widokEn ? 'en-' : ''}${widok}.webp`), 800, 600);
     siej(p.id + widok);
     const [tlo, plama, m, a] = TONY[p.ton], u = `r${++nr}`, v = +p.id.slice(1), drugi = v % 2 === 0;
     const papier = p.ton === 'kosc' ? '#fbf6ef' : '#ece4da';

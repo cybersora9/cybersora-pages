@@ -26,14 +26,14 @@ window.SK_PRODUKTY = [
 // Angielskie opisy (strona EN w /, PL w /pl/): te same id, nakładane w sklep.js.
 window.SK_EN = {
   k1: {
-    nazwa: 'Tusz', waga: '1.3 MB',
-    paczka: ['17 Windows cursors', 'two colors: bone and crimson', 'two animated', 'sizes from 32 to 128 px', 'INF installer and instructions'],
-    jak: 'Free for personal and commercial use, no resale. To install: unzip, then right-click Instaluj.inf and choose Install.',
+    nazwa: 'Ink', waga: '1.3 MB', pobierz: '/assety/sklep/tusz/cybersora-cursors-ink.zip',
+    paczka: ['17 Windows cursors', 'two colors: bone and crimson', 'two animated', 'sizes from 32 to 128 px', 'INF installer and instructions in English'],
+    jak: 'Free for personal use and at work, no resale. To install: unzip, then right-click Install.inf and choose Install.',
   },
   f1: {
-    nazwa: 'Deadsora Wydarty',
-    paczka: ['display font with crimson accents', 'capitals, numerals and Polish diacritics', '死空 characters', 'file for desktop and for the web', 'instructions'],
-    jak: 'Free, commercial work included, no reselling the file. To install: unzip, then right-click the TTF file and choose Install.',
+    nazwa: 'Deadsora Torn', waga: '18 KB', pobierz: '/assety/sklep/deadsora/cybersora-font-deadsora-torn.zip', widokEn: true,
+    paczka: ['display font with crimson accents', 'capital letters, numerals and punctuation', '死空 characters', 'file for desktop and for the web', 'instructions in English'],
+    jak: 'Free, commercial work included, no reselling the file. To install: unzip, then right-click the TTF file and choose Install. It appears in programs as “Deadsora Wydarty” (Polish for “torn”).',
   },
   k2: { nazwa: 'Cursor pack two' }, i1: { nazwa: 'Icon pack one' }, i2: { nazwa: 'Icon pack two' },
   l1: { nazwa: 'Layout one' }, l2: { nazwa: 'Layout two' }, g1: { nazwa: 'Graphics one' }, g2: { nazwa: 'Graphics two' },
