@@ -525,7 +525,7 @@ html.okno-otwarte{overflow:hidden;}
 .tabela tr:last-child td{border-bottom:0;}
 
 /* ---------- odsłanianie sekcji przy przewijaniu (tylko gdy JS działa: html.js) ---------- */
-:where(html.js) .reveal{opacity:0;transform:translateY(12px);transition:opacity .6s var(--ease-soft), transform .6s var(--ease-soft);}
+:where(html.js) .reveal{opacity:1;transform:none;}
 .reveal.in{opacity:1;transform:none;}
 
 /* ---------- węższe ekrany ---------- */

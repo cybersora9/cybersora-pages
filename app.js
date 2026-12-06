@@ -48,13 +48,8 @@
   }
 
   /* ---------- odsłanianie sekcji przy przewijaniu (raz na sekcję) ---------- */
-  const doOdsloniecia = $$('.reveal');
-  if (!reduce && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver((wpisy) => {
-      wpisy.forEach((w) => { if (w.isIntersecting) { w.target.classList.add('in'); io.unobserve(w.target); } });
-    }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
-    doOdsloniecia.forEach((el) => io.observe(el));
-  } else doOdsloniecia.forEach((el) => el.classList.add('in'));
+  /* bez animacji wyłaniania (decyzja Sory 06.12): sekcje od razu na miejscu */
+  $$('.reveal').forEach((el) => el.classList.add('in'));
 
   /* ---------- okno „Szybkie pytania”: gotowe odpowiedzi w HTML, tu tylko otwieranie ---------- */
   const pytania = $('#pytania');

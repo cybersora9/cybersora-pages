@@ -59,7 +59,7 @@
 .sk .p button:disabled{opacity:.45;cursor:default;}
 .p__scena{position:relative;flex:1;min-height:180px;overflow:hidden;background:#050406;}
 .p__scena>.rys{position:absolute;inset:0;overflow:hidden;}
-.p__scena--nowa{animation:p-odslon .38s cubic-bezier(.2,.8,.2,1) both;}
+.p__scena--nowa{animation:none;}
 @keyframes p-odslon{from{clip-path:polygon(0 0,0 0,0 38%,0 62%,0 100%,0 100%)}to{clip-path:polygon(0 0,112% 0,100% 38%,114% 62%,100% 100%,0 100%)}}
 .p__tryby{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:4px;}
 .sk .p__tryby button{min-height:44px;padding:.3rem;border:0;background:#050406;font:500 .8rem/1.2 var(--mono);}
