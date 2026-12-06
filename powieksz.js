@@ -13,10 +13,11 @@
     licz.textContent = (nr + 1) + ' / ' + prace.length;
   };
   const guzik = (znak, etyk, fn) => { const b = zrob('button', null, znak); b.type = 'button'; b.setAttribute('aria-label', etyk); b.addEventListener('click', fn); return b; };
-  const strzalki = () => [guzik('‹', 'Poprzednia praca', () => pokaz(nr - 1)), guzik('›', 'Następna praca', () => pokaz(nr + 1))];
+  const T = document.documentElement.lang === 'pl' ? { poprz: 'Poprzednia praca', nast: 'Następna praca', podglad: 'Podgląd pracy', zamknij: 'Zamknij podgląd' } : { poprz: 'Previous piece', nast: 'Next piece', podglad: 'Piece preview', zamknij: 'Close preview' };
+  const strzalki = () => [guzik('‹', T.poprz, () => pokaz(nr - 1)), guzik('›', T.nast, () => pokaz(nr + 1))];
   const zbuduj = () => {
-    ok = zrob('dialog', 'gal-ok'); ok.setAttribute('aria-label', 'Podgląd pracy');
-    licz = zrob('span', 'gal-ok__licz'); zamknij = guzik('×', 'Zamknij podgląd', () => ok.close());
+    ok = zrob('dialog', 'gal-ok'); ok.setAttribute('aria-label', T.podglad);
+    licz = zrob('span', 'gal-ok__licz'); zamknij = guzik('×', T.zamknij, () => ok.close());
     const gora = zrob('div', 'gal-ok__gora'); gora.append(licz, zamknij);
     obraz = zrob('img'); obraz.decoding = 'async';
     const [l, p] = strzalki();
