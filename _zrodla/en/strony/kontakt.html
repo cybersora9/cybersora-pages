@@ -1,0 +1,25 @@
+<!--{"wyjscie":"kontakt/index.html","tytul":"Contact: tell me how I can help | cybersora","opis":"Write two sentences about what you need. I usually reply within 24 hours, at most 2 business days, with a concrete price.","kanon":"/kontakt/","menu":"kontakt","cialo":"kolaz podstrona m-kontakt"}-->
+  <header class="naglowek">
+    <div class="naglowek__w">
+      <p class="nadtytul">contact</p>
+      <h1 class="naglowek__h">Tell me how I can help</h1>
+      <p class="naglowek__lead">Two sentences are enough. I usually reply within 24 hours, at most 2 business days.</p>
+    </div>
+  </header>
+
+  <section class="sekcja sekcja--ciasna sz-t" aria-label="Contact form">
+    <div class="sekcja__w napisz">
+      {{>formularz}}
+      {{>kontakt-wyslane}}
+      <aside class="napisz__bok">
+        <div class="kafel">
+          <h2 class="napisz__h">What happens next</h2>
+          <ol class="dalej dalej--st">
+            <li>{{>kontakt-nr1}}<span>I read your message and reply: I take the job, ask questions, or decline with a short reason.</span></li>
+            <li>{{>kontakt-nr2}}<span>If I take it, you get a binding price. I start only after your “yes”.</span></li>
+            <li>{{>kontakt-nr3}}<span>After delivery you get 14 days of free fixes.</span></li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </section>
