@@ -3,6 +3,7 @@
 
 export const napisy = {
   pl: {
+    og: 'og-image-pl.png',
     skok: 'Przejdź do treści',
     glowna: 'cybersora, strona główna',
     nawigacja: 'Główna nawigacja',
@@ -20,6 +21,7 @@ export const napisy = {
     'przelacznik-pl': 'Wersja polska',
   },
   en: {
+    og: 'og-image.png',
     skok: 'Skip to content',
     glowna: 'cybersora, home',
     nawigacja: 'Main navigation',
