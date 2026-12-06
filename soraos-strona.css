@@ -1,8 +1,0 @@
-/* soraos-strona.css — tylko strona /soraos/: miejsce na komputer SORA//OS (soraos.js). */
-.soraos-strona .pyt__guzik{display:none;}
-/* lista źródłowa jest tylko dla modułu; bez niego zostaje nagłówek z linkami */
-.soraos-tresc{display:none;}
-.view.soraos:has(> .soraos-lista [data-soraos-tresc][hidden]) > .hero{display:none;}
-.view.soraos:has(> .soraos-lista [data-soraos-tresc][hidden]){padding-top:65px;}
-/* terminal miał tylko grę (usuniętą 04.12): moduł dalej tworzy jego kafel, więc go chowamy */
-.view.soraos [data-a="otworz"][data-w="terminal"]{display:none !important;}

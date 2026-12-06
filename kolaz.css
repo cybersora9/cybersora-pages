@@ -383,7 +383,7 @@ body.kolaz{--tlo-c:#050406;--tlo-t:#121015;}
 }
 /* stopka: ten sam szew w winie; kolor nad nim = tło ostatniej sekcji strony */
 body .footer::before{content:"";position:absolute;left:0;right:0;top:-2px;height:24px;background:url('/assety/szwy/stopka-tusz.svg') repeat-x center top/1920px 24px;pointer-events:none;}
-body:is(.m-omnie,.m-kontakt,.m-404,.soraos-strona) .footer::before{background-image:url('/assety/szwy/stopka-czern.svg');}
+body:is(.m-omnie,.m-kontakt,.m-404) .footer::before{background-image:url('/assety/szwy/stopka-czern.svg');}
 body.sztuka .footer::before{background-image:url('/assety/szwy/stopka-sztuka.svg');}
 .podstrona .naglowek{background-color:var(--tlo-c);}
 
@@ -453,13 +453,13 @@ body.sztuka .footer::before{background-image:url('/assety/szwy/stopka-sztuka.svg
 .m-projekty .naglowek__w{position:relative;}
 .pj-hero{position:absolute;right:0;top:50%;width:min(44%,520px);transform:translateY(-50%) rotate(2.2deg);display:block;padding:10px;background:#ece4da;box-shadow:0 14px 34px rgba(0,0,0,.55);clip-path:polygon(0 3%,6% 0,15% 2%,28% 0,44% 2%,60% 0,75% 2%,90% 0,100% 3%,99% 40%,100% 62%,98% 100%,85% 98%,70% 100%,52% 98%,35% 100%,18% 98%,6% 100%,0 97%,1% 60%);}
 .pj-hero img{display:block;width:100%;height:auto;}
-.pj-hero .pj-s{display:block;color:inherit;}
-.pj-hero .pj-s:not(:first-child){position:absolute;inset:10px;opacity:0;}
-.pj-hero .pj-s{animation:pj-rot 30s infinite both;}
-.pj-hero .pj-s:nth-child(2){animation-delay:6s;}.pj-hero .pj-s:nth-child(3){animation-delay:12s;}.pj-hero .pj-s:nth-child(4){animation-delay:18s;}.pj-hero .pj-s:nth-child(5){animation-delay:24s;}
-.pj-hero .pj-s:first-child{animation-name:pj-rot1;}
-@keyframes pj-rot1{0%{opacity:1}18%{opacity:1}20.5%{opacity:0}97.5%{opacity:0}100%{opacity:1}}
-@keyframes pj-rot{0%{opacity:0}2.5%{opacity:1}18%{opacity:1}20.5%{opacity:0}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.pj-hero .pj-s{animation:none;}.pj-hero .pj-s:not(:first-child){display:none;}}
+.pj-hero{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.pj-hero .pj-s{display:block;color:inherit;position:relative;}
+.pj-hero .pj-s:nth-child(n+5){display:none;}
+.pj-hero .pj-s:nth-child(even){transform:translateY(8px);}
+.pj-hero .pj-s:not(:first-child) span{display:none;}
 .pj-hero span{position:absolute;right:-6px;bottom:18px;transform:rotate(-8deg);padding:.15em .5em;border:3px solid #d4132b;color:#d4132b;background:#ece4da;font-family:'Deadsora Wydarty','Sora',sans-serif;font-size:clamp(1.1rem,2.4vw,1.9rem);letter-spacing:.08em;}
 @media (max-width:980px){.pj-hero{display:none;}}
+
+/* bez animacji odsłaniania: elementy od razu na miejscu (decyzja Sory 06.12) */
+html.js [data-odsl]>*,html.js [data-odsl-ik] *,html.js [data-odsl-ik] .ik__m,html.js [data-odsl-ik] .ik__a,html.js [data-odsl-ik] .usluga__pod{transition:none!important;animation:none!important;}

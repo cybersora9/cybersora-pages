@@ -47,7 +47,7 @@
 .kn-dok .kn-av--ja[aria-expanded="true"]{box-shadow:0 0 0 3px var(--kn-ink),0 0 0 5px var(--kn-hot),0 12px 26px rgba(0,0,0,.5);}
 .kn-menu--gora{transform-origin:bottom right;}
 .nav__scrim.on ~ .kn-dok{opacity:0;pointer-events:none;}
-html[data-route="soraos"] .kn-dok,html[data-route="polityka"] .kn-dok{display:none;}
+html[data-route="polityka"] .kn-dok{display:none;}
 /* Kontakt na telefonie/tablecie: dok nad przyklejonym paskiem konfiguratora (jak dawniej kot) */
 @media (max-width:900px){
   html[data-route="contact"]:has(.contact-wrap:not([data-mode="quick"]) .konf-nav) .kn-dok{bottom:calc(84px + env(safe-area-inset-bottom));}

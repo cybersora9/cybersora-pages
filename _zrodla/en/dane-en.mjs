@@ -3,7 +3,7 @@
 // po angielsku”). Biorą się z USLUGI w dane.mjs, więc zmiana ceny w jednym miejscu zmienia obie wersje.
 // Przejście na USD = zmienić funkcję pln() albo wpisać ceny USD ręcznie; ustala je Sora.
 
-import { EMAIL, USLUGI, siatka, soraosLi } from '../dane.mjs';
+import { EMAIL, USLUGI, siatka } from '../dane.mjs';
 
 const nb = (s) => s.replace(/ /g, ' ');
 // 'od 5 000 zł' -> 'from 5,000 PLN'; '0 zł' -> 'free'; 'wycena po opisie' -> 'quote after a brief'
@@ -117,23 +117,9 @@ const galeria = (g) => {
           </div>`;
 };
 
-const uEn = (id) => USLUGI_EN.find((x) => x.id === id);
-const soraosUslugiEn = `<section data-soraos-app="uslugi">
-        <h2>What I do</h2>
-        <h3 data-soraos-grupa>Software</h3>
-        <ul>
-          ${USLUGI_EN.filter((x) => x.grupa === 'kod').map(soraosLi).join('\n          ')}
-        </ul>
-        <h3 data-soraos-grupa>Google visibility</h3>
-        <ul>
-          ${['skan', 'meta', 'start', 'pelny'].map((id) => soraosLi(uEn(id))).join('\n          ')}
-        </ul>
-      </section>`;
-
 export const fragmentyEn = {
   pytania: PYTANIA.map(([q, a, href, t]) => `<details class="pyt__p"><summary>${esc(q)}</summary><p>${a}</p><a href="${href}">${esc(t)} &rarr;</a></details>`).join('\n      '),
   'cennik-google': siatka('google', USLUGI_EN), 'cennik-kod': siatka('kod', USLUGI_EN), 'cennik-strona': siatka('strona', USLUGI_EN), 'cennik-sztuka': siatka('sztuka', USLUGI_EN),
-  'soraos-uslugi': soraosUslugiEn,
   'cena-skan': cena('skan'), 'cena-start': cena('start'), 'cena-pelny': cena('pelny'), 'cena-meta': cena('meta'), 'cena-mikro': cena('mikro'), 'cena-skrypt': cena('skrypt'), 'cena-bot': cena('bot'), 'cena-app': cena('app'), 'cena-strona': cena('strona'), 'cena-art': cena('art'),
   'schema-oferty': OFERTY.map(([n, c]) => `      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": ${JSON.stringify(n)} }${c !== null ? `, "price": "${c}", "priceCurrency": "PLN"` : ''} }`).join(',\n'),
   'galeria-salondesk': galeria(GALERIE.salondesk),

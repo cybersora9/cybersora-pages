@@ -8,7 +8,7 @@ document.documentElement.classList.add('js');
   var stare = {
     oferta: '/pl/oferta/', marketplace: '/pl/oferta/', cennik: '/pl/oferta/#cennik',
     products: '/pl/projekty/', rnd: '/pl/projekty/', zrobilismy: '/pl/projekty/#salondesk', meshuga: '/pl/projekty/#meshuga', somi: '/pl/projekty/#meshuga',
-    onas: '/pl/o-mnie/', contact: '/pl/kontakt/', polityka: '/pl/polityka/', soraos: '/pl/soraos/'
+    onas: '/pl/o-mnie/', contact: '/pl/kontakt/', polityka: '/pl/polityka/'
   };
   var cel = stare[location.hash.slice(1).split(/[?&]/)[0]];
   if (cel) location.replace(cel);

@@ -104,10 +104,10 @@ html.js [data-odsl-ik].in .usluga__pod{opacity:1;transform:translate(-50%,-50%);
 .man__brzeg--g{top:-68px;}
 .man__brzeg--d{bottom:-68px;transform:scaleY(-1);}
 .man{z-index:1;overflow-x:clip;}
-.man__bok{position:absolute;width:clamp(150px,19vw,330px);animation:man-plyn 13s ease-in-out infinite alternate;}
+.man__bok{position:absolute;width:clamp(150px,19vw,330px);transform:rotate(-1deg);}
 .man__bok img{display:block;width:100%;height:auto;}
 .man__bok--l{left:0;top:18%;}
-.man__bok--p{right:1%;top:24%;width:clamp(170px,23vw,390px);animation-duration:17s;animation-delay:-6s;}
+.man__bok--p{right:1%;top:24%;width:clamp(170px,23vw,390px);transform:rotate(1.5deg);}
 .man__bok span{position:absolute;left:49%;top:27%;writing-mode:vertical-rl;font:400 clamp(30px,3.6vw,62px)/1 var(--wyd);color:var(--kosc);}
 @keyframes man-plyn{from{transform:translateY(-12px) rotate(-1.6deg);}to{transform:translateY(14px) rotate(2deg);}}
 @media (max-width:1299px){.man__bok--l{display:none;}.man__bok--p{opacity:.9;width:clamp(150px,20vw,260px);}}

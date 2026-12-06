@@ -108,31 +108,6 @@ const galeria = (g) => {
           </div>`;
 };
 
-// Lista usług w układzie, który czyta moduł SORA//OS (soraos.js): ten sam cennik, inny zapis.
-const KONF = { mikro: 'mikro', skrypt: 'skrypt', bot: 'bot', app: 'app' };
-export const soraosLi = (x) => `<li data-id="${x.id}" data-cena="${esc(x.cena)}" data-czas="${esc(x.czas)}" data-topic="${esc(x.temat)}"${KONF[x.id] ? ` data-konf="${KONF[x.id]}"` : ''}>
-            <article data-roboczy>
-              <h4>${esc(x.nazwa)}</h4>
-              <p data-pole="krotko">${esc(x.krotko)}</p>
-              <p data-pole="lead">${esc(x.lead)}</p>
-              <p data-pole="cena">${esc(x.cena)}</p>
-              <p data-pole="czas">${esc(x.czas)}</p>
-              <ul data-pole="przyklady">${x.przyklady.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
-              <a href="${link(x)}">${esc(x.cta)}</a>
-            </article>
-          </li>`;
-const soraosUslugi = `<section data-soraos-app="uslugi">
-        <h2>Co zrobię</h2>
-        <h3 data-soraos-grupa>Software</h3>
-        <ul>
-          ${USLUGI.filter((x) => x.grupa === 'kod').map(soraosLi).join('\n          ')}
-        </ul>
-        <h3 data-soraos-grupa>Widoczność w Google</h3>
-        <ul>
-          ${['skan', 'meta', 'start', 'pelny'].map((id) => soraosLi(u(id))).join('\n          ')}
-        </ul>
-      </section>`;
-
 // Galeria deadsory (/sztuka/): plik w assety/prace, podpis, opis dla czytników. Pierwsze 3 większe.
 const PRACE = [
   ['flirt-with-death', 'flirt with death', 'Zielona okładka „Flirt with Death”: drut kolczasty, znaki 死空 i napisy'],
@@ -147,7 +122,6 @@ const galeriaSztuka = PRACE.map(([p, podpis, alt], i) => `<figure class="praca"$
 
 export const fragmenty = {
   'galeria-sztuka': galeriaSztuka,
-  'soraos-uslugi': soraosUslugi,
   'galeria-salondesk': galeria(GALERIE.salondesk),
   'galeria-czytnik': galeria(GALERIE.czytnik),
   'cennik-google': siatka('google'),
