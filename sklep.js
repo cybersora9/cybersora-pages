@@ -2,15 +2,18 @@
 // Wstawiany HTML pochodzi tylko z tych plików; wpisany tekst szukania nigdy nie trafia do HTML.
 // Opisy i rysunki podglądów paczek: zaślepki rysowane w locie, gotowe paczki mają obrazy w assety/sklep/.
 window.SK = (() => {
-  const KAT = [['wszystko', 'Wszystko'], ['kursory', 'Kursory'], ['fonty', 'Fonty'], ['ikony', 'Ikony'], ['layouty', 'Layouty'], ['grafiki', 'Grafiki']];
+  // język z <html lang>: en = główna wersja, pl = /pl/ (jak w app.js)
+  const PL = document.documentElement.lang === 'pl';
+  const t = (pl, en) => (PL ? pl : en);
+  const KAT = [['wszystko', t('Wszystko', 'All')], ['kursory', t('Kursory', 'Cursors')], ['fonty', t('Fonty', 'Fonts')], ['ikony', t('Ikony', 'Icons')], ['layouty', t('Layouty', 'Layouts')], ['grafiki', t('Grafiki', 'Graphics')]];
   const OPIS = {
     fonty: { paczka: [], formaty: [] },
-    kursory: { paczka: ['strzałka, rączka, tekst', 'czekanie i praca w tle', 'zmiana rozmiaru i przenoszenie', 'plik instalacyjny'], formaty: ['CUR', 'ANI', 'INF'] },
-    ikony: { paczka: ['komplet ikon w jednym stylu', 'wersja jasna i ciemna', 'kilka rozmiarów', 'plansza z podglądem'], formaty: ['SVG', 'PNG', 'ICO'] },
-    layouty: { paczka: ['strona główna', 'podstrony', 'widok na telefon', 'krótka instrukcja'], formaty: ['HTML', 'CSS', 'JS'] },
-    grafiki: { paczka: ['plansze w pełnym rozmiarze', 'kadry na telefon i monitor', 'wersje bez napisów'], formaty: ['PNG', 'JPG'] },
+    kursory: { paczka: t(['strzałka, rączka, tekst', 'czekanie i praca w tle', 'zmiana rozmiaru i przenoszenie', 'plik instalacyjny'], ['arrow, hand, text', 'busy and working in background', 'resize and move', 'install file']), formaty: ['CUR', 'ANI', 'INF'] },
+    ikony: { paczka: t(['komplet ikon w jednym stylu', 'wersja jasna i ciemna', 'kilka rozmiarów', 'plansza z podglądem'], ['a full icon set in one style', 'light and dark versions', 'several sizes', 'preview sheet']), formaty: ['SVG', 'PNG', 'ICO'] },
+    layouty: { paczka: t(['strona główna', 'podstrony', 'widok na telefon', 'krótka instrukcja'], ['home page', 'inner pages', 'phone layout', 'short guide']), formaty: ['HTML', 'CSS', 'JS'] },
+    grafiki: { paczka: t(['plansze w pełnym rozmiarze', 'kadry na telefon i monitor', 'wersje bez napisów'], ['full-size boards', 'phone and desktop crops', 'versions without lettering']), formaty: ['PNG', 'JPG'] },
   };
-  const PRODUKTY = window.SK_PRODUKTY.map(([id, kat, nazwa, ton, wlasne]) => ({ id, kat, nazwa, ton, ...OPIS[kat], ...wlasne }));
+  const PRODUKTY = window.SK_PRODUKTY.map(([id, kat, nazwa, ton, wlasne]) => ({ id, kat, nazwa, ton, ...OPIS[kat], ...wlasne, ...(PL ? {} : window.SK_EN?.[id]) }));
   const plik = (p, n) => `/assety/sklep/${p.gotowa}/${n}`;
   const obraz = (href, w, h) => `<svg class="rys" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="${href}" width="${w}" height="${h}"/></svg>`;
   // tło, plama, znak, akcent
@@ -113,17 +116,19 @@ window.SK = (() => {
 })();
 
 (() => {
+  const PL = document.documentElement.lang === 'pl';
+  const t = (pl, en) => (PL ? pl : en);
   const q = (s) => document.querySelector(s);
   const lista = q('.c-lista'), stol = q('.c-stol'), okno = q('.c-okno'), szukaj = q('.c-szukaj input'), ton = q('.c-ton select'), licznik = q('.c-ile');
   const waski = matchMedia('(max-width:900px)');
-  const TRYBY = ['Okładka', 'Paczka', 'Z bliska', 'Wypróbuj'];
+  const TRYBY = t(['Okładka', 'Paczka', 'Z bliska', 'Wypróbuj'], ['Cover', 'Pack', 'Close-up', 'Try it']);
   const znajdz = (id) => SK.PRODUKTY.find((x) => x.id === id);
   const zHasha = () => (znajdz(location.hash.slice(1)) ? location.hash.slice(1) : '');
   let kat = 'wszystko', wybrany = zHasha() || (waski.matches ? '' : 'k1'), tryb = 0, widoczne = [];
   const bezOgonkow = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l');
 
   // ---------- kursory paczki ----------
-  const KUR = [[0, 'Strzałka', 5, 2, 'default'], [1, 'Rączka', 14, 3, 'pointer'], [2, 'Tekst', 16, 16, 'text'], [3, 'Czekanie', 16, 16, 'wait'], [4, 'Przesuwanie', 16, 16, 'move'], [5, 'Zaznaczanie', 16, 16, 'crosshair']];
+  const KUR = [[0, t('Strzałka', 'Arrow'), 5, 2, 'default'], [1, t('Rączka', 'Hand'), 14, 3, 'pointer'], [2, t('Tekst', 'Text'), 16, 16, 'text'], [3, t('Czekanie', 'Busy'), 16, 16, 'wait'], [4, t('Przesuwanie', 'Move'), 16, 16, 'move'], [5, t('Zaznaczanie', 'Precision'), 16, 16, 'crosshair']];
   const akcentP = (p) => ({ krew: '#ff3550', wegiel: '#d4132b', kosc: '#d4132b', fiolet: '#9b5cc0' }[p.ton]);
   const svgK = (p, n, r = 32) => p.gotowa ? `<svg xmlns="http://www.w3.org/2000/svg" width="${r}" height="${r}" viewBox="0 0 32 32" aria-hidden="true"><image href="${SK.plik(p, `k${n}.png`)}" width="32" height="32"/></svg>` : `<svg xmlns="http://www.w3.org/2000/svg" width="${r}" height="${r}" viewBox="0 0 48 48" aria-hidden="true"><path d="M${SK.KURSORY[n][0].split(' ').join('L')}Z" fill="${n === 1 || n === 3 ? akcentP(p) : '#ece4da'}" stroke="#050406" stroke-width="3.5" stroke-linejoin="round"/></svg>`;
   const url = (p, [n, , x, y, zapas]) => p.gotowa ? `url("${SK.plik(p, `k${n}.png`)}") ${p.hot[n].join(' ')},${zapas}` : `url("data:image/svg+xml,${encodeURIComponent(svgK(p, n))}") ${x} ${y},${zapas}`;
@@ -131,35 +136,36 @@ window.SK = (() => {
 
   // ---------- Wypróbuj: własne ciemne tło, niezależne od koloru paczki ----------
   function proba(p) {
+    const TXT = t('Zażółć gęślą jaźń', 'Dead sky, quick fox');
     if (p.kat === 'fonty') {
-      return `<div class="pr pr-font"><div class="pr__ster"><label>Twój tekst <input type="text" data-pisz maxlength="60" value="Zażółć gęślą jaźń"></label><label>Rozmiar <input type="range" min="24" max="140" value="72" data-ster="--rozm" data-jedn="px"></label><button type="button" class="pr__przel" data-przel="jasne" aria-pressed="false">Jasne tło</button></div><p class="pr-f__wynik">Zażółć gęślą jaźń</p></div>`;
+      return `<div class="pr pr-font"><div class="pr__ster"><label>${t('Twój tekst', 'Your text')} <input type="text" data-pisz maxlength="60" value="${TXT}"></label><label>${t('Rozmiar', 'Size')} <input type="range" min="24" max="140" value="72" data-ster="--rozm" data-jedn="px"></label><button type="button" class="pr__przel" data-przel="jasne" aria-pressed="false">${t('Jasne tło', 'Light background')}</button></div><p class="pr-f__wynik">${TXT}</p></div>`;
     }
     if (p.kat === 'kursory') {
       const ik = (n, t) => `<button type="button" class="pl-ik" data-k="1">${svgK(p, n, 26)}<span>${t}</span></button>`;
       return `<div class="pr pr-pulpit" data-k="0" style='${zmienne(p)}'>
-        <div class="pl-ikony">${ik(5, 'Projekty')}${ik(4, 'Kosz')}</div>
+        <div class="pl-ikony">${ik(5, t('Projekty', 'Projects'))}${ik(4, t('Kosz', 'Trash'))}</div>
         <div class="pl-okno">
-          <div class="pl-belka" data-k="4" tabindex="0">Okno testowe</div>
-          <textarea data-k="2" aria-label="Pole tekstowe na próbę" placeholder="Pisz tutaj"></textarea>
-          <div class="pl-rzad"><button type="button" class="pl-btn" data-k="1">Zapisz</button><div class="pl-czek" data-k="3" tabindex="0">Wczytuję</div><div class="pl-zazn" data-k="5" tabindex="0">Zaznacz</div></div>
+          <div class="pl-belka" data-k="4" tabindex="0">${t('Okno testowe', 'Test window')}</div>
+          <textarea data-k="2" aria-label="${t('Pole tekstowe na próbę', 'Text field to try')}" placeholder="${t('Pisz tutaj', 'Type here')}"></textarea>
+          <div class="pl-rzad"><button type="button" class="pl-btn" data-k="1">${t('Zapisz', 'Save')}</button><div class="pl-czek" data-k="3" tabindex="0">${t('Wczytuję', 'Loading')}</div><div class="pl-zazn" data-k="5" tabindex="0">${t('Zaznacz', 'Select')}</div></div>
         </div>
-        <ul class="pl-legenda" aria-label="Kursory w paczce">${KUR.map(([n, t]) => `<li data-leg="${n}"${n === 0 ? ' class="to"' : ''}>${svgK(p, n, 24)}<span>${t}</span></li>`).join('')}</ul>
-        <p class="pl-jak"><span class="tylko-mysz">Najedź na element pulpitu.</span><span class="tylko-dotyk">Stuknij element, a podświetlę jego kursor.</span></p>
+        <ul class="pl-legenda" aria-label="${t('Kursory w paczce', 'Cursors in the pack')}">${KUR.map(([n, t]) => `<li data-leg="${n}"${n === 0 ? ' class="to"' : ''}>${svgK(p, n, 24)}<span>${t}</span></li>`).join('')}</ul>
+        <p class="pl-jak"><span class="tylko-mysz">${t('Najedź na element pulpitu.', 'Hover over a desktop element.')}</span><span class="tylko-dotyk">${t('Stuknij element, a podświetlę jego kursor.', 'Tap an element and I will highlight its cursor.')}</span></p>
       </div>`;
     }
     if (p.kat === 'ikony') {
-      const N = ['okładka', 'grafika', 'strona', 'szukaj', 'wykres', 'skrypt', 'bot', 'zestaw', 'układ', 'aplikacja'];
-      return `<div class="pr pr-ikony"><div class="pr__ster"><label>Rozmiar <input type="range" min="24" max="80" value="42" data-ster="--rozm" data-jedn="px"></label><button type="button" class="pr__przel" data-przel="jasne" aria-pressed="false">Jasne tło</button></div><ul class="pr-i__siatka">${SK.ikony.map(([m, a], i) => `<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="${m}" fill="currentColor" fill-rule="evenodd"/><path d="${a}" fill="${akcentP(p)}"/></svg><span>${N[i]}</span></li>`).join('')}</ul></div>`;
+      const N = t(['okładka', 'grafika', 'strona', 'szukaj', 'wykres', 'skrypt', 'bot', 'zestaw', 'układ', 'aplikacja'], ['cover', 'graphic', 'page', 'search', 'chart', 'script', 'bot', 'set', 'layout', 'app']);
+      return `<div class="pr pr-ikony"><div class="pr__ster"><label>${t('Rozmiar', 'Size')} <input type="range" min="24" max="80" value="42" data-ster="--rozm" data-jedn="px"></label><button type="button" class="pr__przel" data-przel="jasne" aria-pressed="false">${t('Jasne tło', 'Light background')}</button></div><ul class="pr-i__siatka">${SK.ikony.map(([m, a], i) => `<li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="${m}" fill="currentColor" fill-rule="evenodd"/><path d="${a}" fill="${akcentP(p)}"/></svg><span>${N[i]}</span></li>`).join('')}</ul></div>`;
     }
     if (p.kat === 'layouty') {
-      const kafle = [1, 2, 3].map((i) => `<div class="zs-kafel"><i></i><b>Usługa ${i}</b><u></u><u></u></div>`).join('');
-      return `<div class="pr pr-layout"><div class="pr__ster" role="group" aria-label="Szerokość ekranu">${[['38', 'Telefon'], ['68', 'Tablet'], ['100', 'Monitor']].map(([w, n]) => `<button type="button" class="pr__przel" data-szer="${w}" aria-pressed="${w === '100'}">${n}</button>`).join('')}<span class="pr__jak">Przewiń stronę w ramce.</span></div>
-        <div class="pr-l__scena"><div class="pr-l__okno" tabindex="0" role="region" aria-label="Przykładowa strona"><div class="zs${+p.id.slice(1) % 2 ? '' : ' zs--b'}">
-          <div class="zs-nav"><b>Twoja marka</b><span></span><em>Kontakt</em></div>
-          <div class="zs-hero"><div><strong>Nagłówek Twojej strony</strong><u></u><u></u><em>Przycisk</em></div><i></i></div>
+      const kafle = [1, 2, 3].map((i) => `<div class="zs-kafel"><i></i><b>${t('Usługa', 'Service')} ${i}</b><u></u><u></u></div>`).join('');
+      return `<div class="pr pr-layout"><div class="pr__ster" role="group" aria-label="${t('Szerokość ekranu', 'Screen width')}">${[['38', t('Telefon', 'Phone')], ['68', 'Tablet'], ['100', t('Monitor', 'Desktop')]].map(([w, n]) => `<button type="button" class="pr__przel" data-szer="${w}" aria-pressed="${w === '100'}">${n}</button>`).join('')}<span class="pr__jak">${t('Przewiń stronę w ramce.', 'Scroll the page in the frame.')}</span></div>
+        <div class="pr-l__scena"><div class="pr-l__okno" tabindex="0" role="region" aria-label="${t('Przykładowa strona', 'Sample page')}"><div class="zs${+p.id.slice(1) % 2 ? '' : ' zs--b'}">
+          <div class="zs-nav"><b>${t('Twoja marka', 'Your brand')}</b><span></span><em>${t('Kontakt', 'Contact')}</em></div>
+          <div class="zs-hero"><div><strong>${t('Nagłówek Twojej strony', 'Your page headline')}</strong><u></u><u></u><em>${t('Przycisk', 'Button')}</em></div><i></i></div>
           <div class="zs-siatka">${kafle}</div>
-          <div class="zs-pas"><strong>Wezwanie do kontaktu</strong><em>Napisz</em></div>
-          <div class="zs-stopka"><b>Twoja marka</b><span></span></div>
+          <div class="zs-pas"><strong>${t('Wezwanie do kontaktu', 'Call to action')}</strong><em>${t('Napisz', 'Write')}</em></div>
+          <div class="zs-stopka"><b>${t('Twoja marka', 'Your brand')}</b><span></span></div>
         </div></div></div></div>`;
     }
     return `<div class="pr pr-grafiki"><div class="pr-g__monitor"><div>${SK.grafika(p.id, 1600, 900)}</div></div><div class="pr-g__tel"><div>${SK.grafika(p.id, 450, 900)}</div></div></div>`;
@@ -193,13 +199,13 @@ window.SK = (() => {
     const i = widoczne.indexOf(p);
     return `<article class="p" data-id="${p.id}">
       <div class="p__ozdoby" aria-hidden="true">${ozdoby(p)}</div>
-      <div class="p__nawigacja"><button type="button" data-krok="-1"${i <= 0 ? ' disabled' : ''}>← Poprzednia</button><span>${i < 0 ? '' : `${i + 1} z ${widoczne.length}`}</span><button type="button" data-krok="1"${i < 0 || i >= widoczne.length - 1 ? ' disabled' : ''}>Następna →</button>${waski.matches ? '<button type="button" class="p__zamknij" data-zamknij>Zamknij</button>' : ''}</div>
+      <div class="p__nawigacja"><button type="button" data-krok="-1"${i <= 0 ? ' disabled' : ''}>${t('← Poprzednia', '← Previous')}</button><span>${i < 0 ? '' : `${i + 1} ${t('z', 'of')} ${widoczne.length}`}</span><button type="button" data-krok="1"${i < 0 || i >= widoczne.length - 1 ? ' disabled' : ''}>${t('Następna →', 'Next →')}</button>${waski.matches ? `<button type="button" class="p__zamknij" data-zamknij>${t('Zamknij', 'Close')}</button>` : ''}</div>
       <div class="p__scena" style="background:${SK.TONY[p.ton][0]}">${scena(p)}</div>
-      <div class="p__tryby" role="group" aria-label="Widok podglądu">${TRYBY.map((n, t) => `<button type="button" data-tryb="${t}" aria-pressed="${t === tryb}">${n}</button>`).join('')}</div>
-      <div class="p__glowa"><h2 class="wyd p__h">${p.nazwa}</h2>${p.gotowa ? '' : '<span class="pieczatka">zaślepka</span>'}</div>
-      <p class="p__zaw">W paczce: ${p.paczka.join(' · ')}</p>
-      <p class="p__formaty"><span class="sr">Formaty: </span>${p.formaty.map((x) => `<span class="p__f">${x}</span>`).join('')}<small>${p.jak || 'Licencja: zasady pojawią się przed startem sprzedaży.'}</small></p>
-      <div class="p__kup">${p.pobierz ? `<a class="btn" href="${p.pobierz}" download>Pobierz za darmo · ZIP ${p.waga}</a>` : '<a class="btn" href="${document.documentElement.lang === 'pl' ? '/pl' : ''}/kontakt/">Napisz o tę paczkę</a><button class="p__nie" type="button" disabled>Kup · wkrótce</button>'}</div>
+      <div class="p__tryby" role="group" aria-label="${t('Widok podglądu', 'Preview view')}">${TRYBY.map((n, t) => `<button type="button" data-tryb="${t}" aria-pressed="${t === tryb}">${n}</button>`).join('')}</div>
+      <div class="p__glowa"><h2 class="wyd p__h">${p.nazwa}</h2>${p.gotowa ? '' : `<span class="pieczatka">${t('zaślepka', 'placeholder')}</span>`}</div>
+      <p class="p__zaw">${t('W paczce', 'Inside')}: ${p.paczka.join(' · ')}</p>
+      <p class="p__formaty"><span class="sr">${t('Formaty', 'Formats')}: </span>${p.formaty.map((x) => `<span class="p__f">${x}</span>`).join('')}<small>${p.jak || t('Licencja: zasady pojawią się przed startem sprzedaży.', 'License: terms will appear before sales start.')}</small></p>
+      <div class="p__kup">${p.pobierz ? `<a class="btn" href="${p.pobierz}" download>${t('Pobierz za darmo', 'Free download')} · ZIP ${p.waga}</a>` : `<a class="btn" href="${PL ? '/pl' : ''}/kontakt/">${t('Napisz o tę paczkę', 'Ask about this pack')}</a><button class="p__nie" type="button" disabled>${t('Kup · wkrótce', 'Buy · soon')}</button>`}</div>
     </article>`;
   };
 
@@ -217,19 +223,19 @@ window.SK = (() => {
     }
     if (nowy && p) (waski.matches ? okno : stol).querySelector('.p__scena').classList.add('p__scena--nowa');
   }
-  const kafel = (p) => `<li><button type="button" class="c-poz" data-p="${p.id}"${p.kat === 'kursory' ? ` style='cursor:${url(p, KUR[0])}'` : ''}><span class="c-poz__obraz">${SK.rys(p)}${p.gotowa ? '' : '<span class="pieczatka" aria-hidden="true">zaślepka</span>'}</span><span class="c-poz__nazwa">${p.nazwa}</span>${p.gotowa ? '' : '<span class="sr">, zaślepka</span>'}</button></li>`;
+  const kafel = (p) => `<li><button type="button" class="c-poz" data-p="${p.id}"${p.kat === 'kursory' ? ` style='cursor:${url(p, KUR[0])}'` : ''}><span class="c-poz__obraz">${SK.rys(p)}${p.gotowa ? '' : `<span class="pieczatka" aria-hidden="true">${t('zaślepka', 'placeholder')}</span>`}</span><span class="c-poz__nazwa">${p.nazwa}</span>${p.gotowa ? '' : `<span class="sr">, ${t('zaślepka', 'placeholder')}</span>`}</button></li>`;
 
   function pokaz() {
     const slowo = bezOgonkow(szukaj.value.trim());
-    const pasuje = SK.PRODUKTY.filter((p) => (!ton.value || p.ton === ton.value) && (!slowo || bezOgonkow(`${p.nazwa} ${p.kat} ${p.formaty.join(' ')}`).includes(slowo)));
+    const pasuje = SK.PRODUKTY.filter((p) => (!ton.value || p.ton === ton.value) && (!slowo || bezOgonkow(`${p.nazwa} ${p.kat} ${KAT.find((k) => k[0] === p.kat)[1]} ${p.formaty.join(' ')}`).includes(slowo)));
     document.querySelectorAll('[data-kat]').forEach((b) => { b.querySelector('sup').textContent = pasuje.filter((p) => b.dataset.kat === 'wszystko' || p.kat === b.dataset.kat).length; });
     const grupy = SK.KAT.slice(1).filter(([id]) => kat === 'wszystko' || id === kat).map(([id, n]) => [n, pasuje.filter((p) => p.kat === id)]).filter((g) => g[1].length);
     widoczne = grupy.flatMap((g) => g[1]);
-    licznik.textContent = `Paczek: ${widoczne.length}`;
+    licznik.textContent = `${t('Paczek', 'Packs')}: ${widoczne.length}`;
     lista.classList.toggle('c-lista--gesta', widoczne.length > 12);
     lista.innerHTML = widoczne.length
       ? grupy.map(([n, ps]) => `<section aria-label="${n}"><h2 class="wyd c-dzial">${n} <small>${ps.length}</small></h2><ul>${ps.map(kafel).join('')}</ul></section>`).join('')
-      : '<div class="c-pusto"><p>Nic nie pasuje do tego szukania.</p><button type="button" class="pr__przel" data-czysc>Wyczyść filtry</button></div>';
+      : `<div class="c-pusto"><p>${t('Nic nie pasuje do tego szukania.', 'Nothing matches this search.')}</p><button type="button" class="pr__przel" data-czysc>${t('Wyczyść filtry', 'Clear filters')}</button></div>`;
     if (!waski.matches && widoczne.length && !widoczne.some((p) => p.id === wybrany)) wybrany = widoczne[0].id;
     pokazProdukt();
   }

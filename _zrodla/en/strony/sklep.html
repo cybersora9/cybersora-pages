@@ -1,0 +1,30 @@
+<!--{"wyjscie":"sklep/index.html","tytul":"Shop: cursors, icons, layouts and graphics | cybersora","opis":"Free Windows cursors “Tusz” and the font “Deadsora Wydarty” to download. The cybersora shop is in the works: icons, layouts and graphics.","kanon":"/sklep/","menu":"sklep","cialo":"kolaz podstrona sk"}-->
+<!--GLOWA-->
+<link rel="stylesheet" href="/sklep.css?v={{v:sklep.css}}">
+<!--/GLOWA-->
+<!--SKRYPTY-->
+<script src="/sklep-produkty.js?v={{v:sklep-produkty.js}}" defer></script>
+<script src="/sklep-ikony.js?v={{v:sklep-ikony.js}}" defer></script>
+<script src="/sklep.js?v={{v:sklep.js}}" defer></script>
+<!--/SKRYPTY-->
+
+<div class="c-pasek">
+  <div class="w">
+    <h1 class="wyd c-h">Shop</h1>
+    <label class="c-szukaj"><span class="sr">Search packs</span><input type="search" placeholder="Search" autocomplete="off"></label>
+    <div class="filtry" role="group" aria-label="Categories"></div>
+    <label class="c-ton"><span class="sr">Pack color</span><select><option value="">Any color</option><option value="wegiel">Black</option><option value="kosc">Light</option><option value="krew">Red</option><option value="fiolet">Purple</option></select></label>
+  </div>
+</div>
+<section class="c-probnik" aria-label="Products">
+  <div class="w c-uklad">
+    <div class="c-lewa">
+      <p class="c-info"><strong>The “Tusz” cursors and the “Deadsora Wydarty” font are free to download.</strong> Selling is not live yet; packs stamped “placeholder” only show the layout.</p>
+      <p class="c-ile" role="status"></p>
+      <div class="c-lista"></div>
+    </div>
+    <div class="c-stol"></div>
+  </div>
+</section>
+<dialog class="c-okno" aria-label="Pack preview"></dialog>
+<noscript><p class="c-bezjs">The pack preview needs JavaScript. About the shop, <a href="/kontakt/">write to me</a>.</p></noscript>
