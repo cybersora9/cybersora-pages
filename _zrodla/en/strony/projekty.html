@@ -1,0 +1,200 @@
+<!--{"wyjscie":"projekty/index.html","tytul":"Projects: SalonDesk, SoraFlux, SoraPDF, Pycodemath | cybersora","opis":"Programs I wrote: SalonDesk for a beauty salon, plus the free SoraFlux, SoraPDF and Pycodemath to download.","kanon":"/projekty/","menu":"projekty","cialo":"kolaz podstrona m-projekty"}-->
+<!--SKRYPTY-->
+<script src="/projekty.js?v={{v:projekty.js}}" defer></script>
+<!--/SKRYPTY-->
+  <header class="naglowek">
+    <div class="naglowek__w">
+      <p class="nadtytul">projects</p>
+      <h1 class="naglowek__h">Projects</h1>
+      <p class="naglowek__lead">Programs I wrote. One was built on commission and runs at the client’s, the rest you can download for free.</p>
+      <nav class="skroty" aria-label="On this page"><a href="#pycodemath">Pycodemath</a><a href="#salondesk">SalonDesk</a><a href="#soraflux">SoraFlux</a><a href="#pobierz">Downloads</a><a href="#sadzonki">Seedlings</a></nav>
+      <a class="pj-hero" href="#pycodemath" tabindex="-1" aria-hidden="true"><img src="/zrzuty_projektow/pycodemath-karta.webp" width="1600" height="900" alt="" loading="eager" decoding="async"><span>REFUTED</span></a>
+    </div>
+  </header>
+
+  <section class="sekcja sekcja--ciasna sz-t" id="pycodemath" aria-labelledby="pcmH">
+    <div class="sekcja__w">
+      <article class="prog">
+        {{>projekty-brudnopis}}
+        <div class="prog__txt">
+          <img class="prog__logo" src="/assety/loga/pycodemath.svg" width="184" height="120" alt="Pycodemath logo">
+          <span class="pigulka">Python · MIT · public on PyPI</span>
+          <h2 class="prog__h" id="pcmH">Pycode<b>math</b></h2>
+          <p class="akapit">Checks the math in your code. You give it a function and the formula it should compute, and you get proof that they agree, or the input for which the function is wrong.</p>
+          <ul class="lista">
+            <li>the counterexample is actually run, not guessed</li>
+            <li>when it cannot decide, it says so and gives the reason</li>
+            <li>an exact math engine and an MCP server for AI agents</li>
+          </ul>
+          <div class="rzad">
+            <a class="btn" href="https://github.com/cybersora9/pycodemath" target="_blank" rel="noopener noreferrer">Code on GitHub &#8599;</a>
+            <a class="lacze" href="https://pypi.org/project/pycodemath/" target="_blank" rel="noopener noreferrer">See it on PyPI &#8599;</a>
+          </div>
+        </div>
+        <figure class="term">
+          <div class="term__okno">
+            <div class="term__belka" aria-hidden="true"><i></i><i></i><i></i><span>pycodemath — zsh</span></div>
+            <pre tabindex="0"><code><b>~ %</b> pip install pycodemath
+<b>~ %</b> cat example.py
+def sum_to(n: int) -> int:      <s># 0 + 1 + ... + n</s>
+    total = 0
+    for k in range(n):          <s># bug: stops at n-1</s>
+        total += k
+    return total
+
+r = check_code(SRC, "n*(n+1)/2")
+
+<b>~ %</b> python example.py
+<em>refuted</em>
+sum_to(n=1)
+sum_to(n=1) returns 0, the formula gives 1</code></pre>
+          </div>
+          <figcaption class="drobne">Example from the Pycodemath documentation, file and output shortened.</figcaption>
+          <div class="pj-pod">{{>projekty-poprawka}}</div>
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <section class="sekcja sekcja--ciasna sz-c" id="salondesk" aria-labelledby="sdH">
+    <div class="sekcja__w">
+      <div class="pj-pas pj-pas--salon">{{>projekty-salon}}</div>
+      <article class="prog">
+        <div class="prog__txt">
+          <span class="pigulka">case study · on commission · running at the client’s</span>
+          <h2 class="prog__h" id="sdH">Salon<b>Desk</b></h2>
+          <p class="akapit">A program for a beauty salon. Everything runs on the salon’s computer, offline.</p>
+          <ul class="lista">
+            <li>team schedule, leave and requests in one place</li>
+            <li>a till with vouchers and packages, stock that tells you what to order</li>
+            <li>client records and the day’s tasks on one dashboard</li>
+          </ul>
+          <div class="rzad">
+            <a class="btn" href="/kontakt/?temat=Custom%20app">Ask about a program like this &rarr;</a>
+            <span class="drobne">Windows · screenshots use demo data</span>
+          </div>
+          {{>projekty-grzebien}}
+        </div>
+        {{>galeria-salondesk}}
+      </article>
+      <p class="nadtytul">how it came about</p>
+      <div class="trojka studium">
+        <div class="kafel trojka__k"><h3>The need</h3><p>A beauty salon runs a schedule, a till, stock and client records. It should be one program that works offline.</p></div>
+        <div class="kafel trojka__k"><h3>What I did</h3><p>A Windows app with an installer: Python, an HTML and CSS interface, a SQLite database on the salon’s computer. Amounts are counted in grosze (hundredths of a zloty) so the day’s total always adds up.</p></div>
+        <div class="kafel trojka__k"><h3>Where it is today</h3><p>It runs in the salon and is used there every day. The data never leaves the salon’s computers.</p></div>
+      </div>
+      <details class="szczegoly">
+        <summary>SalonDesk technical details</summary>
+        <div class="szczegoly__w">
+          <div><h3>Calendar and schedule</h3><p>Appointments dragged with the mouse, with clashes and free slots calculated instantly. Leave, sick days and team breaks in the same view.</p></div>
+          <div><h3>Till</h3><p>One receipt can be paid several ways: cash, card, voucher and package. A mistake at the till is undone by voiding the receipt.</p></div>
+          <div><h3>Packages, vouchers, stock</h3><p>A counter of treatments from a pass, and a package pays for a specific treatment. Stock with levels, deliveries and stocktaking.</p></div>
+          <div><h3>Reports and Excel</h3><p>Room occupancy, takings and comparison between periods. The Excel file has the same numbers as the screen.</p></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="sekcja sekcja--ciasna sz-t" id="soraflux" aria-labelledby="sfH">
+    <div class="sekcja__w">
+      <div class="pj-pas pj-pas--flux">{{>projekty-flux}}</div>
+      <article class="prog">
+        <div class="prog__txt">
+          <img class="prog__logo prog__logo--kw" src="/assety/loga/soraflux.svg" width="120" height="120" alt="SoraFlux logo">
+          <span class="pigulka">Windows 10/11 · free</span>
+          <h2 class="prog__h" id="sfH">Sora<b>Flux</b></h2>
+          <p class="akapit">A converter for video, audio, images and GIFs. It runs on your computer, with no account and no uploading of files.</p>
+          <ul class="lista">
+            <li>shrinks a video under the limit of email, WhatsApp and Discord</li>
+            <li>downloads from a link, trims, and extracts just the audio</li>
+            <li>subtitles from speech, recognized on your own computer</li>
+          </ul>
+          <div class="rzad">
+            <a class="btn" href="/soraflux/">Program page and installer &rarr;</a>
+          </div>
+        </div>
+        <figure class="zrzut1"><img src="/zrzuty_projektow/soraflux-tasma.webp" width="1600" height="1000" alt="SoraFlux: a tape of files with a recipe for shrinking a video" loading="lazy" decoding="async"></figure>
+      </article>
+      <div class="pj-dol">{{>projekty-flux-dol}}</div>
+    </div>
+  </section>
+
+  <section class="sekcja sekcja--ciasna sz-c" id="pobierz" aria-labelledby="pobH">
+    <div class="sekcja__w">
+      <div class="sekcja__glowa">
+        <p class="nadtytul">free</p>
+        <h2 class="tytul" id="pobH">Downloads</h2>
+      </div>
+      <div class="trojka">
+        <article class="kafel trojka__k">
+          <div class="pj-pdf">
+          <span class="pigulka">Windows · version 1.0.0</span>
+          <h3>SoraPDF</h3>
+          <p>Merges, splits, rotates and shrinks PDFs. Your files stay on your computer.</p>
+          <a class="lacze" href="https://github.com/cybersora9/SoraPDF/releases/latest" target="_blank" rel="noopener noreferrer">Download from GitHub &#8599;</a>
+          </div>
+          {{>projekty-pliki}}
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sekcja sekcja--ciasna sz-t" id="czytnik" aria-labelledby="czH">
+    <div class="sekcja__w">
+      <div class="pj-pas pj-pas--czyt">{{>projekty-strony}}</div>
+      <article class="prog">
+        {{>projekty-wstazka}}
+        <div class="prog__txt">
+          <span class="pigulka">in the works</span>
+          <h2 class="prog__h" id="czH">Sora<b>EbookReader</b></h2>
+          <p class="akapit">An ebook and manga reader for Windows. Everything runs on your computer, offline.</p>
+          <ul class="lista">
+            <li>books, light novels and manga on one shelf</li>
+            <li>highlights, notes and progress without distraction</li>
+            <li>manga in spreads, right to left</li>
+          </ul>
+          <p class="drobne">The program is not released yet. The download link will appear here.</p>
+        </div>
+        {{>galeria-czytnik}}
+      </article>
+    </div>
+  </section>
+
+  <section class="sekcja papier" id="sadzonki" aria-labelledby="sadzH">
+    <div class="sekcja__w">
+      <div class="sekcja__glowa">
+        <p class="nadtytul">in the greenhouse</p>
+        <h2 class="tytul" id="sadzH">Seedlings: what is only just sprouting</h2>
+        <p class="akapit">Projects I build for myself. Some work for me every day, some are still growing. They are not part of my services.</p>
+      </div>
+      <div class="trojka">
+        <article class="kafel trojka__k" id="meshuga">
+          {{>projekty-meshuga}}
+          <span class="pigulka">daily use</span>
+          <h3>Meshuga</h3>
+          <p>My AI assistant: conversation in the terminal and on Discord, voice, research and agent work. It is a program, not another person, and I am the one responsible for work done for a client.</p>
+          <a class="lacze" href="/oferta/#usl-bot">Custom bot {{>cena-bot}} &rarr;</a>
+        </article>
+        <article class="kafel trojka__k" id="moonsora">
+          {{>projekty-moonsora}}
+          <span class="pigulka">daily use</span>
+          <h3>MoonSora</h3>
+          <p>A terminal for working with AI agents. Commands are grouped into blocks, an assistant sits alongside and helps when something breaks, and the agent has its own browser.</p>
+        </article>
+        <article class="kafel trojka__k" id="frostwall">
+          {{>projekty-frostwall}}
+          <span class="pigulka">growing</span>
+          <h3>Frostwall</h3>
+          <p>A licensing library for my programs. It checks the license locally, without contacting a server.</p>
+        </article>
+      </div>
+      <p class="akapit akapit--maly">Also, for fun: <a href="/soraos/">SORA//OS</a>, a desktop in the browser.</p>
+    </div>
+  </section>
+
+  <section class="sekcja tlo-t" aria-label="Contact">
+    <div class="sekcja__w pas">
+      <p class="pas__txt">Need a program for your business? Tell me what it should do. I give the price up front.</p>
+      <a class="btn" href="/kontakt/?temat=Custom%20app">Ask about a program &rarr;</a>
+    </div>
+  </section>
