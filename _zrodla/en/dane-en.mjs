@@ -3,7 +3,7 @@
 // po angielsku”). Biorą się z USLUGI w dane.mjs, więc zmiana ceny w jednym miejscu zmienia obie wersje.
 // Przejście na USD = zmienić funkcję pln() albo wpisać ceny USD ręcznie; ustala je Sora.
 
-import { EMAIL, USLUGI } from '../dane.mjs';
+import { EMAIL, USLUGI, siatka, soraosLi } from '../dane.mjs';
 
 const nb = (s) => s.replace(/ /g, ' ');
 // 'od 5 000 zł' -> 'from 5,000 PLN'; '0 zł' -> 'free'; 'wycena po opisie' -> 'quote after a brief'
@@ -16,6 +16,54 @@ export const pln = (c) => {
 };
 const cena = (id) => pln(USLUGI.find((x) => x.id === id).cena);
 export const TBD = cena('strona');   // zachowane dla starych odwołań
+
+// Angielski cennik: te same id i ceny (przez pln()), teksty po amerykańsku. Pola nieobecne tu zostają z dane.mjs.
+const TXT = {
+  skan: { nazwa: 'Visibility scan', krotko: 'A free scan of your website', czas: 'within 2 business days',
+    lead: 'I check whether Google can see your site, whether it works on a phone and whether it loads fast. No strings attached.',
+    przyklady: ['a report with a list of issues', 'what to fix first'], temat: 'Free visibility scan', cta: 'Ask for a scan' },
+  start: { nazwa: 'Start package', krotko: 'Google Business Profile and site fixes', czas: 'within 7 days',
+    lead: 'I set up or tidy your Google Business Profile and fix the most urgent things the scan found on your site.',
+    przyklady: ['categories, description, photos, hours', 'page title, description and headings'], temat: 'Start package', cta: 'Order Start' },
+  pelny: { nazwa: 'Full package', krotko: 'Full visibility', czas: 'within 14 days',
+    lead: 'Everything in Start, plus descriptions for every page, data that tells Google where and when you operate, and a plan for collecting reviews.',
+    przyklady: ['descriptions for every page', 'address and hours Google can read', 'a plan for collecting reviews'], temat: 'Full package', cta: 'Order Full' },
+  meta: { nazwa: 'Meta audit', krotko: 'Facebook and Instagram under a magnifying glass', czas: 'timeline after a quote',
+    lead: 'I review how your Facebook and Instagram profiles perform: who views them, which posts reach people and what to improve. I work from the profile statistics you give me access to. I change nothing on your accounts.',
+    przyklady: ['reach and engagement of posts', 'what to improve on the profile', 'a plan for what to post and when'], temat: 'Meta audit (Facebook and Instagram)', cta: 'Ask for a quote' },
+  mikro: { nazwa: 'Micro-script', krotko: 'One small task', czas: 'standard: within 14 days',
+    lead: 'A small job for one evening: convert a file, collect data from one page, calculate something for you.',
+    przyklady: ['one spreadsheet from several files', 'renaming hundreds of files at once'], temat: 'Script or automation', cta: 'Ask for a quote' },
+  skrypt: { nazwa: 'Script', krotko: 'The boring work, done for you', czas: 'standard: within 14 days',
+    lead: 'Does the boring, repetitive work on your computer or online so you do not have to.',
+    przyklady: ['several Excel files merged into one report', 'prices or listings pulled from one site', 'files sorted by date and client'], temat: 'Script or automation', cta: 'Ask for a quote' },
+  bot: { nazwa: 'Bot', krotko: 'Keeps watch around the clock', czas: 'standard: within 14 days',
+    lead: 'Watches something for you around the clock and speaks up when needed.',
+    przyklady: ['a notification about a new order', 'bookings and reminders without typing them by hand', 'two services connected to each other'], temat: 'Script or automation', cta: 'Ask for a quote' },
+  app: { nazwa: 'App', krotko: 'Software built for one business', czas: 'timeline after a quote',
+    lead: 'Software written for one business, not for a one-size-fits-all form.',
+    przyklady: ['a desktop program: calendar, clients, stock', 'a browser panel for your team', 'works offline, your data stays with you'], temat: 'Custom app', cta: 'Ask for a quote' },
+  strona: { nazwa: 'Business website', krotko: 'Up to 5 pages, no template', czas: '2–3 weeks',
+    lead: 'A website for your business: a design in your style, readable on a phone, with a contact form and the basics of Google visibility. A single page (one-pager) from 1,500 PLN.',
+    przyklady: ['up to 5 pages, a contact form, a privacy policy', 'basic technical SEO: titles, descriptions, speed', '14 days of fixes and transfer of copyright after payment'], temat: 'Website', cta: 'Ask for a quote' },
+  art: { nazwa: 'Digital art', krotko: 'deadsora · 死空', czas: 'timeline after a brief',
+    lead: 'Cover art for a track or an album, an illustration or a collage in the style you see on the Art page.',
+    przyklady: ['single or album cover art', 'an illustration or collage for your idea', '14 days of fixes'], temat: 'Digital art commission', cta: 'Order digital art' },
+  grafika: { nazwa: 'Graphic design', krotko: 'Practical design work', czas: 'timeline after a brief',
+    lead: 'Things that have to work: posters, posts, banners, logos and a consistent look for your profile.',
+    przyklady: ['poster, banner, post', 'logo', 'profile background and cover'], temat: 'Graphic design', cta: 'Ask for a quote' },
+  ikony: { nazwa: 'Icons', krotko: 'Single icons and sets', czas: 'timeline after a brief',
+    lead: 'You can buy icons from me: single ones or whole sets in one style.',
+    przyklady: ['an icon set for a website or an app', 'icons for menus, profiles and highlight covers', 'your own style and colors'], temat: 'Graphic design', cta: 'Ask about icons' },
+  layout: { nazwa: 'Layouts', krotko: 'The structure before the rest exists', czas: 'timeline after a brief',
+    lead: 'A layout design: how a website, an app screen or a series of posts should look.',
+    przyklady: ['a website or app screen layout', 'post templates in one style', 'a poster or offer layout'], temat: 'Graphic design', cta: 'Ask about a layout' },
+};
+const USLUGI_EN = USLUGI.map((x) => {
+  const t = TXT[x.id];
+  const cena = pln(x.cena).replace(/^quote after a brief$/, 'quote after a brief');
+  return { ...x, ...t, cena };
+});
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const temat = (t) => '/kontakt/?temat=' + encodeURIComponent(t);
 
@@ -69,8 +117,23 @@ const galeria = (g) => {
           </div>`;
 };
 
+const uEn = (id) => USLUGI_EN.find((x) => x.id === id);
+const soraosUslugiEn = `<section data-soraos-app="uslugi">
+        <h2>What I do</h2>
+        <h3 data-soraos-grupa>Software</h3>
+        <ul>
+          ${USLUGI_EN.filter((x) => x.grupa === 'kod').map(soraosLi).join('\n          ')}
+        </ul>
+        <h3 data-soraos-grupa>Google visibility</h3>
+        <ul>
+          ${['skan', 'meta', 'start', 'pelny'].map((id) => soraosLi(uEn(id))).join('\n          ')}
+        </ul>
+      </section>`;
+
 export const fragmentyEn = {
   pytania: PYTANIA.map(([q, a, href, t]) => `<details class="pyt__p"><summary>${esc(q)}</summary><p>${a}</p><a href="${href}">${esc(t)} &rarr;</a></details>`).join('\n      '),
+  'cennik-google': siatka('google', USLUGI_EN), 'cennik-kod': siatka('kod', USLUGI_EN), 'cennik-strona': siatka('strona', USLUGI_EN), 'cennik-sztuka': siatka('sztuka', USLUGI_EN),
+  'soraos-uslugi': soraosUslugiEn,
   'cena-skan': cena('skan'), 'cena-start': cena('start'), 'cena-pelny': cena('pelny'), 'cena-meta': cena('meta'), 'cena-mikro': cena('mikro'), 'cena-skrypt': cena('skrypt'), 'cena-bot': cena('bot'), 'cena-app': cena('app'), 'cena-strona': cena('strona'), 'cena-art': cena('art'),
   'schema-oferty': OFERTY.map(([n, c]) => `      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": ${JSON.stringify(n)} }${c !== null ? `, "price": "${c}", "priceCurrency": "PLN"` : ''} }`).join(',\n'),
   'galeria-salondesk': galeria(GALERIE.salondesk),

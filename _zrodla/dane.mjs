@@ -59,7 +59,7 @@ const ikona = (id) => readFileSync(new URL(`./czesci/ik-${IKONY[id]}.html`, impo
 const link = (u) => '/kontakt/?temat=' + encodeURIComponent(u.temat);
 const u = (id) => USLUGI.find((x) => x.id === id);
 
-const karta = (x) => `<article class="usl${x.grupa === 'google' ? ' usl--google' : ''}" id="usl-${x.id}">
+export const karta = (x) => `<article class="usl${x.grupa === 'google' ? ' usl--google' : ''}" id="usl-${x.id}">
             <img class="usl__tlo" src="/assety/efekty/${IKONY[x.id]}-tlo.svg" alt="" loading="lazy">${x.id === 'art' ? '<span class="usl__kanji" aria-hidden="true">死空</span>' : ''}
             <span class="usl__ik"><img class="usl__pod" src="/assety/efekty/${x.grupa === 'google' ? 'google' : IKONY[x.id]}-pod.svg" alt="" loading="lazy">${ikona(x.id)}</span>
             <p class="usl__krotko">${esc(x.krotko)}</p>
@@ -70,7 +70,7 @@ const karta = (x) => `<article class="usl${x.grupa === 'google' ? ' usl--google'
             <a class="usl__cta" href="${link(x)}">${esc(x.cta)} &rarr;</a>
           </article>`;
 
-const siatka = (grupa) => USLUGI.filter((x) => x.grupa === grupa).map(karta).join('\n          ');
+export const siatka = (grupa, lista = USLUGI) => lista.filter((x) => x.grupa === grupa).map(karta).join('\n          ');
 
 // Odpowiedzi w okienku „Szybkie pytania”: gotowe teksty, ceny z cennika powyżej.
 const PYTANIA = [
@@ -110,7 +110,7 @@ const galeria = (g) => {
 
 // Lista usług w układzie, który czyta moduł SORA//OS (soraos.js): ten sam cennik, inny zapis.
 const KONF = { mikro: 'mikro', skrypt: 'skrypt', bot: 'bot', app: 'app' };
-const soraosLi = (x) => `<li data-id="${x.id}" data-cena="${esc(x.cena)}" data-czas="${esc(x.czas)}" data-topic="${esc(x.temat)}"${KONF[x.id] ? ` data-konf="${KONF[x.id]}"` : ''}>
+export const soraosLi = (x) => `<li data-id="${x.id}" data-cena="${esc(x.cena)}" data-czas="${esc(x.czas)}" data-topic="${esc(x.temat)}"${KONF[x.id] ? ` data-konf="${KONF[x.id]}"` : ''}>
             <article data-roboczy>
               <h4>${esc(x.nazwa)}</h4>
               <p data-pole="krotko">${esc(x.krotko)}</p>
