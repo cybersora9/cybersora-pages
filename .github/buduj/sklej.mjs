@@ -146,7 +146,9 @@ function zloz(n, jez) {
   ust.glowa = wypelnij(ust.glowa, ust);
   ust.skrypty = wypelnij(ust.skrypty, ust);
   const html = przepisz(wypelnij(szablon, ust), jez).replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n');
-  return { wyjscie: ust.wyjscie, html, wyjscieBazowe };
+  // przepisz() dopisuje /pl/ do każdego linku, także do przełącznika na angielski: przywracamy jego prawdziwy cel
+  const htmlZPrzelacznikiem = html.replace(/(class="nav__lang" href=")[^"]*"/, `$1${ust.przelacznik}"`);
+  return { wyjscie: ust.wyjscie, html: htmlZPrzelacznikiem, wyjscieBazowe };
 }
 
 // przekierowanie na starym adresie polskiej strony, której angielska wersja jeszcze nie powstała

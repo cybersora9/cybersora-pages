@@ -16,7 +16,7 @@ export const napisy = {
     stopka: 'Stopka',
     polityka: 'Polityka prywatności',
     'stopka-linia': 'Made in Poland &middot; &copy; 2026 cybersora',
-    'przelacznik-en': 'English version',
+    'przelacznik-en': 'EN: English version',
     'przelacznik-pl': 'Wersja polska',
   },
   en: {
@@ -34,6 +34,6 @@ export const napisy = {
     polityka: 'Privacy Policy',
     'stopka-linia': '&copy; 2026 cybersora',
     'przelacznik-en': 'English version',
-    'przelacznik-pl': 'Polish version',
+    'przelacznik-pl': 'PL: Polish version',
   },
 };

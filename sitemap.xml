@@ -8,12 +8,68 @@
     <xhtml:link rel="alternate" hreflang="en-US" href="https://cybersora.pl/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://cybersora.pl/pl/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cybersora.pl/"/></url>
-  <url><loc>https://cybersora.pl/pl/sztuka/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://cybersora.pl/pl/oferta/</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://cybersora.pl/pl/sklep/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://cybersora.pl/pl/projekty/</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://cybersora.pl/pl/o-mnie/</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://cybersora.pl/pl/kontakt/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://cybersora.pl/soraflux/</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://cybersora.pl/pl/polityka/</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://cybersora.pl/sztuka/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://cybersora.pl/sztuka/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://cybersora.pl/pl/sztuka/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cybersora.pl/sztuka/"/></url>
+  <url><loc>https://cybersora.pl/pl/sztuka/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://cybersora.pl/sztuka/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://cybersora.pl/pl/sztuka/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cybersora.pl/sztuka/"/></url>
+  <url><loc>https://cybersora.pl/oferta/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://cybersora.pl/oferta/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://cybersora.pl/pl/oferta/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cybersora.pl/oferta/"/></url>
+  <url><loc>https://cybersora.pl/pl/oferta/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://cybersora.pl/oferta/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://cybersora.pl/pl/oferta/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cybersora.pl/oferta/"/></url>
+  <url><loc>https://cybersora.pl/sklep/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://cybersora.pl/sklep/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://cybersora.pl/pl/sklep/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cybersora.pl/sklep/"/></url>
+  <url><loc>https://cybersora.pl/pl/sklep/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://cybersora.pl/sklep/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://cybersora.pl/pl/sklep/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cybersora.pl/sklep/"/></url>
+  <url><loc>https://cybersora.pl/projekty/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://cybersora.pl/projekty/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://cybersora.pl/pl/projekty/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cybersora.pl/projekty/"/></url>
+  <url><loc>https://cybersora.pl/pl/projekty/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://cybersora.pl/projekty/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://cybersora.pl/pl/projekty/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cybersora.pl/projekty/"/></url>
+  <url><loc>https://cybersora.pl/o-mnie/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://cybersora.pl/o-mnie/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://cybersora.pl/pl/o-mnie/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cybersora.pl/o-mnie/"/></url>
+  <url><loc>https://cybersora.pl/pl/o-mnie/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://cybersora.pl/o-mnie/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://cybersora.pl/pl/o-mnie/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cybersora.pl/o-mnie/"/></url>
+  <url><loc>https://cybersora.pl/kontakt/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://cybersora.pl/kontakt/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://cybersora.pl/pl/kontakt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cybersora.pl/kontakt/"/></url>
+  <url><loc>https://cybersora.pl/pl/kontakt/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://cybersora.pl/kontakt/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://cybersora.pl/pl/kontakt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cybersora.pl/kontakt/"/></url>
+  <url><loc>https://cybersora.pl/polityka/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://cybersora.pl/polityka/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://cybersora.pl/pl/polityka/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cybersora.pl/polityka/"/></url>
+  <url><loc>https://cybersora.pl/pl/polityka/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://cybersora.pl/polityka/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://cybersora.pl/pl/polityka/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cybersora.pl/polityka/"/></url>
+  <url><loc>https://cybersora.pl/soraflux/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://cybersora.pl/soraflux/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://cybersora.pl/pl/soraflux/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cybersora.pl/soraflux/"/></url>
+  <url><loc>https://cybersora.pl/pl/soraflux/</loc><lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://cybersora.pl/soraflux/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://cybersora.pl/pl/soraflux/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cybersora.pl/soraflux/"/></url>
 </urlset>
