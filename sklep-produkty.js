@@ -33,7 +33,7 @@ window.SK_EN = {
   f1: {
     nazwa: 'Deadsora Torn', waga: '18 KB', pobierz: '/assety/sklep/deadsora/cybersora-font-deadsora-torn.zip', widokEn: true,
     paczka: ['display font with crimson accents', 'capital letters, numerals and punctuation', '死空 characters', 'file for desktop and for the web', 'instructions in English'],
-    jak: 'Free, commercial work included, no reselling the file. To install: unzip, then right-click the TTF file and choose Install. It appears in programs as “Deadsora Wydarty” (Polish for “torn”).',
+    jak: 'Free, commercial work included, no reselling the file. To install: unzip, then right-click the TTF file and choose Install. It appears in programs as “Deadsora Torn”.',
   },
   k2: { nazwa: 'Cursor pack two' }, i1: { nazwa: 'Icon pack one' }, i2: { nazwa: 'Icon pack two' },
   l1: { nazwa: 'Layout one' }, l2: { nazwa: 'Layout two' }, g1: { nazwa: 'Graphics one' }, g2: { nazwa: 'Graphics two' },
