@@ -37,7 +37,7 @@ export const USLUGI = [
     lead: 'Strona wizytówka Twojej firmy: projekt w Twoim stylu, czytelna na telefonie, z formularzem kontaktowym i podstawami widoczności w Google. Pojedyncza strona (one-page) od 1 500 zł.',
     przyklady: ['do 5 podstron, formularz kontaktowy, polityka prywatności', 'podstawowe SEO techniczne: tytuły, opisy, szybkość', '14 dni poprawek i przeniesienie praw autorskich po zapłacie'], temat: 'Strona internetowa', cta: 'Zapytaj o wycenę' },
 
-  { id: 'art', grupa: 'sztuka', nazwa: 'Digital art', krotko: 'deadsora · 死空', cena: 'od 150 zł', czas: 'termin po opisie',
+  { id: 'art', grupa: 'sztuka', nazwa: 'Digital art', krotko: 'deadsora · 死空', cena: 'wycena po opisie', czas: 'termin po opisie',
     lead: 'Okładka do utworu albo płyty, ilustracja albo kolaż w stylu, który widzisz w zakładce Sztuka.',
     przyklady: ['okładka singla albo albumu', 'ilustracja albo kolaż pod Twój pomysł', '14 dni poprawek'], temat: 'Digital art na zamówienie', cta: 'Zamów digital art' },
   { id: 'grafika', grupa: 'sztuka', nazwa: 'Grafika', krotko: 'Projekty użytkowe', cena: 'wycena po opisie', czas: 'termin po opisie',
@@ -129,7 +129,7 @@ export const fragmenty = {
   'cennik-strona': siatka('strona'),
   'cennik-sztuka': siatka('sztuka'),
   pytania: PYTANIA.map(([q, a, href, t]) => `<details class="pyt__p"><summary>${esc(q)}</summary><p>${a}</p><a href="${href}">${esc(t)} &rarr;</a></details>`).join('\n      '),
-  'cena-skan': nb(u('skan').cena), 'cena-start': nb(u('start').cena), 'cena-pelny': nb(u('pelny').cena), 'cena-meta': nb(u('meta').cena),
+  'cena-art': nb(u('art').cena), 'cena-skan': nb(u('skan').cena), 'cena-start': nb(u('start').cena), 'cena-pelny': nb(u('pelny').cena), 'cena-meta': nb(u('meta').cena),
   'cena-mikro': nb(u('mikro').cena), 'cena-skrypt': nb(u('skrypt').cena), 'cena-bot': nb(u('bot').cena), 'cena-app': nb(u('app').cena), 'cena-strona': nb(u('strona').cena),
   'schema-oferty': USLUGI.map((x) => `      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": ${JSON.stringify(x.schema ? x.schema[0] : x.nazwa + ': ' + x.krotko.toLowerCase())} }${x.schema ? `, "price": "${x.schema[1]}", "priceCurrency": "PLN"` : ''} }`).join(',\n'),
   tematy: [...new Set(USLUGI.map((x) => x.temat))].map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join(''),
